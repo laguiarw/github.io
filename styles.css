@@ -467,6 +467,10 @@ h3 {
   font-weight: var(--weight-body);
 }
 
+.nav-toggle {
+  display: none;
+}
+
 .nav {
   display: flex;
   justify-content: flex-end;
@@ -1668,20 +1672,57 @@ body .nav a[aria-current="page"] {
   }
 
   .header-inner {
-    align-items: flex-start;
-    flex-direction: column;
+    align-items: center;
+    flex-wrap: wrap;
     gap: 14px;
   }
 
+  .nav-ready .nav-toggle {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 44px;
+    height: 44px;
+    margin-left: auto;
+    padding: 10px;
+    border: 1px solid var(--line);
+    border-radius: 6px;
+    background: transparent;
+    color: var(--ink);
+    cursor: pointer;
+  }
+
+  .nav-toggle:focus-visible {
+    outline: 2px solid var(--blue);
+    outline-offset: 3px;
+  }
+
+  .nav-toggle svg {
+    width: 22px;
+    height: 22px;
+  }
+
   .nav {
+    flex-basis: 100%;
+    flex-direction: column;
+    align-items: stretch;
     justify-content: flex-start;
     flex-wrap: nowrap;
-    gap: 10px 16px;
+    gap: 0;
     width: 100%;
     min-width: 0;
-    overflow-x: auto;
-    padding-bottom: 8px;
-    scroll-padding-inline: 2px;
+    max-height: 65vh;
+    overflow-y: auto;
+    border-top: 1px solid var(--line);
+    padding-top: 8px;
+  }
+
+  .nav-ready .nav {
+    display: none;
+  }
+
+  .nav-ready .nav.is-open {
+    display: flex;
   }
 
   .nav a {
