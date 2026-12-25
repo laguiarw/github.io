@@ -689,6 +689,7 @@ h3 {
 
 .content-section.affiliations-section h3 {
   margin: 0;
+  font-size: clamp(15px, 0.8vw, 17px);
   line-height: 1.15;
 }
 
