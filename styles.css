@@ -133,8 +133,8 @@
   --body-font-size: clamp(15px, 0.8vw, 17px);
   --h1-size: clamp(20px, 1.15vw, 26px);
   --logo-name-size: clamp(18px, 0.9vw, 22px);
-  --h2-size: 18px;
-  --h3-size: 17px;
+  --h2-size: clamp(18px, 0.94vw, 21px);
+  --h3-size: clamp(17px, 0.89vw, 19px);
   --subtitle-size: clamp(15px, 0.8vw, 17px);
 
   /* ========================================================================
@@ -155,16 +155,16 @@
   --funding-bottom-space: 40px;          /* Space between last funding row and line 3 */
   --funding-logo-column: 190px;          /* Width reserved for the funding logos */
   --funding-column-gap: 50px;            /* Horizontal gap between logo column and funding text */
-  --funding-row-gap: 50px;               /* Vertical gap between ERC row and SNSF row */
+  --funding-row-gap: 42px;               /* Vertical gap between lab and project rows */
   --funding-logo-width: 150px;           /* Maximum funding logo width */
   --dm2-logo-width: 180px;           /* Maximum dm2 logo width */
-  --funding-text-size: 16px;             /* Funding text size */
+  --funding-text-size: var(--body-font-size); /* Match responsive body text */
   --after-funding-line-space: 34px;      /* Space between line 3 and the profile buttons */
 
   /* ========================================================================
      PROFILE / EXTERNAL LINK BUTTONS
      ======================================================================== */
-  --button-font-size: 15px;
+  --button-font-size: clamp(14px, 0.78vw, 16px);
   --button-radius: 6px;
   --button-gap: 12px;
 
@@ -176,14 +176,14 @@
   --paper-card-radius: 5px;
   --paper-card-gap: 20px;
   --paper-card-background: rgb(209, 209, 209, 0.055);
-  --paper-title-size: 16px;
+  --paper-title-size: clamp(16px, 0.89vw, 19px);
   --paper-title-weight: 550;
-  --paper-meta-size: 14.5px;
+  --paper-meta-size: clamp(14px, 0.78vw, 16px);
   --journal-logo-width: 96px;
   --journal-logo-height: 100px;
 
   /* Paper-card action buttons -------------------------------------------- */
-  --paper-link-font-size: 12.5px;
+  --paper-link-font-size: clamp(12px, 0.65vw, 14px);
   --paper-link-radius: 4px;
   --paper-link-padding-y: 3px;
   --paper-link-padding-x: 9px;
@@ -194,7 +194,7 @@
      ======================================================================== */
   --coverage-group-gap: 12px;
   --coverage-label-width: 42px;
-  --coverage-label-size: 12px;
+  --coverage-label-size: clamp(12px, 0.625vw, 13px);
   --coverage-label-weight: 650;
   --coverage-box-bg: rgba(35, 79, 210, 0.02);
   --coverage-box-border: rgba(146, 170, 241, 0.14);
@@ -234,16 +234,10 @@
     --portrait-width: 270px;
 
     /* Larger text */
-    --h2-size: 18px;
-    --h3-size: 17px;
 
     /* Funding and buttons */
-    --funding-text-size: 16px;
-    --button-font-size: 15px;
 
     /* Research page / paper cards */
-    --paper-title-size: 17px;
-    --paper-meta-size: 15px;
     --paper-card-padding-y: 18px;
     --paper-card-padding-x: 22px;
     --paper-card-gap: 22px;
@@ -363,7 +357,7 @@ h3 {
 
 .meta {
   color: var(--muted);
-  font-size: 15.5px;
+  font-size: clamp(14px, 0.81vw, 16px);
 }
 
 
@@ -422,6 +416,7 @@ h3 {
 }
 
 .nav a {
+  white-space: nowrap;
   color: #333;
   text-decoration: none;
   font-size: var(--nav-font-size);
@@ -793,7 +788,7 @@ h3 {
 .funding-text-cell p {
   margin: 0;
   font-size: var(--funding-text-size);
-  line-height: 1.6;
+  line-height: 1.62;
   color: var(--ink);
 }
 
@@ -865,7 +860,7 @@ h3 {
   align-items: center;
   justify-content: center;
   min-width: 16px;
-  font-size: 15px;
+  font-size: var(--button-font-size);
   line-height: 1;
   color: #8b88a8;
 }
@@ -1080,7 +1075,7 @@ h3 {
   border: 1px solid var(--line);
   border-radius: 999px;
   color: var(--muted);
-  font-size: 12px;
+  font-size: var(--coverage-label-size);
   line-height: 1.3;
 }
 
@@ -1241,7 +1236,7 @@ h3 {
   margin: 0 auto;
   padding: 28px var(--side-padding) 52px;
   color: var(--muted);
-  font-size: 14px;
+  font-size: clamp(13px, 0.73vw, 15px);
 }
 
 .footer-inner {
@@ -1302,7 +1297,7 @@ h3 {
   margin: 0 0 2px;
   /* color: var(--blue); */
   color: var(--muted);
-  font-size: 13px;
+  font-size: clamp(12px, 0.68vw, 14px);
   font-weight: 450;
   line-height: 1.2;
   letter-spacing: 0.04em;
@@ -1342,7 +1337,7 @@ h3 {
   border-color: var(--coverage-button-border);
   background: #fff;
   color: var(--coverage-button-color);
-  font-size: 12px;
+  font-size: var(--coverage-label-size);
   font-weight: 500;
   border-radius: 150px;
   
@@ -1404,7 +1399,7 @@ h3 {
 .contact-card-label {
   margin: 0 0 14px;
   color: var(--blue);
-  font-size: 17px;
+  font-size: var(--h3-size);
   font-weight: 650;
   letter-spacing: 0.06em;
   line-height: 1.2;
@@ -1415,7 +1410,7 @@ h3 {
 .contact-card-title {
   margin-bottom: 18px;
   color: var(--ink);
-  font-size: 17px;
+  font-size: var(--h3-size);
   font-weight: 650;
 }
 
@@ -1440,7 +1435,7 @@ h3 {
 /* Labels such as Address, Office, Phone, Email */
 .contact-detail-label {
   color: var(--muted);
-  font-size: 13px;
+  font-size: clamp(12px, 0.68vw, 14px);
   font-weight: 650;
 }
 
@@ -1488,7 +1483,7 @@ h3 {
    do not need to hunt through the CSS.
    ========================================================================== */
 
-@media (max-width: 760px) {
+@media (max-width: 900px) {
   :root {
     /* Mobile homepage spacing --------------------------------------------- */
     --mobile-title-subtitle-gap: 4px;          /* Space between name and subtitle */
@@ -1499,7 +1494,7 @@ h3 {
     --mobile-affiliations-padding-y: 32px;     /* Space inside Other Affiliations */
     --mobile-affiliations-funding-gap: 36px;   /* Space between line 2 and first funding row */
     --mobile-funding-logo-text-gap: 28px;      /* Space between funding logo and funding text */
-    --mobile-funding-row-gap: 42px;            /* Space between ERC and SNSF rows */
+    --mobile-funding-row-gap: 36px;            /* Space between lab and project rows */
     --mobile-funding-bottom-gap: 50px;         /* Space between SNSF row and line 3 */
     --mobile-after-funding-line-space: 36px;   /* Space between line 3 and profile buttons */
   }
@@ -1666,7 +1661,7 @@ h3 {
 
   .funding-text-cell p {
     font-size: var(--funding-text-size);
-    line-height: 1.55;
+    line-height: 1.62;
   }
 
   /* Mobile profile buttons ----------------------------------------------- */
@@ -1759,4 +1754,48 @@ h3 {
   .profile-button {
     padding: 7px 11px;
   }
+
+  .home-intro-combined {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .home-intro-combined .intro-text {
+    grid-row: auto;
+  }
+
+  .home-intro-combined .intro-media {
+    grid-column: 1;
+    grid-row: auto;
+    justify-self: start;
+    margin-top: 16px;
+  }
+
+  .paper-card:has(.paper-logo-cell) {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .paper-card:has(.paper-logo-cell) .paper-logo-cell {
+    grid-column: 1;
+    grid-row: 2;
+    justify-self: start;
+    margin-left: 0;
+  }
+}
+
+@media (max-width: 900px) {
+  .bio-copy p,
+  .prose p,
+  .dm2-prose p {
+    text-align: left;
+  }
+}
+
+/* Allow long titles, addresses, and links to wrap inside grid columns. */
+.intro-text,
+.bio-copy,
+.funding-text-cell,
+.paper-card-main,
+.contact-detail > * {
+  min-width: 0;
+  overflow-wrap: anywhere;
 }
