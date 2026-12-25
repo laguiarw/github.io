@@ -55,9 +55,10 @@
   /* ========================================================================
      FONT
      ------------------------------------------------------------------------
-     Make sure DM Sans is loaded in your HTML if you use it here.
+     Same font stack as the DM2 Lab website, with system font fallbacks.
      ======================================================================== */
-  --sans: "DM Sans", sans-serif;
+  --sans: Inter, ui-sans-serif, system-ui, -apple-system,
+    BlinkMacSystemFont, "Segoe UI", sans-serif;
 
   /* ========================================================================
      PAGE WIDTH AND SIDE PADDING
@@ -130,12 +131,30 @@
   /* ========================================================================
      TEXT SIZES
      ======================================================================== */
-  --body-font-size: clamp(15px, 0.8vw, 17px);
-  --h1-size: clamp(20px, 1.15vw, 26px);
+  /* Match the DM2 Lab typography for equivalent content roles. */
+  --body-font-size: clamp(16px, 0.85vw, 18px);
+  --title-font-size: clamp(20px, 1.15vw, 26px);
+  --h1-size: var(--title-font-size);
   --logo-name-size: clamp(18px, 0.9vw, 22px);
-  --h2-size: clamp(18px, 0.94vw, 21px);
-  --h3-size: clamp(17px, 0.89vw, 19px);
-  --subtitle-size: clamp(15px, 0.8vw, 17px);
+  --h2-size: var(--title-font-size);
+  --h3-size: clamp(20px, 1.2vw, 24px);
+  --subtitle-size: var(--body-font-size);
+  --prose-font-size: var(--body-font-size);
+  --listing-title-size: var(--title-font-size);
+  --small-font-size: 14px;
+  --caption-font-size: 13px;
+  --summary-font-size: var(--small-font-size);
+  --weight-body: 400;
+  --weight-heading: 700;
+  --weight-link: 700;
+  --weight-label: 800;
+  --line-height-body: 1.55;
+  --line-height-lead: 1.6;
+  --line-height-prose: 1.7;
+  --line-height-heading: 1.12;
+  --heading-letter-spacing: -0.035em;
+  --paper-title-line-height: 1.35;
+  --paper-meta-line-height: 1.55;
 
   /* ========================================================================
      HOMEPAGE: OTHER AFFILIATIONS
@@ -164,7 +183,7 @@
   /* ========================================================================
      PROFILE / EXTERNAL LINK BUTTONS
      ======================================================================== */
-  --button-font-size: clamp(14px, 0.78vw, 16px);
+  --button-font-size: var(--small-font-size);
   --button-radius: 6px;
   --button-gap: 12px;
 
@@ -176,14 +195,14 @@
   --paper-card-radius: 5px;
   --paper-card-gap: 20px;
   --paper-card-background: rgb(209, 209, 209, 0.055);
-  --paper-title-size: clamp(16px, 0.89vw, 19px);
+  --paper-title-size: 16px;
   --paper-title-weight: 550;
-  --paper-meta-size: clamp(14px, 0.78vw, 16px);
+  --paper-meta-size: 15px;
   --journal-logo-width: 96px;
   --journal-logo-height: 100px;
 
   /* Paper-card action buttons -------------------------------------------- */
-  --paper-link-font-size: clamp(12px, 0.65vw, 14px);
+  --paper-link-font-size: var(--caption-font-size);
   --paper-link-radius: 4px;
   --paper-link-padding-y: 3px;
   --paper-link-padding-x: 9px;
@@ -194,13 +213,36 @@
      ======================================================================== */
   --coverage-group-gap: 12px;
   --coverage-label-width: 42px;
-  --coverage-label-size: clamp(12px, 0.625vw, 13px);
-  --coverage-label-weight: 650;
+  --coverage-label-size: var(--caption-font-size);
+  --coverage-label-weight: var(--weight-link);
   --coverage-box-bg: rgba(35, 79, 210, 0.02);
   --coverage-box-border: rgba(146, 170, 241, 0.14);
   --coverage-box-left-border: rgba(35, 79, 210, 0.35);
   --coverage-button-border: rgba(35, 79, 210, 0.28);
   --coverage-button-color: #5a557f;
+}
+
+/* DM2 typography for long-form text and publication section headings. */
+.prose,
+.prose p {
+  font-size: var(--prose-font-size);
+  line-height: var(--line-height-prose);
+}
+
+.paper-section h1,
+.paper-section h2 {
+  font-size: var(--listing-title-size);
+}
+
+@media (min-width: 1600px) {
+  :root {
+    --paper-title-size: clamp(16px, calc(11px + 0.35vw), 20px);
+    --paper-meta-size: clamp(15px, calc(10.5px + 0.29vw), 18px);
+    --paper-link-font-size: clamp(13px, calc(9px + 0.23vw), 15px);
+    --summary-font-size: clamp(14px, calc(10px + 0.23vw), 16px);
+    --paper-title-line-height: 1.4;
+    --paper-meta-line-height: 1.6;
+  }
 }
 
 /* ==========================================================================
@@ -268,7 +310,9 @@ body {
   background: var(--page-bg);
   font-family: var(--sans);
   font-size: var(--body-font-size);
-  line-height: 1.62;
+  font-weight: var(--weight-body);
+  line-height: var(--line-height-body);
+  letter-spacing: normal;
   -webkit-font-smoothing: antialiased;
 }
 
@@ -304,25 +348,30 @@ h1,
 h2,
 h3 {
   margin: 0;
-  line-height: 1.18;
-  letter-spacing: -0.02em;
+  line-height: var(--line-height-heading);
+  letter-spacing: var(--heading-letter-spacing);
 }
 
 h1 {
   font-size: var(--h1-size);
-  font-weight: 600;
+  font-weight: var(--weight-heading);
   margin-bottom: 4px;
+}
+
+.personal-name {
+  font-size: var(--title-font-size);
+  font-weight: 600;
 }
 
 h2 {
   font-size: var(--h2-size);
-  font-weight: 600;
+  font-weight: var(--weight-heading);
   margin-bottom: 18px;
 }
 
 h3 {
   font-size: var(--h3-size);
-  font-weight: 500;
+  font-weight: var(--weight-heading);
   color: var(--ink);
   /* color: rgb(107, 107, 138); */
   /* text-transform: small-caps; */
@@ -332,14 +381,15 @@ h3 {
 
 .subtitle {
   font-size: var(--subtitle-size);
-  line-height: 1.35;
+  line-height: var(--line-height-lead);
   color: var(--muted);
   margin: 0 0 28px;
   max-width: 650px;
 }
 
 .page-intro {
-  font-size: var(--body-font-size);
+  font-size: var(--subtitle-size);
+  line-height: var(--line-height-lead);
   color: var(--ink);
   margin: -2px 0 24px;
   max-width: 760px;
@@ -357,7 +407,7 @@ h3 {
 
 .meta {
   color: var(--muted);
-  font-size: clamp(14px, 0.81vw, 16px);
+  font-size: var(--small-font-size);
 }
 
 
@@ -404,7 +454,7 @@ h3 {
 
 .logo-name {
   font-size: var(--logo-name-size);
-  font-weight: 400;
+  font-weight: var(--weight-body);
 }
 
 .nav {
@@ -421,7 +471,7 @@ h3 {
   text-decoration: none;
   font-size: var(--nav-font-size);
   font-weight: 400;
-  line-height: 1.2;
+  line-height: var(--line-height-body);
   padding: 6px 0 5px;
   border-bottom: 2px solid transparent;
   /* More reliable than font-variant: small-caps across browsers */
@@ -436,7 +486,7 @@ h3 {
 }
 
 .nav a.active {
-  font-weight: 700;
+  font-weight: var(--weight-body);
 }
 
 
@@ -599,7 +649,7 @@ h3 {
 .bio-copy p {
   max-width: 100%;
   font-size: var(--body-font-size);
-  line-height: 1.62;
+  line-height: var(--line-height-body);
 }
 
 .bio-copy p,
@@ -630,7 +680,7 @@ h3 {
 
 .link-row a {
   color: var(--blue);
-  font-weight: 650;
+  font-weight: var(--weight-link);
 }
 
 
@@ -689,8 +739,8 @@ h3 {
 
 .content-section.affiliations-section h3 {
   margin: 0;
-  font-size: clamp(15px, 0.8vw, 17px);
-  line-height: 1.15;
+  font-size: var(--body-font-size);
+  line-height: var(--line-height-heading);
 }
 
 .square-list {
@@ -789,7 +839,7 @@ h3 {
 .funding-text-cell p {
   margin: 0;
   font-size: var(--funding-text-size);
-  line-height: 1.62;
+  line-height: var(--line-height-body);
   color: var(--ink);
 }
 
@@ -846,8 +896,8 @@ h3 {
   color: #5a557f;
   text-decoration: none;
   font-size: var(--button-font-size);
-  font-weight: 500;
-  line-height: 1.2;
+  font-weight: var(--weight-body);
+  line-height: var(--line-height-body);
 }
 
 .profile-button:hover {
@@ -1007,10 +1057,11 @@ h3 {
 .paper-title {
   margin: 0;
   color: var(--blue);
+  font-variant: normal;
   font-size: var(--paper-title-size);
   font-weight: var(--paper-title-weight);
-  line-height: 1.35;
-  letter-spacing: -0.01em;
+  line-height: var(--paper-title-line-height);
+  letter-spacing: var(--heading-letter-spacing);
 }
 
 .paper-title a {
@@ -1026,13 +1077,13 @@ h3 {
   margin: 6px 0 0;
   color: var(--muted);
   font-size: var(--paper-meta-size);
-  line-height: 1.45;
+  line-height: var(--paper-meta-line-height);
 }
 
 .journal-name {
   color: var(--ink);
   font-style: italic;
-  font-weight: 500;
+  font-weight: var(--weight-body);
   text-decoration: underline;
   text-decoration-thickness: 1px;
   text-underline-offset: 3px;
@@ -1077,7 +1128,7 @@ h3 {
   border-radius: 999px;
   color: var(--muted);
   font-size: var(--coverage-label-size);
-  line-height: 1.3;
+  line-height: var(--line-height-body);
 }
 
 /* When media coverage is placed as a direct child of .paper-card,
@@ -1129,8 +1180,8 @@ h3 {
   text-decoration: none;
 
   font-size: var(--paper-link-font-size);
-  font-weight: 500;
-  line-height: 1;
+  font-weight: var(--weight-link);
+  line-height: var(--line-height-body);
 }
 
 
@@ -1237,7 +1288,7 @@ h3 {
   margin: 0 auto;
   padding: 28px var(--side-padding) 52px;
   color: var(--muted);
-  font-size: clamp(13px, 0.73vw, 15px);
+  font-size: var(--small-font-size);
 }
 
 .footer-inner {
@@ -1298,10 +1349,10 @@ h3 {
   margin: 0 0 2px;
   /* color: var(--blue); */
   color: var(--muted);
-  font-size: clamp(12px, 0.68vw, 14px);
-  font-weight: 450;
-  line-height: 1.2;
-  letter-spacing: 0.04em;
+  font-size: var(--summary-font-size);
+  font-weight: var(--weight-link);
+  line-height: var(--line-height-body);
+  letter-spacing: normal;
   font-variant: small-caps;
 }
 
@@ -1318,9 +1369,9 @@ h3 {
   margin: 3px 0 0;
   color: var(--muted);
   font-size: var(--coverage-label-size);
-  /* font-weight: var(--coverage-label-weight); */
-  line-height: 1.2;
-  letter-spacing: 0.03em;
+  font-weight: var(--coverage-label-weight);
+  line-height: var(--line-height-body);
+  letter-spacing: normal;
   /* text-transform: uppercase; */
 }
 
@@ -1339,7 +1390,7 @@ h3 {
   background: #fff;
   color: var(--coverage-button-color);
   font-size: var(--coverage-label-size);
-  font-weight: 500;
+  font-weight: var(--weight-link);
   border-radius: 150px;
   
 }
@@ -1400,10 +1451,10 @@ h3 {
 .contact-card-label {
   margin: 0 0 14px;
   color: var(--blue);
-  font-size: var(--h3-size);
-  font-weight: 650;
-  letter-spacing: 0.06em;
-  line-height: 1.2;
+  font-size: var(--caption-font-size);
+  font-weight: var(--weight-label);
+  letter-spacing: 0.22em;
+  line-height: var(--line-height-body);
   /* font-variant: small-caps; */
 }
 
@@ -1412,7 +1463,7 @@ h3 {
   margin-bottom: 18px;
   color: var(--ink);
   font-size: var(--h3-size);
-  font-weight: 650;
+  font-weight: var(--weight-heading);
 }
 
 /* Each row of contact information.
@@ -1436,14 +1487,14 @@ h3 {
 /* Labels such as Address, Office, Phone, Email */
 .contact-detail-label {
   color: var(--muted);
-  font-size: clamp(12px, 0.68vw, 14px);
-  font-weight: 650;
+  font-size: var(--small-font-size);
+  font-weight: var(--weight-link);
 }
 
 /* Values in the right column */
 .contact-detail-value {
   color: var(--ink);
-  line-height: 1.6;
+  line-height: var(--line-height-body);
 }
 
 /* Button row at bottom of contact card */
@@ -1472,8 +1523,8 @@ h3 {
 }
 
 .dm2-prose p {
-  font-size: var(--body-font-size);
-  line-height: 1.62;
+  font-size: var(--prose-font-size);
+  line-height: var(--line-height-prose);
 }
 
 /* ==========================================================================
@@ -1612,7 +1663,7 @@ h3 {
 
   .content-section.affiliations-section h3 {
     margin: 0;
-    line-height: 1.15;
+    line-height: var(--line-height-heading);
   }
 
   .square-list {
@@ -1623,7 +1674,7 @@ h3 {
   .square-list li {
     margin-bottom: 8px;
     padding-left: 16px;
-    line-height: 1.45;
+    line-height: var(--line-height-body);
   }
 
   .square-list li:last-child {
@@ -1662,7 +1713,7 @@ h3 {
 
   .funding-text-cell p {
     font-size: var(--funding-text-size);
-    line-height: 1.62;
+    line-height: var(--line-height-body);
   }
 
   /* Mobile profile buttons ----------------------------------------------- */
