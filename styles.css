@@ -145,7 +145,7 @@
   --caption-font-size: 13px;
   --summary-font-size: var(--small-font-size);
   --weight-body: 400;
-  --weight-heading: 700;
+  --weight-heading: 400;
   --weight-link: 700;
   --weight-label: 800;
   --line-height-body: 1.55;
@@ -197,7 +197,7 @@
   --paper-card-gap: 20px;
   --paper-card-background: rgb(209, 209, 209, 0.055);
   --paper-title-size: 16px;
-  --paper-title-weight: 550;
+  --paper-title-weight: 400;
   --paper-meta-size: 15px;
   --journal-logo-width: 96px;
   --journal-logo-height: 100px;
@@ -341,15 +341,18 @@ a {
   text-underline-offset: 3px;
 }
 
-/* a:hover { */
-  /* color: var(--blue); */
-  /* text-decoration-color: var(--blue); */
-/* } */
+/* Match the funding links' hover color across the home page. */
+body.home-page a:hover,
+body.home-page a:focus-visible {
+  color: var(--blue);
+  text-decoration-color: var(--blue);
+}
 
 h1,
 h2,
 h3 {
   margin: 0;
+  font-variant: small-caps;
   line-height: var(--line-height-heading);
   letter-spacing: var(--heading-letter-spacing);
 }
@@ -357,6 +360,7 @@ h3 {
 h1 {
   font-size: var(--h1-size);
   font-weight: var(--weight-heading);
+  font-variant: small-caps;
   margin-bottom: 4px;
 }
 
@@ -472,27 +476,36 @@ h3 {
 }
 
 .nav a {
+  position: relative;
   white-space: nowrap;
   color: var(--ink);
   text-decoration: none;
   font-size: var(--nav-font-size);
   font-weight: 400;
   line-height: var(--line-height-body);
-  padding: 6px 0 5px;
-  border-bottom: 2px solid transparent;
+  padding: 6px 0;
   /* More reliable than font-variant: small-caps across browsers */
   font-variant: normal;
   text-transform: none;
 }
 
-.nav a:hover,
-.nav a.active {
-  color: var(--ink);
-  /* border-bottom-color: var(--blue);*/  /* Blue underline under active/hovered menu item */
+body .nav a:hover,
+body .nav a:focus-visible,
+body .nav a.active,
+body .nav a[aria-current="page"] {
+  color: #222222;
 }
 
-.nav a.active {
-  font-weight: var(--weight-body);
+/* Match the DM² Lab website's active-page underline. */
+.nav a.active::after,
+.nav a[aria-current="page"]::after {
+  content: "";
+  position: absolute;
+  right: 0;
+  bottom: -15px;
+  left: 0;
+  height: 2px;
+  background: #3062ff;
 }
 
 
@@ -1060,6 +1073,12 @@ h3 {
   min-width: 0;
 }
 
+.research-page,
+.media-coverage-page {
+  --paper-title-weight: 400;
+  --weight-link: 400;
+}
+
 .paper-title {
   margin: 0;
   color: var(--blue);
@@ -1512,6 +1531,86 @@ h3 {
 /* ========================================================================== 
    16. DM2 LAB PAGE
    ========================================================================== */
+
+/* Funded projects use the same type, borders, and buttons as research. */
+.funded-projects-page .page-header {
+  margin-bottom: 36px;
+  padding-bottom: 24px;
+  border-bottom: 1px solid var(--line);
+}
+
+.funded-project {
+  padding: 0 0 38px;
+}
+
+.funded-project + .funded-project {
+  border-top: 1px solid var(--line);
+  padding-top: 38px;
+}
+
+.project-meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 24px;
+  margin: 0 0 12px;
+  color: var(--muted);
+  font-size: var(--small-font-size);
+  font-weight: 700;
+}
+
+.project-meta span {
+  color: var(--muted);
+  font-weight: var(--weight-body);
+}
+
+.funded-project > h2 {
+  color: var(--blue);
+  font-size: min(calc(var(--paper-title-size) + 2px), calc(var(--h1-size) - 2px));
+  line-height: var(--line-height-heading);
+  font-weight: var(--weight-heading);
+}
+
+.funded-project .project-description {
+  max-width: none;
+  margin: 0 0 24px;
+}
+
+.project-conclusion {
+  margin: 24px 0;
+}
+
+.project-funding {
+  display: grid;
+  grid-template-columns: 180px minmax(0, 1fr);
+  align-items: center;
+  gap: 28px;
+  margin-top: 24px;
+  padding: 22px 24px;
+  border: 1px solid var(--card-border2);
+  border-radius: var(--paper-card-radius);
+  background: var(--paper-card-background);
+}
+
+.project-funding img {
+  width: 100%;
+  max-height: 100px;
+  object-fit: contain;
+}
+
+.project-funding p {
+  margin: 0 0 12px;
+}
+
+@media (max-width: 900px) {
+  .project-funding {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .project-funding img {
+    width: 180px;
+    max-width: 100%;
+  }
+}
 
 .dm2-page {
   padding-bottom: 56px;
