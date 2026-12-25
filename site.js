@@ -2,18 +2,17 @@
 document.querySelectorAll('.site-header .nav').forEach((nav) => {
   const header = nav.closest('.header-inner');
   const button = document.createElement('button');
-  const mobile = window.matchMedia('(max-width: 900px)');
+  const mobile = window.matchMedia('(max-width: 860px), (hover: none) and (pointer: coarse)');
   nav.id = 'main-navigation';
   button.type = 'button';
   button.className = 'nav-toggle';
   button.setAttribute('aria-controls', nav.id);
-  button.innerHTML = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M3 6h18M3 12h18M3 18h18" /></svg>';
+  button.innerHTML = "<span class=\"nav-toggle-icon\" aria-hidden=\"true\"></span><span class=\"nav-toggle-label\">Menu</span>";
 
   const setOpen = (open) => {
     nav.classList.toggle('is-open', open);
     button.setAttribute('aria-expanded', String(open));
     button.setAttribute('aria-label', open ? 'Close navigation menu' : 'Open navigation menu');
-    button.querySelector('path').setAttribute('d', open ? 'M6 6l12 12M6 18L18 6' : 'M3 6h18M3 12h18M3 18h18');
   };
 
   setOpen(false);
