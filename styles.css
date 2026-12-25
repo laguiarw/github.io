@@ -41,7 +41,7 @@
   --blue: rgb(35, 79, 210);              /* Main blue: paper titles, hover states, active elements */
   --lightblueBG: #eef2fc;                /* Very light blue: button hover background */
   /* --ink: rgb(51, 51, 51);                Main body text color */
-  --ink: #2f2f31;            /* Main body text */
+  --ink: #414141;            /* Main body text */
   
   --muted: #777777;                      /* Grey text: subtitles, metadata, labels */
   --line: #e7e7e2;                       /* Default subtle divider line color */
@@ -473,7 +473,7 @@ h3 {
 
 .nav a {
   white-space: nowrap;
-  color: #333;
+  color: var(--ink);
   text-decoration: none;
   font-size: var(--nav-font-size);
   font-weight: 400;
@@ -487,7 +487,7 @@ h3 {
 
 .nav a:hover,
 .nav a.active {
-  color: #333;
+  color: var(--ink);
   /* border-bottom-color: var(--blue);*/  /* Blue underline under active/hovered menu item */
 }
 
@@ -1610,7 +1610,6 @@ h3 {
     grid-row: 1 / span 2;
   }
 
-  .home-intro-combined .intro-text > h1,
   .home-intro-combined .intro-text > .subtitle {
     margin-bottom: 0;
   }
