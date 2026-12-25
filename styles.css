@@ -74,7 +74,7 @@
      ======================================================================== */
   --header-logo-width: 44px;             /* Size of the LA logo in the header */
   --header-padding-y: 20px;              /* Vertical padding of the header */
-  --nav-font-size: 17px;                 /* Navigation text size */
+  --nav-font-size: clamp(15px, 0.8vw, 17px); /* Navigation text size */
   --nav-gap: 20px;                       /* Space between nav items */
 
   /* ========================================================================
@@ -130,11 +130,12 @@
   /* ========================================================================
      TEXT SIZES
      ======================================================================== */
-  --body-font-size: 16px;
-  --h1-size: 22px;
+  --body-font-size: clamp(15px, 0.8vw, 17px);
+  --h1-size: clamp(20px, 1.15vw, 26px);
+  --logo-name-size: clamp(18px, 0.9vw, 22px);
   --h2-size: 18px;
   --h3-size: 17px;
-  --subtitle-size: 17px;
+  --subtitle-size: clamp(15px, 0.8vw, 17px);
 
   /* ========================================================================
      HOMEPAGE: OTHER AFFILIATIONS
@@ -218,7 +219,6 @@
     /* Slightly larger header and navigation */
     --header-logo-width: 50px;
     --header-padding-y: 24px;
-    --nav-font-size: 17px;
     --nav-gap: 24px;
 
     /* Larger homepage layout */
@@ -234,11 +234,8 @@
     --portrait-width: 270px;
 
     /* Larger text */
-    --body-font-size: 16px;
-    --h1-size: 22px;
     --h2-size: 18px;
     --h3-size: 17px;
-    --subtitle-size: 17px;
 
     /* Funding and buttons */
     --funding-text-size: 16px;
@@ -254,10 +251,6 @@
     --journal-logo-height: 110px;
   }
 
-  /* Header name next to the logo */
-  .site-header .logo-link .logo-name {
-    font-size: 20px;
-  }
 }
 /* ========================================================================== 
    2. BASIC RESET AND PAGE DEFAULTS
@@ -352,7 +345,7 @@ h3 {
 }
 
 .page-intro {
-  font-size: 16px;
+  font-size: var(--body-font-size);
   color: var(--ink);
   margin: -2px 0 24px;
   max-width: 760px;
@@ -416,7 +409,7 @@ h3 {
 }
 
 .logo-name {
-  font-size: 19px;
+  font-size: var(--logo-name-size);
   font-weight: 400;
 }
 
@@ -586,7 +579,7 @@ h3 {
   top: 0;
   left: var(--home-line-left);
   width: min(100%, var(--intro-line-width));
-  height: 0.5px;
+  height: 1px;
   background: var(--line);
   transform: translateX(var(--home-line-translate-x));
 }
@@ -1512,7 +1505,7 @@ h3 {
   }
 
   body {
-    font-size: 16px;
+    font-size: var(--body-font-size);
   }
 
   .layout,
@@ -1761,10 +1754,6 @@ h3 {
   :root {
     --side-padding-mobile: 20px;
     --home-top-space: 40px;
-  }
-
-  .nav a {
-    font-size: 13.5px;
   }
 
   .profile-button {
