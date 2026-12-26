@@ -2198,8 +2198,8 @@ body .nav a[aria-current="page"] {
 .recent-news .news-entry:last-child { border-bottom: 0; }
 .recent-news .news-timing { padding-top: 3px; }
 .recent-news .news-date { font-size: var(--small-font-size); }
-.recent-news .news-title { margin: 0; line-height: 1.55; }
-.recent-news .news-title a { color: var(--ink); font-weight: 500; text-decoration: none; }
+.recent-news .news-title { margin: 0; line-height: 1.55; font-weight: 400; }
+.recent-news .news-title a { color: var(--ink); font-weight: inherit; text-decoration: none; }
 .recent-news .news-title a:hover { color: var(--blue); text-decoration: underline; text-underline-offset: 4px; }
 .recent-news a:focus-visible { outline: 2px solid var(--blue); outline-offset: 4px; border-radius: 2px; }
 .recent-news .news-copy > p { margin-top: 8px; color: var(--muted); font-size: var(--small-font-size); }
