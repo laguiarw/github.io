@@ -1,0 +1,229 @@
+/* One local data source powers the News page and homepage preview. */
+(() => {
+  const categories = ['Talks', 'Organized Events', 'Grants', 'Publications', 'Research visits', 'Professional Appointments', 'Media'];
+  const entries = [...(window.newsEntries || [])].sort((a, b) => b.date.localeCompare(a.date));
+  const now = new Date();
+  const localDate = date => [date.getFullYear(), String(date.getMonth() + 1).padStart(2, '0'), String(date.getDate()).padStart(2, '0')].join('-');
+  const today = localDate(now);
+  const sixMonthsAgo = new Date(now.getFullYear(), now.getMonth() - 6, 1);
+  const lastDay = new Date(sixMonthsAgo.getFullYear(), sixMonthsAgo.getMonth() + 1, 0).getDate();
+  sixMonthsAgo.setDate(Math.min(now.getDate(), lastDay));
+  const recentStart = localDate(sixMonthsAgo);
+  // Bounds schedule partial dates without inventing precision in their display.
+  const boundary = (date, end = false) => {
+    if (date.length === 4) return `${date}-${end ? '12-31' : '01-01'}`;
+    if (date.length === 7) {
+      const last = new Date(Number(date.slice(0, 4)), Number(date.slice(5, 7)), 0).getDate();
+      return `${date}-${end ? last : '01'}`;
+    }
+    return date;
+  };
+  const isUpcoming = entry => boundary(entry.date) > today ||
+    (['Organized Events', 'Talks'].includes(entry.category) && boundary(entry.endDate || entry.date, true) >= today);
+  const past = entries.filter(entry => !isUpcoming(entry));
+  const latest = past.slice(0, 3);
+  const recentEntries = past.filter(entry => {
+    const date = entry.endDate || entry.date;
+    // A year alone cannot establish that an entry falls within six months.
+    return date.length > 4 && boundary(date, true) >= recentStart;
+  });
+  const upcoming = entries.filter(isUpcoming).sort((a, b) => a.date.localeCompare(b.date));
+  const archived = past.filter(entry => !recentEntries.includes(entry));
+  const make = (tag, className, text) => {
+    const node = document.createElement(tag);
+    if (className) node.className = className;
+    if (text) node.textContent = text;
+    return node;
+  };
+  const formatDate = value => {
+    if (value.length === 4) return value;
+    return new Intl.DateTimeFormat('en-GB', {
+      year: 'numeric', month: 'short', ...(value.length === 10 ? {day: 'numeric'} : {}), timeZone: 'UTC'
+    }).format(new Date(`${boundary(value)}T12:00:00Z`));
+  };
+  const dateLabel = entry => {
+    if (!entry.endDate || entry.date === entry.endDate) return formatDate(entry.date);
+    if (entry.date.length === 10 && entry.endDate.length === 10 && entry.date.slice(0, 7) === entry.endDate.slice(0, 7)) {
+      return `${Number(entry.date.slice(8))}–${formatDate(entry.endDate)}`;
+    }
+    return `${formatDate(entry.date)} – ${formatDate(entry.endDate)}`;
+  };
+  const article = (entry, compact = false) => {
+    const node = make('article', 'news-entry');
+    if (!compact) node.id = entry.id;
+    const timing = make('div', 'news-timing');
+    const time = make('time', 'news-date', dateLabel(entry));
+    time.dateTime = entry.date;
+    timing.append(time);
+    node.append(timing);
+    const content = make('div', `news-copy${!compact && entry.logo ? ' news-copy-with-logo' : ''}`);
+    let logo;
+    if (!compact && entry.logo) {
+      logo = make('img', `news-logo${entry.logo.tone === 'dark' ? ' news-logo-dark' : ''}`);
+      logo.src = entry.logo.src;
+      logo.alt = entry.logo.alt;
+      logo.width = 90;
+      logo.height = 32;
+      logo.loading = 'lazy';
+      logo.decoding = 'async';
+    }
+    if (!compact) {
+      const meta = make('div', 'news-meta');
+      const category = make('span', 'news-category', entry.category);
+      category.setAttribute('data-category', entry.category);
+      meta.append(category);
+      if (entry.online) meta.append(make('span', 'news-status', 'Online'));
+      if (!compact && isUpcoming(entry)) meta.append(make('span', 'news-status', boundary(entry.date) <= today ? 'In progress' : 'Forthcoming'));
+      if (logo) {
+        const header = make('div', 'news-entry-header');
+        header.append(meta, logo);
+        content.append(header);
+      } else content.append(meta);
+    }
+    const title = make('h3', 'news-title');
+    if (compact) {
+      const link = make('a', '', entry.title);
+      link.href = `news.html#${entry.id}`;
+      title.append(link);
+    } else title.textContent = entry.title;
+    content.append(title);
+    if (entry.category !== 'Talks' && entry.description) content.append(make('p', '', entry.description));
+    if (!compact && entry.links?.length) {
+      const links = make('p', 'news-links');
+      entry.links.forEach((item, index) => {
+        if (index) links.append(document.createTextNode(' · '));
+        const link = make('a', '', item.label);
+        link.href = item.url;
+        if (item.label === 'More info' || ['Talks', 'Organized Events'].includes(entry.category)) {
+          link.target = '_blank';
+          link.rel = 'noopener noreferrer';
+          link.setAttribute('aria-label', `${item.label}: ${entry.title} (opens in a new tab)`);
+        }
+        links.append(link);
+      });
+      content.append(links);
+    }
+    if (!compact && entry.image) {
+      const figure = make('figure', 'news-photo');
+      const image = make('img');
+      image.src = entry.image.src;
+      image.alt = entry.image.alt;
+      image.loading = 'lazy';
+      figure.append(image);
+      if (entry.image.caption) figure.append(make('figcaption', '', entry.image.caption));
+      content.append(figure);
+    }
+    node.append(content);
+    return node;
+  };
+  const recent = document.querySelector('[data-recent-news]');
+  if (recent && entries.length) recent.replaceChildren(...latest.map(entry => article(entry, true)));
+  const root = document.querySelector('[data-news-archive]');
+  if (!root || !entries.length) return;
+  root.replaceChildren();
+  const controls = make('div', 'news-controls');
+  const output = make('div', 'news-sections');
+  let selectedCategory = 'all';
+  const filterButtons = [];
+  const filterGroup = (legend, values) => {
+    const group = make('fieldset', 'news-filter-group');
+    group.append(make('legend', '', legend));
+    const buttons = make('div', 'news-filter-options');
+    values.forEach(([value, label]) => {
+      const button = make('button', 'news-filter', label);
+      button.type = 'button';
+      button.setAttribute('aria-pressed', String(value === 'all'));
+      button.setAttribute('aria-controls', 'news-results');
+      button.setAttribute('data-category', value);
+      filterButtons.push({button, value});
+      button.addEventListener('click', () => {
+        selectedCategory = value;
+        render();
+      });
+      buttons.append(button);
+    });
+    group.append(buttons);
+    controls.append(group);
+  };
+  filterGroup('Category', [['all', 'All'], ...categories.map(category => [category, category])]);
+  const toolbar = make('div', 'news-filter-summary');
+  const count = make('p', 'news-result-count');
+  count.setAttribute('role', 'status');
+  count.setAttribute('aria-live', 'polite');
+  const reset = make('button', 'news-reset', 'Reset filters');
+  reset.type = 'button';
+  reset.addEventListener('click', () => {
+    selectedCategory = 'all';
+    render();
+  });
+  toolbar.append(count, reset);
+  controls.append(toolbar);
+  output.id = 'news-results';
+  const section = (title, items, className, id) => {
+    if (!items.length) return;
+    const group = make('section', `news-group ${className}`);
+    const heading = make('h2', '', title);
+    heading.id = id;
+    group.setAttribute('aria-labelledby', id);
+    const list = make('div', 'news-list');
+    items.forEach(entry => list.append(article(entry)));
+    group.append(heading, list);
+    root.append(group);
+  };
+  const archive = (items, filtered) => {
+    if (!items.length) return;
+    const group = make('div', 'news-years');
+    [...new Set(items.map(entry => entry.date.slice(0, 4)))].forEach(year => {
+      const records = items.filter(entry => entry.date.startsWith(year));
+      const details = make('details', 'news-year');
+      details.open = filtered;
+      const summary = make('summary', 'news-year-summary');
+      summary.append(make('span', 'news-year-label', year), make('span', 'news-year-count', `${records.length} ${records.length === 1 ? 'entry' : 'entries'}`));
+      const list = make('div', 'news-list');
+      records.forEach(entry => list.append(article(entry)));
+      details.append(summary, list);
+      group.append(details);
+    });
+    output.append(group);
+  };
+  function render() {
+    const filtered = selectedCategory !== 'all';
+    filterButtons.forEach(({button, value}) => button.setAttribute('aria-pressed', String(value === selectedCategory)));
+    reset.disabled = !filtered;
+    output.replaceChildren();
+    if (filtered) {
+      const matches = archived.filter(entry => entry.category === selectedCategory);
+      count.textContent = `${matches.length} archive ${matches.length === 1 ? 'entry' : 'entries'} · ${selectedCategory}`;
+      archive(matches, true);
+      if (!matches.length) output.append(make('p', 'news-empty', 'No news matches this category. Choose another category or reset the filter.'));
+    } else {
+      count.textContent = `${archived.length} archive entries · All categories`;
+      archive(archived, false);
+    }
+  }
+  const revealHash = () => {
+    let id;
+    try { id = decodeURIComponent(location.hash.slice(1)); } catch { return; }
+    if (!id || !entries.some(entry => entry.id === id)) return;
+    let target = document.getElementById(id);
+    if (!target) {
+      selectedCategory = 'all';
+      render();
+      target = document.getElementById(id);
+    }
+    const details = target?.closest('details');
+    if (details) details.open = true;
+    target?.scrollIntoView();
+  };
+  // Keep the overview in place; filters replace only the archive below it.
+  section('Recent and Upcoming Events', [...upcoming, ...recentEntries], 'news-recent-upcoming', 'news-recent-upcoming-title');
+  const archiveSection = make('section', 'news-group news-archive');
+  const archiveHeading = make('h2', '', 'Archive');
+  archiveHeading.id = 'news-archive-title';
+  archiveSection.setAttribute('aria-labelledby', archiveHeading.id);
+  archiveSection.append(archiveHeading, controls, output);
+  root.append(archiveSection);
+  render();
+  revealHash();
+  window.addEventListener('hashchange', revealHash);
+})();

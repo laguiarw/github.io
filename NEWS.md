@@ -1,0 +1,41 @@
+# Maintaining news
+
+Edit **news-data.js** to update both the full News page and the homepage's three most recent entries. No build, framework, server API or dependency installation is needed; the local scripts also work when opening the HTML files directly.
+
+Copy an existing object in `window.newsEntries` and change these fields:
+
+```js
+{
+  "id": "2027-04-15-short-stable-slug",
+  "date": "2027-04-15",
+  "category": "Talks",
+  "title": "Short descriptive title",
+  "description": "One or two factual sentences in the first person.",
+  "links": [{"label": "View the programme", "url": "https://example.org/programme"}]
+}
+```
+
+- Use a unique, stable `id`; homepage titles link to this anchor in the archive.
+- Use ISO dates (`YYYY-MM-DD`, `YYYY-MM`, or `YYYY`) at the precision documented by the source. Never invent a day. Optional `endDate` records the end of a multi-day event.
+- Entries sort automatically by date, newest first, and are grouped by year. Month-only dates follow dated entries in that month; year-only dates follow dated entries in that year. Equal dates retain file order.
+- Set `category` to exactly one of: `Talks`, `Organized Events`, `Grants`, `Publications`, `Research visits`, `Professional Appointments`, or `Media`. These labels drive the entry tags and the category filter. Each category uses a distinct pastel color, defined in `styles.css`. Year navigation uses the collapsible archive headings.
+- Recent and Upcoming Events combines all forthcoming items (nearest first) with all past entries from the last six calendar months (newest first), across every category. The cutoff is inclusive and updates on each page load; end-of-month cutoffs use the last valid day of the target month. Multi-day events qualify by their end date, and month-only dates qualify when their month overlaps the window. Year-only dates remain in the archive because they cannot establish whether an entry falls within six months. The homepage's compact Recent News preview still shows the three latest past entries. Talks and organized events retain their forthcoming/in-progress status through their `endDate` (or `date` for one-day events), then automatically join past news on the next page load. Dates use the visitor's local calendar day. Write descriptions without a hard-coded “Forthcoming” label: it is generated automatically.
+- Recent and Upcoming Events always stays above the category filters. Filters apply only to the archive, which excludes entries already displayed in that overview. All archive years are collapsed by default, including the current year. Each year heading counts the entries inside that group. Category filters open all matching archive years, without an additional results heading; result counts refer only to archive entries. Reset collapses all years again. Direct links to an entry open its year so the target is visible. There is no separate Highlights section or featured status.
+- Month/year-only dates retain their display precision. For scheduling, future periods begin on their first day; events with month/year-only end dates stay upcoming through the end of that period. Use exact dates for events whenever the source provides them.
+- For `Talks`, use a title such as “Presentation at the Firms, Innovation, Regulation, Markets, and Strategy (FIRMS) Seminar at CEMFI”. Use the full documented seminar/event name, with its acronym in parentheses where available. Omit `description` for talks: only the title and relevant links are displayed, including in the homepage preview. Other categories retain their descriptions.
+- Set `"online": true` when a source explicitly records an online talk or event. An “Online” label appears immediately next to its category tag on the News page. Omit the field otherwise; do not infer the format from the institution or date. The PEC (May 2026), Wenlan (April 2024), and ITAM (December 2023) seminars are marked online based on the DM² archive.
+- `links` can be empty. Use full external URLs or valid local paths. Text fields are plain text, not HTML.
+- Links for talks and organized events, and any links labeled `More info`, automatically open in a new tab with `noopener noreferrer`. Other links keep their existing behavior.
+- Use `logo: {src: "assets/institution-logo.svg", alt: "Institution name"}` to place a local logo at the top right of a news entry. Optional `tone: "dark"` adds a dark backing for white artwork. Logos keep their proportions and use a smaller top-right area on mobile; they are omitted from the compact homepage preview. The initial mapping follows the DM² archive's institutions, funders, journals and media outlets. The two forthcoming UZH workshops use the media-bias workshop or UZH logo. A valid CESifo JPG was copied from the authorized local DM² assets; the file named `cesifo-logo-source.pdf` contains HTML rather than a PDF and is not used.
+- Optionally add `image: {src: "assets/photo.jpeg", alt: "Meaningful description", caption: "Optional caption"}`. Save the image locally. Images appear only in the full archive; reserve them for significant occasions.
+- After editing, reload `index.html` and `news.html`. Use a hard refresh if your browser shows cached content; adding an entry requires editing only `news-data.js`.
+
+The initial selection was adapted from the local DM² Lab `github.io/news.html` archive in December 2026. Other members' activities and recruitment were excluded; shared presentation entries retain only Luis's contribution. The workshop photograph and the logos are stored locally. Event links point to the original DM² event pages, without fetching their content at runtime. Dates and publication titles preserve the archive's information.
+
+The shared renderer is `news.js`; styling is scoped to news classes in `styles.css`. Existing navigation remains static HTML, so any future menu change should be made in every page with a header. With JavaScript disabled, navigation and existing pages still work; news areas provide a fallback link.
+
+The Archive heading remains above its category filters and year groups, including while a filter is active. Filtering replaces only the year groups; the heading, controls, and Recent and Upcoming Events remain in place.
+
+Run the dependency-free interaction checks with `node --test tests/news.test.cjs`. They cover category filtering, empty results, reset, grouping, event end dates, deep links, and the homepage preview. They do not replace browser layout testing.
+
+For a future common source, both websites could consume a shared JSON export with stable IDs, dates, people, links and separate personal/lab descriptions. Copy or synchronize that export into each repository before publishing. Keeping a local copy avoids coupling either live website to the other's availability. No changes were made to the DM² website.
