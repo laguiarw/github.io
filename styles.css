@@ -2284,6 +2284,18 @@ body .nav a[aria-current="page"] {
 /* The dense UZH wordmark needs a smaller box to balance the other logos. */
 .news-logo[src="assets/uzh_acronym.png"] { width: 48px; height: 18px; }
 
+/* More visible section dividers, scoped to the homepage. */
+.home-page { --home-line-color: #d6d8d2; }
+.home-page .intro-body-band::before,
+.home-page .intro-body-band::after,
+.home-page .affiliations-section::after,
+.home-page .funding-strip::after {
+  height: 1px;
+  background: var(--home-line-color);
+}
+.home-page .recent-news,
+.home-page .footer-inner { border-top: 1px solid var(--home-line-color); }
+
 /* A compact affiliation row within the existing homepage layout. */
 .home-page .funding-logo.dm2-logo { max-width: 140px; }
 .home-page .home-intro-combined > .profile-buttons { margin-top: 64px; }
