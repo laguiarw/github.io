@@ -2215,7 +2215,7 @@ body .nav a[aria-current="page"] {
 }
 
 /* News controls and editorial sections. Keep these scoped to the News page. */
-.news-page > .page-header h1 { font-size: clamp(28px, 2.4vw, 34px); font-weight: 400; }
+.news-page > .page-header h1 { font-size: var(--h1-size); font-weight: 400; }
 .news-intro { margin: 10px 0 0; color: var(--muted); }
 .news-controls { padding-bottom: 22px; border-bottom: 1px solid var(--line); margin-bottom: 28px; }
 .news-filter-group { border: 0; padding: 0; margin: 0 0 14px; min-width: 0; }
@@ -2249,9 +2249,9 @@ body .nav a[aria-current="page"] {
 .news-category[data-category="Professional Appointments"], .news-filter[data-category="Professional Appointments"] { --category-bg: #f8e8ed; --category-ink: #82465c; }
 .news-category[data-category="Media"], .news-filter[data-category="Media"] { --category-bg: #e6f1f5; --category-ink: #35616e; }
 .news-status { color: var(--muted); font-size: 12px; line-height: 1.5; }
-.news-recent-upcoming { background: color-mix(in srgb, var(--lightblueBG) 25%, var(--page-bg)); border: 1px solid var(--line); border-radius: 4px; padding: 22px 24px 4px; }
+.news-recent-upcoming { background: var(--paper-card-background); border: 1px solid var(--card-border2); border-radius: var(--paper-card-radius); padding: 22px 24px 4px; }
 .news-recent-upcoming .news-list { display: grid; row-gap: 10px; }
-.news-recent-upcoming > h2 { font-weight: 400; border-bottom: 1px solid var(--line); padding-bottom: 16px; }
+.news-recent-upcoming > h2 { font-size: calc(var(--h2-size) - 2px); font-weight: 400; border-bottom: 1px solid var(--line); padding-bottom: 16px; }
 .news-recent-upcoming .news-entry { position: relative; }
 .news-recent-upcoming .news-entry-header { padding-right: 84px; }
 .news-recent-upcoming .news-logo { position: absolute; top: 8px; right: 0; width: 72px; height: 26px; object-position: right top; }
