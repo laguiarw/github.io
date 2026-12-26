@@ -2288,9 +2288,12 @@ body .nav a[aria-current="page"] {
 .home-page .funding-logo.dm2-logo { max-width: 140px; }
 .home-page .home-intro-combined > .profile-buttons { margin-top: 64px; }
 .home-page .funding-logo.erc-logo { max-width: 115px; }
-.home-page .uzh-logo { width: min(100%, 140px); }
+.home-page .uzh-logo { width: min(100%, 155px); }
 @media (max-width: 900px) {
-  .home-page .home-intro-combined .uzh-logo { width: min(120px, 30vw); }
+  .home-page .home-intro-combined .uzh-logo { width: min(135px, 34vw); }
+}
+@media (max-width: 520px) {
+  .home-page .home-intro-combined .intro-media { margin-top: 28px; }
 }
 .home-page .content-section.affiliations-section {
   grid-template-columns: auto minmax(0, 1fr);
