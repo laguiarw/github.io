@@ -146,7 +146,7 @@
   root.replaceChildren();
   const controls = make('div', 'news-controls');
   const output = make('div', 'news-sections');
-  let selectedCategory = 'all';
+  const selectedCategories = new Set();
   const filterButtons = [];
   const filterGroup = (legend, values) => {
     const group = make('fieldset', 'news-filter-group');
@@ -160,7 +160,9 @@
       button.setAttribute('data-category', value);
       filterButtons.push({button, value});
       button.addEventListener('click', () => {
-        selectedCategory = value;
+        if (value === 'all') selectedCategories.clear();
+        else if (selectedCategories.has(value)) selectedCategories.delete(value);
+        else selectedCategories.add(value);
         render();
       });
       buttons.append(button);
@@ -176,7 +178,7 @@
   const reset = make('button', 'news-reset', 'Reset filters');
   reset.type = 'button';
   reset.addEventListener('click', () => {
-    selectedCategory = 'all';
+    selectedCategories.clear();
     render();
   });
   toolbar.append(count, reset);
@@ -210,15 +212,15 @@
     output.append(group);
   };
   function render() {
-    const filtered = selectedCategory !== 'all';
-    filterButtons.forEach(({button, value}) => button.setAttribute('aria-pressed', String(value === selectedCategory)));
+    const filtered = selectedCategories.size > 0;
+    filterButtons.forEach(({button, value}) => button.setAttribute('aria-pressed', String(value === 'all' ? !filtered : selectedCategories.has(value))));
     reset.disabled = !filtered;
     output.replaceChildren();
     if (filtered) {
-      const matches = archived.filter(entry => entry.category === selectedCategory);
-      count.textContent = `${matches.length} archive ${matches.length === 1 ? 'entry' : 'entries'} · ${selectedCategory}`;
+      const matches = archived.filter(entry => selectedCategories.has(entry.category));
+      count.textContent = `${matches.length} archive ${matches.length === 1 ? 'entry' : 'entries'} · ${categories.filter(category => selectedCategories.has(category)).join(', ')}`;
       archive(matches, true);
-      if (!matches.length) output.append(make('p', 'news-empty', 'No news matches this category. Choose another category or reset the filter.'));
+      if (!matches.length) output.append(make('p', 'news-empty', 'No news matches the selected categories. Choose another category or reset the filters.'));
     } else {
       count.textContent = `${archived.length} archive entries · All categories`;
       archive(archived, false);
@@ -230,7 +232,7 @@
     if (!id || !entries.some(entry => entry.id === id)) return;
     let target = document.getElementById(id);
     if (!target) {
-      selectedCategory = 'all';
+      selectedCategories.clear();
       render();
       target = document.getElementById(id);
     }

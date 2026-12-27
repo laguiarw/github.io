@@ -270,6 +270,36 @@ test('category filters sit below the Archive heading and affect only its year gr
   }
 });
 
+test('archive tags support multiple selections, toggling, and returning to all categories', () => {
+  const page = render();
+  const allIds = page.archiveArticles().map(node => node.id);
+  const overview = page.group('news-recent-upcoming');
+  page.button('Talks').click();
+  page.button('Media').click();
+  const expected = entries.filter(entry => allIds.includes(entry.id) && ['Talks', 'Media'].includes(entry.category));
+  assert.deepEqual(page.archiveArticles().map(node => node.id), expected.map(entry => entry.id));
+  assert.equal(page.button('Talks').attributes['aria-pressed'], 'true');
+  assert.equal(page.button('Media').attributes['aria-pressed'], 'true');
+  assert.equal(page.button('All').attributes['aria-pressed'], 'false');
+  assert.equal(page.group('news-result-count').textContent, `${expected.length} archive entries · Talks, Media`);
+  assert.equal(page.group('news-recent-upcoming'), overview);
+  page.button('Talks').click();
+  assert(page.archiveArticles().every(node => entries.find(entry => entry.id === node.id).category === 'Media'));
+  assert.equal(page.button('Talks').attributes['aria-pressed'], 'false');
+  page.button('Media').click();
+  assert.deepEqual(page.archiveArticles().map(node => node.id), allIds);
+  assert.equal(page.button('All').attributes['aria-pressed'], 'true');
+  assert.equal(page.button('Reset filters').disabled, true);
+  for (const resetLabel of ['All', 'Reset filters']) {
+    page.button('Talks').click();
+    page.button('Media').click();
+    page.button(resetLabel).click();
+    assert.deepEqual(page.archiveArticles().map(node => node.id), allIds);
+    assert(page.find('news-year').every(node => !node.open));
+    assert.equal(page.find('news-filter').filter(node => node.attributes['aria-pressed'] === 'true').length, 1);
+  }
+});
+
 test('reset restores sections and collapsed archive defaults', () => {
   const page=render();
   page.button('Talks').click();
