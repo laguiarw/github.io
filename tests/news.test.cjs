@@ -63,24 +63,26 @@ function render(date = '2026-12-26', hash = '', sourceEntries = entries, homeOnl
 }
 
 test('data has valid categories, stable IDs, dates, links and local images', () => {
-  assert.equal(entries.length, 54);
+  assert(entries.length > 0);
   assert.equal(new Set(entries.map(entry => entry.id)).size, entries.length);
   for (const entry of entries) {
     assert(categories.includes(entry.category), entry.id);
     if (entry.category === 'Talks') {
-      assert(entry.title.startsWith('Presentation at '),entry.id);
+      assert.match(entry.title, /^(Seminar talk|Workshop presentation|Conference presentation|Presentation|Talk) at /, entry.id);
       assert.equal(entry.description,undefined);
     }
     assert.match(entry.date, /^\d{4}(?:-\d{2})?(?:-\d{2})?$/);
     if(entry.endDate) assert(entry.endDate >= entry.date);
     for (const link of entry.links) assert(['https:', 'http:'].includes(new URL(link.url).protocol));
     if (entry.image) assert(fs.existsSync(path.join(root, entry.image.src)));
-    assert(entry.logo?.alt,entry.id+' logo alt text');
-    assert(fs.existsSync(path.join(root,entry.logo.src)),entry.id+' local logo');
-    const bytes=fs.readFileSync(path.join(root,entry.logo.src));
-    const svg=bytes.toString('utf8',0,2048).includes('<svg');
-    const bitmap=bytes[0]===0x89 && bytes[1]===0x50 || bytes[0]===0xff && bytes[1]===0xd8 || bytes.toString('ascii',0,3)==='GIF';
-    assert(svg||bitmap,entry.logo.src+' must contain an image, not an HTML error page');
+    for (const logo of [entry.logo,...(entry.additionalLogos || [])].filter(Boolean)) {
+      assert(logo.alt,entry.id+' logo alt text');
+      assert(fs.existsSync(path.join(root,logo.src)),entry.id+' local logo');
+      const bytes=fs.readFileSync(path.join(root,logo.src));
+      const svg=bytes.toString('utf8',0,2048).includes('<svg');
+      const bitmap=bytes[0]===0x89 && bytes[1]===0x50 || bytes[0]===0xff && bytes[1]===0xd8 || bytes.toString('ascii',0,3)==='GIF';
+      assert(svg||bitmap,logo.src+' must contain an image, not an HTML error page');
+    }
   }
 });
 
@@ -116,12 +118,14 @@ test('talks show a title and preserved links without a description in the archiv
     assert(paragraphs.every(child=>hasClass(child,'news-links')));
     assert.deepEqual(walk(node).filter(child=>child.tag==='a').map(link=>link.href),entry.links.map(link=>link.url));
   }
-  assert.equal(walk(page.recent).filter(node=>node.tag==='p').length,0);
+  const homepageTalks=page.recent.children.filter(node=>entries.some(entry=>entry.category==='Talks' && node.textContent.includes(entry.title)));
+  assert(homepageTalks.length > 0);
+  assert(homepageTalks.every(node=>walk(node).every(child=>child.tag!=='p')));
   assert(entries.find(entry=>entry.date==='2026-11-18').title.includes('Firms, Innovation, Regulation, Markets, and Strategy (FIRMS) Seminar'));
   assert(entries.find(entry=>entry.date==='2024-04-23').title.includes('Institute for Strategy, Technology and Organization (ISTO)'));
 });
 
-test('More info opens a separate tab and all full news entries display their local logo', () => {
+test('More info opens a separate tab and supplied logos display on full news entries', () => {
   const page=render();
   const infoLinks=walk(page.archive).filter(node=>node.tag==='a' && node.textContent==='More info');
   assert(infoLinks.length>0);
@@ -133,24 +137,50 @@ test('More info opens a separate tab and all full news entries display their loc
   for(const entry of entries) {
     const node=page.document.getElementById(entry.id);
     const logos=walk(node).filter(child=>hasClass(child,'news-logo'));
-    assert.equal(logos.length,1,entry.id);
-    assert.equal(logos[0].src,entry.logo.src);
-    assert.equal(logos[0].alt,entry.logo.alt);
-    assert.equal(Boolean(hasClass(logos[0],'news-logo-dark')),entry.logo.tone==='dark');
-    assert.equal(logos[0].parent.tag,'div');
-    assert(hasClass(logos[0].parent,'news-entry-header'));
-    assert(hasClass(logos[0].parent.children[0],'news-meta'));
-    assert(hasClass(logos[0].parent.parent,'news-copy-with-logo'));
-    assert.equal(logos[0].width,90);
-    assert.equal(logos[0].height,32);
+    const sources=[entry.logo,...(entry.additionalLogos || [])].filter(Boolean);
+    if (!sources.length) {
+      assert.equal(logos.length,0,entry.id);
+      continue;
+    }
+    assert.equal(logos.length,sources.length,entry.id);
+    logos.forEach((logo,index)=>{
+      assert.equal(logo.src,sources[index].src);
+      assert.equal(logo.alt,sources[index].alt);
+      assert.equal(Boolean(hasClass(logo,'news-logo-dark')),sources[index].tone==='dark');
+      assert.equal(logo.width,90);
+      assert.equal(logo.height,32);
+    });
+    const header=logos.length>1 ? logos[0].parent.parent : logos[0].parent;
+    assert(hasClass(header,'news-entry-header'));
+    assert(hasClass(header.children[0],'news-meta'));
+    assert(hasClass(header.parent,'news-copy-with-logo'));
     if(entry.logo.alt==='University of Zurich') assert.equal(entry.logo.src,'assets/uzh_acronym.png');
   }
   assert.equal(walk(page.recent).filter(node=>node.tag==='img').length,0);
-  assert(walk(page.recent).filter(node=>node.tag==='a').every(link=>!link.target));
+  assert(walk(page.recent).filter(node=>node.tag==='a').every(link=>link.textContent==='More info' ? link.target==='_blank' && link.rel==='noopener noreferrer' : !link.target));
   const overview=page.group('news-recent-upcoming');
   page.button('Talks').click();
   assert.equal(page.group('news-recent-upcoming'),overview);
-  assert(page.archiveArticles().every(node=>walk(node).some(child=>hasClass(child,'news-logo'))));
+  for (const node of page.archiveArticles()) {
+    const entry=entries.find(entry=>entry.id===node.id);
+    assert.equal(walk(node).filter(child=>hasClass(child,'news-logo')).length,
+      [entry.logo,...(entry.additionalLogos || [])].filter(Boolean).length);
+  }
+});
+
+test('Mannheim workshop displays both institution logos as one group in recent news and the archive', () => {
+  const entry=entries.find(entry=>entry.id==='2026-10-22-digital-markets-workshop-university-of-mannheim');
+  for(const date of ['2026-12-26','2027-06-26']) {
+    const page=render(date);
+    const node=page.document.getElementById(entry.id);
+    const group=walk(node).find(child=>hasClass(child,'news-logos'));
+    assert(hasClass(node,'news-entry-multiple-logos'));
+    assert.deepEqual(group.children.map(logo=>logo.src),['assets/Uni-mannheim.png','assets/MaCCI-logo.png']);
+    if(date==='2027-06-26') {
+      page.button('Talks').click();
+      assert.equal(walk(page.document.getElementById(entry.id)).filter(child=>hasClass(child,'news-logo')).length,2);
+    }
+  }
 });
 
 test('six-month window includes all recent records and handles month ends, ranges and partial dates', () => {
@@ -175,7 +205,7 @@ test('six-month window includes all recent records and handles month ends, range
 });
 
 test('documented online talks are labeled next to their category in recent news and the archive', () => {
-  const onlineDates=['2026-05-21','2024-04-03','2023-12-07'];
+  const onlineDates=['2026-05-21','2024-04-03','2023-12-07','2022-04-11','2021-12-10','2021-12-03','2021-12-02'];
   assert.deepEqual(entries.filter(entry=>entry.online).map(entry=>entry.date),onlineDates);
   for(const date of ['2026-12-26','2026-06-01']) {
     const page=render(date);
@@ -220,9 +250,10 @@ test('category filters sit below the Archive heading and affect only its year gr
 test('reset restores sections and collapsed archive defaults', () => {
   const page=render();
   page.button('Talks').click();
-  assert.equal(page.archiveArticles().length,32);
+  const overviewIds=walk(page.group('news-recent-upcoming')).filter(node=>node.tag==='article').map(node=>node.id);
+  assert.equal(page.archiveArticles().length,entries.filter(entry=>entry.category==='Talks' && !overviewIds.includes(entry.id)).length);
   page.button('Reset filters').click();
-  assert.equal(page.articles().length,54);
+  assert.equal(page.articles().length,entries.length);
   assert(page.group('news-recent-upcoming'));
   assert(page.find('news-year').every(node=>!node.open));
   assert.equal(page.button('Reset filters').disabled,true);
@@ -244,11 +275,11 @@ test('empty categories show an empty state and reset recovers the full view', ()
   const page=render('2026-12-26','',entries.filter(entry=>entry.category!=='Media'));
   page.button('Media').click();
   assert.equal(page.archiveArticles().length,0);
-  assert.equal(page.articles().length,6);
+  assert.equal(page.articles().length,walk(page.group('news-recent-upcoming')).filter(node=>node.tag==='article').length);
   assert(page.group('news-recent-upcoming'));
   assert.equal(page.find('news-empty').length,1);
   page.button('Reset filters').click();
-  assert.equal(page.articles().length,49);
+  assert.equal(page.articles().length,entries.filter(entry=>entry.category!=='Media').length);
 });
 
 test('deep links open a collapsed year and remain usable after filters change', () => {
@@ -264,10 +295,26 @@ test('deep links open a collapsed year and remain usable after filters change', 
   assert.doesNotThrow(()=>render('2026-12-26','#%invalid'));
 });
 
-test('homepage preview contains the three latest past entries without archive controls', () => {
+test('homepage preview includes upcoming talks and events followed by three past talks and events', () => {
   const page=render('2026-12-26','',entries,true);
   const links=walk(page.recent).filter(node=>node.tag==='a');
-  assert.equal(links.length,3);
-  assert(links.every(link=>!link.href.includes('2027')));
+  assert.equal(links.length,2);
+  assert.deepEqual(links.map(link=>link.href), [
+    ...entries.filter(entry=>entry.date.startsWith('2027')).reverse(),
+    ...entries.filter(entry=>['Talks','Organized Events'].includes(entry.category) && entry.date < '2026-12-26').slice(0,3)
+  ].filter(entry=>entry.homepageTitle || entry.category!=='Talks').map(entry=>entry.homepageTitle ? entry.links[0].url : 'news.html#'+entry.id));
+  const talkTitles=walk(page.recent).filter(node=>node.tag==='h3' && entries.some(entry=>entry.category==='Talks' && entry.title===node.textContent));
+  assert.equal(talkTitles.length,3);
+  assert(talkTitles.every(node=>!walk(node).some(child=>child.tag==='a')));
+  for (const entry of entries.filter(entry=>entry.homepageTitle)) {
+    const node=page.recent.children.find(node=>node.textContent.includes(entry.homepageTitle));
+    assert(node);
+    const paragraphs=walk(node).filter(child=>child.tag==='p');
+    assert.equal(paragraphs.length,1);
+    assert(hasClass(paragraphs[0],'news-links'));
+    assert.equal(paragraphs[0].textContent,'More info');
+    assert.equal(walk(node).find(child=>child.tag==='h3').textContent,entry.homepageTitle);
+    assert.equal(walk(node).find(child=>child.tag==='a').textContent,'More info');
+  }
   assert.equal(page.find('news-controls').length,0);
 });

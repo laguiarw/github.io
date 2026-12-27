@@ -21,13 +21,14 @@
   const isUpcoming = entry => boundary(entry.date) > today ||
     (['Organized Events', 'Talks'].includes(entry.category) && boundary(entry.endDate || entry.date, true) >= today);
   const past = entries.filter(entry => !isUpcoming(entry));
-  const latest = past.slice(0, 3);
+  const isTalkOrEvent = entry => ['Talks', 'Organized Events'].includes(entry.category);
   const recentEntries = past.filter(entry => {
     const date = entry.endDate || entry.date;
     // A year alone cannot establish that an entry falls within six months.
     return date.length > 4 && boundary(date, true) >= recentStart;
   });
   const upcoming = entries.filter(isUpcoming).sort((a, b) => a.date.localeCompare(b.date));
+  const homepageEntries = [...upcoming.filter(isTalkOrEvent), ...past.filter(isTalkOrEvent).slice(0, 3)];
   const archived = past.filter(entry => !recentEntries.includes(entry));
   const make = (tag, className, text) => {
     const node = document.createElement(tag);
@@ -56,16 +57,26 @@
     time.dateTime = entry.date;
     timing.append(time);
     node.append(timing);
-    const content = make('div', `news-copy${!compact && entry.logo ? ' news-copy-with-logo' : ''}`);
+    const logoSources = compact ? [] : [entry.logo, ...(entry.additionalLogos || [])].filter(Boolean);
+    const content = make('div', `news-copy${logoSources.length ? ' news-copy-with-logo' : ''}`);
     let logo;
-    if (!compact && entry.logo) {
-      logo = make('img', `news-logo${entry.logo.tone === 'dark' ? ' news-logo-dark' : ''}`);
-      logo.src = entry.logo.src;
-      logo.alt = entry.logo.alt;
-      logo.width = 90;
-      logo.height = 32;
-      logo.loading = 'lazy';
-      logo.decoding = 'async';
+    if (logoSources.length) {
+      const images = logoSources.map(source => {
+        const image = make('img', `news-logo${source.tone === 'dark' ? ' news-logo-dark' : ''}`);
+        image.src = source.src;
+        image.alt = source.alt;
+        image.width = 90;
+        image.height = 32;
+        image.loading = 'lazy';
+        image.decoding = 'async';
+        return image;
+      });
+      if (images.length === 1) logo = images[0];
+      else {
+        logo = make('div', 'news-logos');
+        logo.append(...images);
+        node.className += ' news-entry-multiple-logos';
+      }
     }
     if (!compact) {
       const meta = make('div', 'news-meta');
@@ -81,13 +92,24 @@
       } else content.append(meta);
     }
     const title = make('h3', 'news-title');
-    if (compact) {
+    let homepageLinks;
+    if (compact && entry.homepageTitle) {
+      title.textContent = entry.homepageTitle;
+      const link = make('a', '', 'More info');
+      link.href = entry.links[0].url;
+      link.target = '_blank';
+      link.rel = 'noopener noreferrer';
+      link.setAttribute('aria-label', `More info: ${entry.title} (opens in a new tab)`);
+      homepageLinks = make('p', 'news-links');
+      homepageLinks.append(link);
+    } else if (compact && entry.category !== 'Talks') {
       const link = make('a', '', entry.title);
       link.href = `news.html#${entry.id}`;
       title.append(link);
     } else title.textContent = entry.title;
     content.append(title);
-    if (entry.category !== 'Talks' && entry.description) content.append(make('p', '', entry.description));
+    if (homepageLinks) content.append(homepageLinks);
+    if (!(compact && entry.homepageTitle) && entry.category !== 'Talks' && entry.description) content.append(make('p', '', entry.description));
     if (!compact && entry.links?.length) {
       const links = make('p', 'news-links');
       entry.links.forEach((item, index) => {
@@ -117,7 +139,7 @@
     return node;
   };
   const recent = document.querySelector('[data-recent-news]');
-  if (recent && entries.length) recent.replaceChildren(...latest.map(entry => article(entry, true)));
+  if (recent && entries.length) recent.replaceChildren(...homepageEntries.map(entry => article(entry, true)));
   const root = document.querySelector('[data-news-archive]');
   if (!root || !entries.length) return;
   root.replaceChildren();

@@ -5,7 +5,8 @@ window.newsEntries = [
     "id": "2027-05-31-10th-economics-of-media-bias-workshop-at-uzh",
     "date": "2027-05-31",
     "title": "10th Economics of Media Bias Workshop",
-    "description": "The 10th Economics of Media Bias Workshop at the University of Zurich, May 31–June 1, 2027. The workshop brings together researchers studying the causes and consequences of media bias.",
+    "homepageTitle": "We'll host the 10th edition of the Economics of Media Bias Workshop at the University of Zurich",
+    "description": "We'll host the 10th Economics of Media Bias Workshop at the University of Zurich on May 31–June 1, 2027. The workshop brings together researchers studying the causes and consequences of media bias.",
     "links": [
       {
         "label": "Workshop website",
@@ -27,7 +28,8 @@ window.newsEntries = [
     "id": "2027-03-14-digital-economy-workshop-2027-at-uzh",
     "date": "2027-03-14",
     "title": "Digital Economy Workshop 2027",
-    "description": "The ninth Digital Economy Workshop at the University of Zurich, March 14–16, 2027.",
+    "homepageTitle": "We'll host the 9th edition of the Digital Economy Workshop at the University of Zurich",
+    "description": "We'll host the 9th edition of the Digital Economy Workshop at the University of Zurich on March 14–16, 2027. The workshop brings together researchers from economics, information systems, law, marketing, strategy, and related fields who study digitization and its impact.",
     "links": [
       {
         "label": "Workshop website",
@@ -44,7 +46,7 @@ window.newsEntries = [
   {
     "id": "2026-11-24-universidad-carlos-iii-de-madrid-business-seminar",
     "date": "2026-11-24",
-    "title": "Presentation at the Universidad Carlos III de Madrid (UC3M) Business Seminar",
+    "title": "Seminar talk at Universidad Carlos III de Madrid (UC3M) — Business Seminar",
     "links": [
       {
         "label": "More info",
@@ -60,7 +62,7 @@ window.newsEntries = [
   {
     "id": "2026-11-18-firms-innovation-regulation-markets-and-strategy-firms-seminar-at-cemfi",
     "date": "2026-11-18",
-    "title": "Presentation at the Firms, Innovation, Regulation, Markets, and Strategy (FIRMS) Seminar at CEMFI",
+    "title": "Seminar talk at CEMFI — Firms, Innovation, Regulation, Markets, and Strategy (FIRMS) Seminar",
     "links": [
       {
         "label": "More info",
@@ -76,7 +78,7 @@ window.newsEntries = [
   {
     "id": "2026-11-05-ie-university-business-school-strategy-seminar",
     "date": "2026-11-05",
-    "title": "Presentation at the Strategy Seminar at IE University Business School",
+    "title": "Seminar talk at IE University Business School — Strategy Seminar",
     "links": [],
     "category": "Talks",
     "logo": {
@@ -85,9 +87,27 @@ window.newsEntries = [
     }
   },
   {
+    "id": "2026-10-22-digital-markets-workshop-university-of-mannheim",
+    "date": "2026-10-22",
+    "endDate": "2026-10-23",
+    "title": "Workshop presentation at the University of Mannheim — Digital Markets Workshop",
+    "links": [],
+    "category": "Talks",
+    "logo": {
+      "src": "assets/Uni-mannheim.png",
+      "alt": "University of Mannheim"
+    },
+    "additionalLogos": [
+      {
+        "src": "assets/MaCCI-logo.png",
+        "alt": "Mannheim Centre for Competition and Innovation (MaCCI)"
+      }
+    ]
+  },
+  {
     "id": "2026-09-01-luis-aguiar-visits-ie-university-business-school-in-madrid",
     "date": "2026-09-01",
-    "title": "Visiting professor at IE Business School",
+    "title": "Visiting IE Business School in Madrid",
     "description": "I am spending the fall 2026 semester at IE University Business School in Madrid as a visiting professor.",
     "links": [],
     "category": "Research visits",
@@ -122,7 +142,7 @@ window.newsEntries = [
   {
     "id": "2026-06-09-uzh-executive-education-graduation-ceremony",
     "date": "2026-06-09",
-    "title": "Presentation at the Executive Education Graduation Ceremony at the University of Zurich (UZH)",
+    "title": "Talk at the University of Zurich (UZH) Executive Education Graduation Ceremony",
     "links": [
       {
         "label": "More info",
@@ -138,7 +158,7 @@ window.newsEntries = [
   {
     "id": "2026-05-21-creative-industries-policy-and-evidence-centre-seminar",
     "date": "2026-05-21",
-    "title": "Presentation at the Creative Industries Policy and Evidence Centre (PEC) Seminar",
+    "title": "Seminar talk at the Creative Industries Policy and Evidence Centre (PEC)",
     "links": [
       {
         "label": "More info",
@@ -155,7 +175,7 @@ window.newsEntries = [
   {
     "id": "2026-04-28-bocconi-university-marketing-seminar",
     "date": "2026-04-28",
-    "title": "Presentation at the Marketing Seminar at Bocconi University",
+    "title": "Seminar talk at Bocconi University — Marketing Seminar",
     "links": [
       {
         "label": "More info",
@@ -164,9 +184,57 @@ window.newsEntries = [
     ],
     "category": "Talks",
     "logo": {
-      "src": "assets/news-bocconi.svg",
-      "alt": "Bocconi University",
-      "tone": "dark"
+      "src": "assets/bocconi.png",
+      "alt": "Bocconi University"
+    }
+  },
+  {
+    "id": "2026-04-09-paris-conference-on-digital-economics",
+    "date": "2026-04-09",
+    "category": "Talks",
+    "title": "Conference presentation at the Paris Conference on Digital Economics",
+    "links": [
+      {
+        "label": "More info",
+        "url": "https://www.digitaleconomics-paris.fr/conference-2027/conference-2026"
+      }
+    ],
+    "logo": {
+      "src": "assets/news-telecom.png",
+      "alt": "Télécom Paris, Institut Polytechnique de Paris"
+    }
+  },
+  {
+    "id": "2026-03-16-digital-economy-workshop-athens",
+    "date": "2026-03-16",
+    "category": "Talks",
+    "title": "Workshop presentation at the Digital Economy Workshop in Athens",
+    "links": [
+      {
+        "label": "More info",
+        "url": "https://www.digitalecon.org/workshop/athens-2026"
+      }
+    ],
+    "logo": {
+      "src": "assets/news-alba.svg",
+      "alt": "ALBA Graduate Business School"
+    }
+  },
+  {
+    "id": "2026-02-12-economics-of-ai-conference-iese-barcelona",
+    "date": "2026-02-12",
+    "endDate": "2026-02-13",
+    "category": "Talks",
+    "title": "Conference presentation at the Economics of AI Conference at IESE Barcelona",
+    "links": [
+      {
+        "label": "More info",
+        "url": "https://www.iese.edu/faculty-research/economics-ai-conference-2026/"
+      }
+    ],
+    "logo": {
+      "src": "assets/IESE_LOGO_UPDATED_2023.png",
+      "alt": "IESE Business School"
     }
   },
   {
@@ -206,7 +274,7 @@ window.newsEntries = [
   {
     "id": "2025-11-04-cuhk-economics-seminar",
     "date": "2025-11-04",
-    "title": "Presentation at the Economics Seminar at the Chinese University of Hong Kong (CUHK)",
+    "title": "Seminar talk at the Chinese University of Hong Kong (CUHK) — Economics Seminar",
     "links": [
       {
         "label": "More info",
@@ -222,7 +290,7 @@ window.newsEntries = [
   {
     "id": "2025-11-03-hku-business-school-orgecon-seminar",
     "date": "2025-11-03",
-    "title": "Presentation at the Organizational Economics (OrgEcon) Seminar at the University of Hong Kong (HKU) Business School",
+    "title": "Seminar talk at the University of Hong Kong (HKU) Business School — Organizational Economics (OrgEcon) Seminar",
     "links": [
       {
         "label": "More info",
@@ -236,9 +304,25 @@ window.newsEntries = [
     }
   },
   {
+    "id": "2025-09-04-jornadas-de-economia-industrial-santander",
+    "date": "2025-09-04",
+    "category": "Talks",
+    "title": "Presentation at the Jornadas de Economía Industrial (JEI) in Santander",
+    "links": [
+      {
+        "label": "More info",
+        "url": "https://asesec.org/jornadas-de-economia-industrial-2025/"
+      }
+    ],
+    "logo": {
+      "src": "assets/JEI_2025_Santander.png",
+      "alt": "Jornadas de Economía Industrial 2025, Santander"
+    }
+  },
+  {
     "id": "2025-08-30-52nd-earie-conference",
     "date": "2025-08-30",
-    "title": "Presentation at the 52nd Annual Conference of the European Association for Research in Industrial Economics (EARIE)",
+    "title": "Conference presentation at the 52nd Annual Conference of the European Association for Research in Industrial Economics (EARIE)",
     "links": [
       {
         "label": "More info",
@@ -270,7 +354,7 @@ window.newsEntries = [
   {
     "id": "2025-06-26-23rd-zew-conference-on-the-economics-of-ict",
     "date": "2025-06-26",
-    "title": "Presentation at the 23rd ZEW Conference on the Economics of Information and Communication Technologies (ICT)",
+    "title": "Conference presentation at the 23rd ZEW Conference on the Economics of Information and Communication Technologies (ICT)",
     "links": [
       {
         "label": "More info",
@@ -286,7 +370,7 @@ window.newsEntries = [
   {
     "id": "2025-06-20-digital-economics-workshop-at-the-bse-summer-forum",
     "date": "2025-06-20",
-    "title": "Presentation at the Digital Economics Workshop at the Barcelona School of Economics (BSE) Summer Forum",
+    "title": "Workshop presentation at the Digital Economics Workshop at the Barcelona School of Economics (BSE) Summer Forum",
     "links": [
       {
         "label": "More info",
@@ -302,7 +386,7 @@ window.newsEntries = [
   {
     "id": "2025-06-18-7th-economics-of-platforms-workshop-at-the-bse-summer-forum",
     "date": "2025-06-18",
-    "title": "Presentation at the 7th Economics of Platforms Workshop at the Barcelona School of Economics (BSE) Summer Forum",
+    "title": "Workshop presentation at the 7th Economics of Platforms Workshop at the Barcelona School of Economics (BSE) Summer Forum",
     "links": [
       {
         "label": "More info",
@@ -335,7 +419,7 @@ window.newsEntries = [
   {
     "id": "2025-03-24-2025-digital-economy-workshop",
     "date": "2025-03-24",
-    "title": "Presentation at the 2025 Digital Economy Workshop",
+    "title": "Workshop presentation at the 2025 Digital Economy Workshop",
     "links": [
       {
         "label": "More info",
@@ -402,7 +486,7 @@ window.newsEntries = [
   {
     "id": "2024-10-26-cesifo-conference-on-the-economics-of-digitization",
     "date": "2024-10-26",
-    "title": "Presentation at the CESifo Conference on the Economics of Digitization",
+    "title": "Conference presentation at the CESifo Conference on the Economics of Digitization",
     "links": [
       {
         "label": "More info",
@@ -435,15 +519,11 @@ window.newsEntries = [
   {
     "id": "2024-09-12-epip-2024-conference",
     "date": "2024-09-12",
-    "title": "Presentation at the European Policy for Intellectual Property (EPIP) 2024 Conference",
+    "title": "Conference presentation at the European Policy for Intellectual Property (EPIP) 2024 Conference",
     "links": [
       {
         "label": "More info",
-        "url": "https://epip2024.eu/roundtables/"
-      },
-      {
-        "label": "More info",
-        "url": "https://www.epip.eu/"
+        "url": "https://www.epip.eu/epip2024"
       }
     ],
     "category": "Talks",
@@ -471,7 +551,7 @@ window.newsEntries = [
   {
     "id": "2024-06-27-22nd-zew-conference-on-the-economics-of-ict",
     "date": "2024-06-27",
-    "title": "Presentation at the 22nd ZEW Conference on the Economics of Information and Communication Technologies (ICT)",
+    "title": "Conference presentation at the 22nd ZEW Conference on the Economics of Information and Communication Technologies (ICT)",
     "links": [
       {
         "label": "More info",
@@ -488,7 +568,7 @@ window.newsEntries = [
   {
     "id": "2024-06-04-uzh-workshop-on-opportunities-of-digital-transformation-for-sports",
     "date": "2024-06-04",
-    "title": "Presentation at the Workshop on Opportunities of Digital Transformation for Sports at the University of Zurich (UZH)",
+    "title": "Workshop presentation at the Workshop on Opportunities of Digital Transformation for Sports at the University of Zurich (UZH)",
     "links": [
       {
         "label": "More info",
@@ -537,7 +617,7 @@ window.newsEntries = [
   {
     "id": "2024-04-23-org-seminar-at-institute-for-strategy-technology-and-organization-isto-lmu-munich",
     "date": "2024-04-23",
-    "title": "Presentation at the Institute for Strategy, Technology and Organization (ISTO) Seminar at LMU Munich",
+    "title": "Seminar talk at LMU Munich — Institute for Strategy, Technology and Organization (ISTO) Seminar",
     "links": [],
     "category": "Talks",
     "logo": {
@@ -548,7 +628,7 @@ window.newsEntries = [
   {
     "id": "2024-04-03-wenlan-school-of-business-seminar",
     "date": "2024-04-03",
-    "title": "Presentation at the Wenlan School of Business Seminar",
+    "title": "Seminar talk at the Wenlan School of Business",
     "links": [],
     "category": "Talks",
     "online": true,
@@ -560,7 +640,7 @@ window.newsEntries = [
   {
     "id": "2024-03-19-2024-digital-economy-workshop",
     "date": "2024-03-19",
-    "title": "Presentation at the 2024 Digital Economy Workshop",
+    "title": "Workshop presentation at the 2024 Digital Economy Workshop",
     "links": [
       {
         "label": "More info",
@@ -576,7 +656,7 @@ window.newsEntries = [
   {
     "id": "2023-12-07-instituto-tecnologico-autonomo-de-mexico-seminar",
     "date": "2023-12-07",
-    "title": "Presentation at the Instituto Tecnológico Autónomo de México (ITAM) Seminar",
+    "title": "Seminar talk at the Instituto Tecnológico Autónomo de México (ITAM)",
     "links": [],
     "category": "Talks",
     "online": true,
@@ -588,7 +668,7 @@ window.newsEntries = [
   {
     "id": "2023-12-02-cesifo-conference-on-the-economics-of-digitization",
     "date": "2023-12-02",
-    "title": "Presentation at the CESifo Conference on the Economics of Digitization",
+    "title": "Conference presentation at the CESifo Conference on the Economics of Digitization",
     "links": [
       {
         "label": "More info",
@@ -621,7 +701,7 @@ window.newsEntries = [
   {
     "id": "2023-10-05-paris-seminar-series-on-digital-economics",
     "date": "2023-10-05",
-    "title": "Presentation at the Paris Seminar Series on Digital Economics",
+    "title": "Seminar talk at the Paris Seminar Series on Digital Economics",
     "links": [
       {
         "label": "More info",
@@ -637,7 +717,7 @@ window.newsEntries = [
   {
     "id": "2023-09-29-university-college-dublin-economics-seminar",
     "date": "2023-09-29",
-    "title": "Presentation at the University College Dublin (UCD) Economics Seminar",
+    "title": "Seminar talk at University College Dublin (UCD) — Economics Seminar",
     "links": [],
     "category": "Talks",
     "logo": {
@@ -676,7 +756,7 @@ window.newsEntries = [
   {
     "id": "2023-07-07-21st-zew-conference-on-the-economics-of-ict",
     "date": "2023-07-07",
-    "title": "Presentation at the 21st ZEW Conference on the Economics of Information and Communication Technologies (ICT)",
+    "title": "Conference presentation at the 21st ZEW Conference on the Economics of Information and Communication Technologies (ICT)",
     "links": [
       {
         "label": "More info",
@@ -692,7 +772,7 @@ window.newsEntries = [
   {
     "id": "2023-06-24-chinese-economists-society-annual-conference",
     "date": "2023-06-24",
-    "title": "Presentation at the Chinese Economists Society (CES) Annual Conference",
+    "title": "Conference presentation at the Chinese Economists Society (CES) Annual Conference",
     "links": [
       {
         "label": "More info",
@@ -709,7 +789,7 @@ window.newsEntries = [
   {
     "id": "2023-06-09-universitat-de-les-illes-balears-applied-economics-seminar",
     "date": "2023-06-09",
-    "title": "Presentation at the Applied Economics Seminar at Universitat de les Illes Balears (UIB)",
+    "title": "Seminar talk at Universitat de les Illes Balears (UIB) — Applied Economics Seminar",
     "links": [],
     "category": "Talks",
     "logo": {
@@ -720,7 +800,7 @@ window.newsEntries = [
   {
     "id": "2023-03-20-2023-digital-economy-workshop",
     "date": "2023-03-20",
-    "title": "Presentation at the 2023 Digital Economy Workshop",
+    "title": "Workshop presentation at the 2023 Digital Economy Workshop",
     "links": [
       {
         "label": "More info",
@@ -771,7 +851,7 @@ window.newsEntries = [
   {
     "id": "2023-02-03-workshop-on-digital-markets-at-universidad-complutense-de-madrid",
     "date": "2023-02-03",
-    "title": "Presentation at the Workshop on Digital Markets at Universidad Complutense de Madrid (UCM)",
+    "title": "Workshop presentation at the Workshop on Digital Markets at Universidad Complutense de Madrid (UCM)",
     "links": [
       {
         "label": "More info",
@@ -804,7 +884,7 @@ window.newsEntries = [
   {
     "id": "2022-12-02-conference-on-the-economics-of-the-music-industry-at-the-university-of-hamburg",
     "date": "2022-12-02",
-    "title": "Presentation at the Conference on the Economics of the Music Industry at the University of Hamburg",
+    "title": "Conference presentation at the Conference on the Economics of the Music Industry at the University of Hamburg",
     "links": [
       {
         "label": "More info",
@@ -815,6 +895,50 @@ window.newsEntries = [
     "logo": {
       "src": "assets/news-hamburg.svg",
       "alt": "University of Hamburg"
+    }
+  },
+  {
+    "id": "2022-09-01-jornadas-de-economia-industrial",
+    "date": "2022-09-01",
+    "category": "Talks",
+    "title": "Presentation at the Jornadas de Economía Industrial (JEI)",
+    "links": [
+      {
+        "label": "More info",
+        "url": "https://asesec.org/jornadas_economia_industrial/2022/index.html"
+      }
+    ],
+    "logo": {
+      "src": "assets/JEI_2022_Canarias.jpg",
+      "alt": "Jornadas de Economía Industrial 2022, Canarias"
+    }
+  },
+  {
+    "id": "2022-07-08-20th-zew-conference-on-the-economics-of-ict",
+    "date": "2022-07-08",
+    "category": "Talks",
+    "title": "Conference presentation at the 20th ZEW Conference on the Economics of Information and Communication Technologies (ICT) in Mannheim",
+    "links": [
+      {
+        "label": "More info",
+        "url": "https://www.zew.de/en/events-and-professional-training/detail/20th-zew-conference-on-the-economics-of-information-and-communication-technologies/3723"
+      }
+    ],
+    "logo": {
+      "src": "assets/ZEW_Logo.png",
+      "alt": "ZEW Mannheim"
+    }
+  },
+  {
+    "id": "2022-04-11-wake-forest-university-economics-seminar",
+    "date": "2022-04-11",
+    "category": "Talks",
+    "title": "Seminar talk at Wake Forest University — Economics Seminar",
+    "online": true,
+    "links": [],
+    "logo": {
+      "src": "assets/news-wake-forest.jpg",
+      "alt": "Wake Forest University"
     }
   },
   {
@@ -832,6 +956,53 @@ window.newsEntries = [
     "logo": {
       "src": "assets/fns.png",
       "alt": "Swiss National Science Foundation"
+    }
+  },
+  {
+    "id": "2022-03-22-university-of-vienna-applied-economics-seminar",
+    "date": "2022-03-22",
+    "category": "Talks",
+    "title": "Seminar talk at the University of Vienna — Applied Economics Seminar",
+    "links": [],
+    "logo": {
+      "src": "assets/news-vienna.svg",
+      "alt": "University of Vienna"
+    }
+  },
+  {
+    "id": "2021-12-10-jdes-seminar",
+    "date": "2021-12-10",
+    "category": "Talks",
+    "title": "Seminar talk at the Joint Digital Economics Seminar (jDES)",
+    "online": true,
+    "links": [],
+    "logo": {
+      "src": "assets/news-jdes.png",
+      "alt": "jDES"
+    }
+  },
+  {
+    "id": "2021-12-03-uea-center-for-competition-policy-seminar",
+    "date": "2021-12-03",
+    "category": "Talks",
+    "title": "Seminar talk at the University of East Anglia — Center for Competition Policy Seminar Series",
+    "online": true,
+    "links": [],
+    "logo": {
+      "src": "assets/news-uea.svg",
+      "alt": "University of East Anglia"
+    }
+  },
+  {
+    "id": "2021-12-02-university-of-east-anglia-economics-seminar",
+    "date": "2021-12-02",
+    "category": "Talks",
+    "title": "Seminar talk at the University of East Anglia — Economics Seminar Series",
+    "online": true,
+    "links": [],
+    "logo": {
+      "src": "assets/news-uea.svg",
+      "alt": "University of East Anglia"
     }
   },
   {

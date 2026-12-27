@@ -2175,6 +2175,7 @@ body .nav a[aria-current="page"] {
 .news-entry-header > .news-meta { flex: 1; min-width: 0; margin-bottom: 0; }
 .news-logo { flex: 0 0 auto; width: 90px; height: 32px; object-fit: contain; object-position: right center; }
 .news-logo-dark { background: #132b4a; padding: 6px; border-radius: 2px; }
+.news-logos { display: flex; align-items: center; gap: 12px; flex: 0 0 auto; }
 .news-copy .news-title {
   font-size: var(--body-font-size);
   font-weight: 600;
@@ -2196,6 +2197,7 @@ body .nav a[aria-current="page"] {
 .recent-news .news-all span { display: inline-block; margin-left: 6px; }
 .recent-news .news-entry { grid-template-columns: var(--funding-logo-column) minmax(0, 1fr); column-gap: var(--funding-column-gap); padding: 14px 0; }
 .recent-news .news-entry:last-child { border-bottom: 0; }
+.home-page .recent-news .news-entry:not(:last-child) { border-bottom: 0.5px solid #eeeee9; }
 .recent-news .news-timing { padding-top: 3px; }
 .recent-news .news-date { font-size: var(--small-font-size); }
 .recent-news .news-title { margin: 0; line-height: 1.55; font-weight: 400; }
@@ -2255,6 +2257,9 @@ body .nav a[aria-current="page"] {
 .news-recent-upcoming .news-entry { position: relative; }
 .news-recent-upcoming .news-entry-header { padding-right: 84px; }
 .news-recent-upcoming .news-logo { position: absolute; top: 8px; right: 0; width: 72px; height: 26px; object-position: right top; }
+.news-recent-upcoming .news-logos { position: absolute; top: 8px; right: 0; }
+.news-recent-upcoming .news-logos .news-logo { position: static; }
+.news-recent-upcoming .news-entry-multiple-logos .news-entry-header { padding-right: 168px; }
 .news-recent-upcoming .news-entry:last-child { border-bottom: 0; }
 .news-recent-upcoming .news-title { font-size: clamp(17px, 1.1vw, 19px); }
 .news-recent-upcoming .news-copy > p:not(.news-links) { color: #5b5b5b; }
@@ -2278,23 +2283,72 @@ body .nav a[aria-current="page"] {
   .news-recent-upcoming .news-entry-header { padding-right: 0; }
   .news-recent-upcoming .news-timing { padding-right: 76px; }
   .news-recent-upcoming .news-logo { top: 6px; width: 64px; height: 24px; }
+  .news-recent-upcoming .news-logos { top: 6px; }
+  .news-recent-upcoming .news-entry-multiple-logos .news-entry-header { padding-right: 0; }
+  .news-recent-upcoming .news-entry-multiple-logos .news-timing { padding-right: 152px; }
   .news-group { margin-bottom: 26px; }
 }
 
 /* The dense UZH wordmark needs a smaller box to balance the other logos. */
 .news-logo[src="assets/uzh_acronym.png"] { width: 48px; height: 18px; }
 
-/* More visible section dividers, scoped to the homepage. */
-.home-page { --home-line-color: #d6d8d2; }
+/* Portrait logos need enough height to keep their wordmarks readable. */
+.news-entry:has(.news-logo[src="assets/news-alba.svg"]) {
+  position: relative;
+}
+.news-copy:has(.news-logo[src="assets/news-alba.svg"]) {
+  position: static;
+  padding-right: 80px;
+  min-height: 80px;
+}
+.news-copy:has(.news-logo[src="assets/news-alba.svg"]) > .news-entry-header {
+  padding-right: 0;
+}
+.news-copy .news-logo[src="assets/news-alba.svg"] {
+  position: absolute;
+  top: 20px;
+  right: 0;
+  width: 64px;
+  height: 72px;
+  object-position: right top;
+}
+.news-recent-upcoming .news-copy .news-logo[src="assets/news-alba.svg"] {
+  top: 8px;
+}
+@media (max-width: 600px) {
+  .news-copy:has(.news-logo[src="assets/news-alba.svg"]) {
+    padding-right: 68px;
+    min-height: 72px;
+  }
+  .news-copy .news-logo[src="assets/news-alba.svg"] {
+    top: 18px;
+    width: 52px;
+    height: 64px;
+  }
+  .news-recent-upcoming .news-copy .news-logo[src="assets/news-alba.svg"] {
+    top: 6px;
+  }
+}
+
+/* Consistent section dividers; keep news-item separators independently subtle. */
+.home-page { --home-line-color: var(--line); }
 .home-page .intro-body-band::before,
 .home-page .intro-body-band::after,
 .home-page .affiliations-section::after,
 .home-page .funding-strip::after {
   height: 1px;
-  background: var(--home-line-color);
+  background: var(--line);
 }
 .home-page .recent-news,
-.home-page .footer-inner { border-top: 1px solid var(--home-line-color); }
+.home-page .footer-inner { border-top: 1px solid var(--line); }
+@media (max-width: 900px) {
+  .home-page .intro-body-band::before,
+  .home-page .intro-body-band::after,
+  .home-page .affiliations-section::after,
+  .home-page .funding-strip::after { height: 1.25px; }
+  .home-page .recent-news,
+  .home-page .footer-inner { border-top-width: 1.25px; }
+}
 
 /* A compact affiliation row within the existing homepage layout. */
 .home-page .funding-logo.dm2-logo { max-width: 140px; }
