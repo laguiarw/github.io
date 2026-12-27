@@ -185,7 +185,7 @@ window.newsEntries = [
     ],
     "category": "Talks",
     "logo": {
-      "src": "assets/bocconi.png",
+      "src": "assets/news-logo-bocconi.png",
       "alt": "Bocconi University"
     }
   },
@@ -202,6 +202,7 @@ window.newsEntries = [
     ],
     "logo": {
       "src": "assets/news-telecom.png",
+      "size": "enlarged",
       "alt": "Télécom Paris, Institut Polytechnique de Paris"
     }
   },
@@ -285,6 +286,7 @@ window.newsEntries = [
     "category": "Talks",
     "logo": {
       "src": "assets/news-cuhk.png",
+      "size": "wide",
       "alt": "Chinese University of Hong Kong, Department of Economics"
     }
   },
@@ -301,6 +303,7 @@ window.newsEntries = [
     "category": "Talks",
     "logo": {
       "src": "assets/news-hku.svg",
+      "size": "wide",
       "alt": "University of Hong Kong"
     }
   },
@@ -317,6 +320,7 @@ window.newsEntries = [
     ],
     "logo": {
       "src": "assets/JEI_2025_Santander.png",
+      "size": "enlarged",
       "alt": "Jornadas de Economía Industrial 2025, Santander"
     }
   },
@@ -333,6 +337,7 @@ window.newsEntries = [
     "category": "Talks",
     "logo": {
       "src": "assets/news-earie.png",
+      "size": "wide",
       "alt": "European Association for Research in Industrial Economics"
     }
   },
@@ -364,7 +369,7 @@ window.newsEntries = [
     ],
     "category": "Talks",
     "logo": {
-      "src": "assets/ZEW_Logo.png",
+      "src": "assets/news-logo-ZEW_Logo.png",
       "alt": "ZEW Mannheim"
     }
   },
@@ -380,7 +385,7 @@ window.newsEntries = [
     ],
     "category": "Talks",
     "logo": {
-      "src": "assets/news-bse.png",
+      "src": "assets/news-logo-news-bse.png",
       "alt": "Barcelona School of Economics"
     }
   },
@@ -396,7 +401,7 @@ window.newsEntries = [
     ],
     "category": "Talks",
     "logo": {
-      "src": "assets/news-bse.png",
+      "src": "assets/news-logo-news-bse.png",
       "alt": "Barcelona School of Economics"
     }
   },
@@ -413,7 +418,7 @@ window.newsEntries = [
     ],
     "category": "Professional Appointments",
     "logo": {
-      "src": "assets/ZEW_Logo.png",
+      "src": "assets/news-logo-ZEW_Logo.png",
       "alt": "ZEW Mannheim"
     }
   },
@@ -430,7 +435,8 @@ window.newsEntries = [
     "endDate": "2025-03-25",
     "category": "Talks",
     "logo": {
-      "src": "assets/news-diw.png",
+      "src": "assets/news-logo-news-diw.png",
+      "size": "wide",
       "alt": "DIW Berlin"
     }
   },
@@ -448,6 +454,7 @@ window.newsEntries = [
     "category": "Media",
     "logo": {
       "src": "assets/sfr_kultur.jpg",
+      "size": "enlarged",
       "alt": "SRF Kultur"
     }
   },
@@ -481,7 +488,8 @@ window.newsEntries = [
     ],
     "category": "Talks",
     "logo": {
-      "src": "assets/news-culture.png",
+      "src": "assets/news-logo-news-culture.png",
+      "size": "enlarged",
       "alt": "French Ministry of Culture"
     }
   },
@@ -516,6 +524,7 @@ window.newsEntries = [
     "category": "Talks",
     "logo": {
       "src": "assets/cesifo_logo.jpg",
+      "size": "enlarged",
       "alt": "CESifo"
     }
   },
@@ -549,6 +558,7 @@ window.newsEntries = [
     "category": "Talks",
     "logo": {
       "src": "assets/epip.jpg",
+      "size": "enlarged",
       "alt": "EPIP"
     }
   },
@@ -565,6 +575,7 @@ window.newsEntries = [
     "category": "Talks",
     "logo": {
       "src": "assets/JEI_2024_Sevilla.png",
+      "size": "enlarged",
       "alt": "Jornadas de Economía Industrial 2024, Seville"
     }
   },
@@ -581,7 +592,7 @@ window.newsEntries = [
     "endDate": "2024-06-28",
     "category": "Talks",
     "logo": {
-      "src": "assets/ZEW_Logo.png",
+      "src": "assets/news-logo-ZEW_Logo.png",
       "alt": "ZEW Mannheim"
     }
   },
@@ -631,6 +642,7 @@ window.newsEntries = [
     "category": "Professional Appointments",
     "logo": {
       "src": "assets/cesifo_logo.jpg",
+      "size": "enlarged",
       "alt": "CESifo"
     }
   },
@@ -654,6 +666,7 @@ window.newsEntries = [
     "online": true,
     "logo": {
       "src": "assets/news-wenlan.gif",
+      "size": "enlarged",
       "alt": "Zhongnan University of Economics and Law"
     }
   },
@@ -670,6 +683,7 @@ window.newsEntries = [
     "category": "Talks",
     "logo": {
       "src": "assets/news-rsm.svg",
+      "size": "enlarged",
       "alt": "Rotterdam School of Management, Erasmus University"
     }
   },
@@ -682,6 +696,8 @@ window.newsEntries = [
     "online": true,
     "logo": {
       "src": "assets/news-itam.png",
+      "size": "enlarged",
+      "tone": "dark",
       "alt": "Instituto Tecnológico Autónomo de México"
     }
   },
@@ -698,6 +714,7 @@ window.newsEntries = [
     "category": "Talks",
     "logo": {
       "src": "assets/cesifo_logo.jpg",
+      "size": "enlarged",
       "alt": "CESifo"
     }
   },
@@ -708,13 +725,14 @@ window.newsEntries = [
     "description": "Oec. Magazine featured a portrait of my academic work.",
     "links": [
       {
-        "label": "Read the professor portrait",
+        "label": "Read the article",
         "url": "https://www.oec.uzh.ch/en/current/magazine/prof-portrait/luis-aguiar.html"
       }
     ],
     "category": "Media",
     "logo": {
       "src": "assets/news-oec.jpg",
+      "size": "enlarged",
       "alt": "Oec. Magazine, issue 20"
     },
     "language": "English"
@@ -732,6 +750,7 @@ window.newsEntries = [
     "category": "Talks",
     "logo": {
       "src": "assets/news-telecom.png",
+      "size": "enlarged",
       "alt": "Télécom Paris, Institut Polytechnique de Paris"
     }
   },
@@ -743,6 +762,7 @@ window.newsEntries = [
     "category": "Talks",
     "logo": {
       "src": "assets/news-ucd.png",
+      "size": "enlarged",
       "alt": "University College Dublin"
     }
   },
@@ -759,6 +779,7 @@ window.newsEntries = [
     "category": "Talks",
     "logo": {
       "src": "assets/JEI_2023_Bilbao.jpg",
+      "size": "enlarged",
       "alt": "Jornadas de Economía Industrial 2023, Bilbao"
     }
   },
@@ -786,7 +807,7 @@ window.newsEntries = [
     ],
     "category": "Talks",
     "logo": {
-      "src": "assets/ZEW_Logo.png",
+      "src": "assets/news-logo-ZEW_Logo.png",
       "alt": "ZEW Mannheim"
     }
   },
@@ -804,6 +825,7 @@ window.newsEntries = [
     "category": "Talks",
     "logo": {
       "src": "assets/news-ces.png",
+      "size": "enlarged",
       "alt": "Chinese Economists Society"
     }
   },
@@ -931,6 +953,7 @@ window.newsEntries = [
     ],
     "logo": {
       "src": "assets/JEI_2022_Canarias.jpg",
+      "size": "enlarged",
       "alt": "Jornadas de Economía Industrial 2022, Canarias"
     }
   },
@@ -974,6 +997,7 @@ window.newsEntries = [
     "category": "Media",
     "logo": {
       "src": "assets/news-media-derstandard-de.svg",
+      "size": "wide",
       "alt": "Der Standard"
     },
     "language": "German"
@@ -1063,6 +1087,7 @@ window.newsEntries = [
     "category": "Media",
     "logo": {
       "src": "assets/news-media-background-tagesspiegel-de.svg",
+      "size": "wide",
       "alt": "Tagesspiegel"
     },
     "language": "German"
@@ -1079,7 +1104,7 @@ window.newsEntries = [
       }
     ],
     "logo": {
-      "src": "assets/ZEW_Logo.png",
+      "src": "assets/news-logo-ZEW_Logo.png",
       "alt": "ZEW Mannheim"
     }
   },
@@ -1154,6 +1179,7 @@ window.newsEntries = [
     "links": [],
     "logo": {
       "src": "assets/news-jdes.png",
+      "size": "enlarged",
       "alt": "jDES"
     }
   },
@@ -1349,6 +1375,7 @@ window.newsEntries = [
     "category": "Media",
     "logo": {
       "src": "assets/news-media-wsj-com.svg",
+      "size": "wide",
       "alt": "The Wall Street Journal"
     },
     "language": "English"
@@ -1441,6 +1468,7 @@ window.newsEntries = [
     "category": "Media",
     "logo": {
       "src": "assets/news-media-digitopoly-org.png",
+      "size": "wide",
       "alt": "Digitopoly"
     },
     "language": "English"
@@ -1463,6 +1491,7 @@ window.newsEntries = [
     "category": "Media",
     "logo": {
       "src": "assets/news-media-wsj-com.svg",
+      "size": "wide",
       "alt": "The Wall Street Journal"
     },
     "language": "English"
@@ -1596,6 +1625,7 @@ window.newsEntries = [
     "category": "Media",
     "logo": {
       "src": "assets/news-media-elconfidencial-com.png",
+      "size": "wide",
       "alt": "El Confidencial"
     },
     "language": "Spanish"
@@ -1662,6 +1692,7 @@ window.newsEntries = [
     "category": "Media",
     "logo": {
       "src": "assets/news-media-spiegel-de.png",
+      "size": "wide",
       "alt": "Der Spiegel"
     },
     "language": "German"
@@ -1684,6 +1715,7 @@ window.newsEntries = [
     "category": "Media",
     "logo": {
       "src": "assets/news-media-nzz-ch.png",
+      "size": "wide",
       "alt": "Neue Zürcher Zeitung"
     },
     "language": "German"
@@ -1751,6 +1783,7 @@ window.newsEntries = [
     "category": "Media",
     "logo": {
       "src": "assets/news-media-businessinsider-com.svg",
+      "size": "wide",
       "alt": "Business Insider"
     },
     "language": "English"
@@ -1840,6 +1873,7 @@ window.newsEntries = [
     "category": "Media",
     "logo": {
       "src": "assets/news-media-techdirt-com.svg",
+      "size": "wide",
       "alt": "Techdirt"
     },
     "language": "English"
@@ -1929,6 +1963,7 @@ window.newsEntries = [
     "category": "Media",
     "logo": {
       "src": "assets/news-media-elblogsalmon-com.png",
+      "size": "wide",
       "alt": "El Blog Salmón"
     },
     "language": "Spanish"

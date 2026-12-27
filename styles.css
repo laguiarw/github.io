@@ -2289,6 +2289,57 @@ body .nav a[aria-current="page"] {
   .news-group { margin-bottom: 26px; }
 }
 
+/* Long wordmarks need more width to keep their lettering legible. */
+.news-logo.news-logo-wide { width: 128px; }
+.news-recent-upcoming .news-logo.news-logo-wide { width: 112px; }
+.news-recent-upcoming .news-copy:has(.news-logo-wide) > .news-entry-header { padding-right: 124px; }
+@media (max-width: 600px) {
+  .news-logo.news-logo-wide { width: 112px; }
+  .news-recent-upcoming .news-logo.news-logo-wide { width: 104px; }
+  .news-recent-upcoming .news-copy:has(.news-logo-wide) > .news-entry-header { padding-right: 0; }
+  .news-recent-upcoming .news-entry:has(.news-logo-wide) .news-timing { padding-right: 116px; }
+}
+
+/* Reserve copy space for artwork that needs a larger individual treatment. */
+.news-entry:has(.news-logo-enlarged) { position: relative; }
+.news-copy:has(.news-logo-enlarged) {
+  position: static;
+  padding-right: calc(var(--enlarged-logo-width) + 16px);
+  min-height: var(--enlarged-logo-height);
+}
+.news-entry:has(.news-logo-enlarged[src="assets/sfr_kultur.jpg"]) { --enlarged-logo-width: 64px; --enlarged-logo-height: 64px; }
+.news-entry:has(.news-logo-enlarged[src="assets/news-rsm.svg"]) { --enlarged-logo-width: 180px; --enlarged-logo-height: 40px; }
+.news-entry:has(.news-logo-enlarged[src="assets/news-logo-news-culture.png"]) { --enlarged-logo-width: 96px; --enlarged-logo-height: 72px; }
+.news-entry:has(.news-logo-enlarged[src="assets/news-telecom.png"]) { --enlarged-logo-width: 108px; --enlarged-logo-height: 52px; }
+.news-entry:has(.news-logo-enlarged[src="assets/news-oec.jpg"]) { --enlarged-logo-width: 68px; --enlarged-logo-height: 88px; }
+.news-entry:has(.news-logo-enlarged[src="assets/news-itam.png"]) { --enlarged-logo-width: 104px; --enlarged-logo-height: 40px; }
+.news-entry:has(.news-logo-enlarged:is([src="assets/news-ucd.png"], [src="assets/news-wenlan.gif"], [src="assets/news-ces.png"], [src="assets/news-jdes.png"])) { --enlarged-logo-width: 90px; --enlarged-logo-height: 44px; }
+.news-entry:has(.news-logo-enlarged:is([src="assets/cesifo_logo.jpg"], [src="assets/epip.jpg"])) { --enlarged-logo-width: 104px; --enlarged-logo-height: 40px; }
+.news-entry:has(.news-logo-enlarged[src^="assets/JEI_"]) { --enlarged-logo-width: 112px; --enlarged-logo-height: 40px; }
+.news-copy:has(.news-logo-enlarged) > .news-entry-header { padding-right: 0; }
+.news-copy .news-logo.news-logo-enlarged {
+  position: absolute;
+  top: 20px;
+  right: 0;
+  width: var(--enlarged-logo-width);
+  height: var(--enlarged-logo-height);
+  object-position: right top;
+}
+.news-recent-upcoming .news-copy .news-logo.news-logo-enlarged { top: 8px; }
+@media (max-width: 600px) {
+  .news-copy:has(.news-logo-enlarged) {
+    padding-right: calc(var(--enlarged-logo-width) * .85 + 12px);
+    min-height: calc(var(--enlarged-logo-height) * .85);
+  }
+  .news-copy .news-logo.news-logo-enlarged {
+    top: 18px;
+    width: calc(var(--enlarged-logo-width) * .85);
+    height: calc(var(--enlarged-logo-height) * .85);
+  }
+  .news-recent-upcoming .news-copy .news-logo.news-logo-enlarged { top: 6px; }
+  .news-recent-upcoming .news-entry:has(.news-logo-enlarged) .news-timing { padding-right: calc(var(--enlarged-logo-width) * .85 + 12px); }
+}
+
 /* The dense UZH wordmark needs a smaller box to balance the other logos. */
 .news-logo[src="assets/uzh_acronym.png"] { width: 48px; height: 18px; }
 

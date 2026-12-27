@@ -44,6 +44,8 @@ For Media items, set `language` to its English name, including `"language": "Eng
 
 For a jointly hosted event, keep the primary `logo` and add `additionalLogos: [{src: "assets/second-logo.png", alt: "Second institution"}]`. The logos appear together at the top right of that entry, including when it moves into the archive. The Mannheim workshop uses the University of Mannheim and MaCCI logos.
 
+Use `size: "wide"` inside a logo object for long wordmarks whose lettering becomes too small in the standard box. This allows extra width in both the overview and archive, including on mobile. The `news-logo-*` image copies remove excess whitespace from selected logos while preserving the original assets. Use `size: "enlarged"` for the larger SRF Kultur, RSM, Ministry of Culture, Télécom Paris and Oec. Magazine treatments, whose dimensions are set individually in CSS. The Atlantic SVG includes explicit dimensions and a viewBox so its monogram scales correctly.
+
 The Archive heading remains above its category filters and year groups, including while a filter is active. Filtering replaces only the year groups; the heading, controls, and Recent and Upcoming Events remain in place.
 
 Run the dependency-free interaction checks with `node --test tests/news.test.cjs`. They cover category filtering, empty results, reset, grouping, event end dates, deep links, and the homepage preview. They do not replace browser layout testing.

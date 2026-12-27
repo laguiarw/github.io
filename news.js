@@ -62,7 +62,7 @@
     let logo;
     if (logoSources.length) {
       const images = logoSources.map(source => {
-        const image = make('img', `news-logo${source.tone === 'dark' ? ' news-logo-dark' : ''}`);
+        const image = make('img', `news-logo${source.tone === 'dark' ? ' news-logo-dark' : ''}${source.size === 'wide' ? ' news-logo-wide' : ''}${source.size === 'enlarged' ? ' news-logo-enlarged' : ''}`);
         image.src = source.src;
         image.alt = source.alt;
         image.width = 90;
