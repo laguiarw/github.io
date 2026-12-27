@@ -2292,6 +2292,38 @@ body .nav a[aria-current="page"] {
 /* The dense UZH wordmark needs a smaller box to balance the other logos. */
 .news-logo[src="assets/uzh_acronym.png"] { width: 48px; height: 18px; }
 
+/* Journal covers span the publication copy, as on the DM² news page. */
+.news-entry:has(.news-category[data-category="Publications"]) {
+  position: relative;
+}
+.news-copy:has(.news-category[data-category="Publications"]) {
+  position: static;
+  padding-right: 96px;
+  min-height: 96px;
+}
+.news-copy:has(.news-category[data-category="Publications"]) > .news-entry-header {
+  padding-right: 0;
+}
+.news-copy:has(.news-category[data-category="Publications"]) .news-logo {
+  position: absolute;
+  top: 20px;
+  right: 0;
+  width: 72px;
+  height: 96px;
+  object-position: right top;
+}
+@media (max-width: 600px) {
+  .news-copy:has(.news-category[data-category="Publications"]) {
+    padding-right: 80px;
+    min-height: 88px;
+  }
+  .news-copy:has(.news-category[data-category="Publications"]) .news-logo {
+    top: 18px;
+    width: 64px;
+    height: 88px;
+  }
+}
+
 /* Portrait logos need enough height to keep their wordmarks readable. */
 .news-entry:has(.news-logo[src="assets/news-alba.svg"]) {
   position: relative;

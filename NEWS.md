@@ -34,6 +34,14 @@ The initial selection was adapted from the local DM² Lab `github.io/news.html` 
 
 The shared renderer is `news.js`; styling is scoped to news classes in `styles.css`. Existing navigation remains static HTML, so any future menu change should be made in every page with a header. With JavaScript disabled, navigation and existing pages still work; news areas provide a fallback link.
 
+The December 2026 media migration is documented in [MEDIA-SOURCES.md](MEDIA-SOURCES.md), including date evidence, partial-date decisions, and four source links awaiting verification. Check existing article URLs before adding coverage: one appearance can link to multiple related papers without becoming multiple news entries.
+
+Every Media entry has a local outlet logo. Reuse an existing outlet asset when adding further mentions; the logo source list is in [MEDIA-SOURCES.md](MEDIA-SOURCES.md#outlet-logos). White artwork uses `tone: "dark"` for contrast.
+
+Publication entries display journal covers beside the text in a 72 × 96 px area, matching the larger portrait treatment on the DM² News page. On narrow screens the area is 64 × 88 px. The text reserves space for the cover; other categories keep their standard logo sizing.
+
+For Media items, set `language` to its English name, including `"language": "English"` for English-language coverage. An “In English”, “In German”, or similar label appears beside the Media tag using the same style as “Online” for talks. Keep descriptions and link labels free of repeated language notes; retain format notes such as “(PDF)”. Omit `language` if the language has not been established.
+
 For a jointly hosted event, keep the primary `logo` and add `additionalLogos: [{src: "assets/second-logo.png", alt: "Second institution"}]`. The logos appear together at the top right of that entry, including when it moves into the archive. The Mannheim workshop uses the University of Mannheim and MaCCI logos.
 
 The Archive heading remains above its category filters and year groups, including while a filter is active. Filtering replaces only the year groups; the heading, controls, and Recent and Upcoming Events remain in place.

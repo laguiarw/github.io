@@ -84,6 +84,7 @@
       category.setAttribute('data-category', entry.category);
       meta.append(category);
       if (entry.online) meta.append(make('span', 'news-status', 'Online'));
+      if (entry.category === 'Media' && entry.language) meta.append(make('span', 'news-status news-language', `In ${entry.language}`));
       if (!compact && isUpcoming(entry)) meta.append(make('span', 'news-status', boundary(entry.date) <= today ? 'In progress' : 'Forthcoming'));
       if (logo) {
         const header = make('div', 'news-entry-header');

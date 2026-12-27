@@ -104,7 +104,8 @@ test('combined recent and upcoming section and archive contain every record exac
   assert.equal(page.group('news-recent-upcoming').children[0].textContent,'Recent and Upcoming Events');
   for (const year of page.find('news-year')) {
     assert.equal(year.open,false);
-    assert.equal(walk(year).find(node=>hasClass(node,'news-year-count')).textContent, `${walk(year).filter(node=>node.tag==='article').length} entries`);
+    const records = walk(year).filter(node=>node.tag==='article').length;
+    assert.equal(walk(year).find(node=>hasClass(node,'news-year-count')).textContent, `${records} ${records === 1 ? 'entry' : 'entries'}`);
   }
   assert.equal(page.find('news-photo').length,1);
   assert(page.find('news-photo')[0].textContent.includes('June 2026'));
@@ -216,6 +217,28 @@ test('documented online talks are labeled next to their category in recent news 
         assert(hasClass(meta.children[0],'news-category'));
         assert.equal(meta.children[1].textContent,'Online');
       }
+    }
+  }
+});
+
+test('media language appears beside the category without repeated prose notes', () => {
+  assert(entries.some(entry => entry.category === 'Media' && entry.language));
+  for (const date of ['2026-12-26', '2025-03-01']) {
+    const page = render(date);
+    for (const entry of entries) {
+      const card = page.document.getElementById(entry.id);
+      const labels = walk(card).filter(node => hasClass(node, 'news-language'));
+      if (entry.category !== 'Media' || !entry.language) {
+        assert.equal(labels.length, 0, entry.id);
+        continue;
+      }
+      assert.equal(labels.length, 1, entry.id);
+      assert.equal(labels[0].textContent, `In ${entry.language}`);
+      assert(hasClass(labels[0], 'news-status'));
+      assert(hasClass(labels[0].parent.children[0], 'news-category'));
+      assert.equal(labels[0].parent.children[0].textContent, 'Media');
+      assert.doesNotMatch(entry.description, /(?:article|interview) in (?:German|Spanish|French)/i);
+      assert(entry.links.every(link => !/\((?:German|Spanish|French)(?:, PDF)?\)/.test(link.label)));
     }
   }
 });
