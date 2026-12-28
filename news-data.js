@@ -48,7 +48,7 @@ window.newsEntries = [
     "id": "2026-12-02-el-pa-s-playlisting-favorites",
     "date": "2026-12-02",
     "title": "Research on playlist bias in El País",
-    "description": "El País covers our paper “Playlisting Favorites: Measuring Platform Bias in the Music Industry.”",
+    "description": "El País covers our research on gender bias in the music industry.",
     "links": [
       {
         "label": "Read the El País article",
@@ -117,7 +117,7 @@ window.newsEntries = [
     "id": "2026-10-30-freakonomics-radio-quality-predictability",
     "date": "2026-10-30",
     "title": "Research on digitization and music variety in Freakonomics Radio",
-    "description": "Freakonomics Radio discusses our paper “Quality Predictability and the Welfare Benefits from New Products: Evidence from the Digitization of Recorded Music.”",
+    "description": "On Freakonomics Radio, my coauthor Joel Waldfogel discusses findings and implications from our paper ‘Quality Predictability and the Welfare Benefits from New Products: Evidence from the Digitization of Recorded Music’ in a broader conversation about AI’s effects on creativity and the creative industries.",
     "links": [
       {
         "label": "Listen to the podcast",
@@ -1304,7 +1304,7 @@ window.newsEntries = [
     "id": "2021-research-on-playlist-bias-featured-in-el-pais",
     "date": "2021-09-11",
     "title": "Research on playlist bias featured in El País",
-    "description": "El País covers our paper “Playlisting Favorites: Measuring Platform Bias in the Music Industry.”",
+    "description": "El País covers our research on gender bias in the music industry.",
     "links": [
       {
         "label": "Read the El País article",
