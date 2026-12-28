@@ -215,7 +215,7 @@
   --coverage-group-gap: 12px;
   --coverage-label-width: 42px;
   --coverage-label-size: var(--caption-font-size);
-  --coverage-label-weight: var(--weight-link);
+  --coverage-label-weight: 400;
   --coverage-box-bg: rgba(35, 79, 210, 0.02);
   --coverage-box-border: rgba(146, 170, 241, 0.14);
   --coverage-box-left-border: rgba(35, 79, 210, 0.35);
@@ -1389,7 +1389,7 @@ body .nav a[aria-current="page"] {
 .coverage-group {
   display: grid;
   grid-template-columns: var(--coverage-label-width) minmax(0, 1fr);
-  column-gap: 10px;
+  column-gap: 22px;
   align-items: start;
 }
 
