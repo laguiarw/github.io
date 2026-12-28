@@ -1638,29 +1638,6 @@ window.newsEntries = [
     "language": "Spanish"
   },
   {
-    "id": "2017-02-10-the-irish-times-streaming-music-sales",
-    "date": "2017-02-10",
-    "title": "Research on streaming, sales, and piracy in The Irish Times",
-    "description": "The Irish Times covers our paper “As Streaming Reaches Flood Stage, Does it Stimulate or Depress Music Sales?”",
-    "links": [
-      {
-        "label": "Read the The Irish Times article",
-        "url": "https://www.irishtimes.com/news/ireland/irish-news/music-industry-shows-movie-makers-the-way-with-illegal-downloads-1.2971461"
-      },
-      {
-        "label": "See the research paper",
-        "url": "https://luis-aguiar.com/research.html#streaming-music-sales"
-      }
-    ],
-    "category": "Media",
-    "logo": {
-      "src": "assets/news-media-the-irish-times.png",
-      "alt": "The Irish Times",
-      "size": "wide"
-    },
-    "language": "English"
-  },
-  {
     "id": "2016-08-18-the-ringer-streaming-music-sales",
     "date": "2016-08-18",
     "title": "Research on streaming, sales, and piracy in The Ringer",
@@ -1705,28 +1682,6 @@ window.newsEntries = [
       "tone": "dark"
     },
     "language": "Italian"
-  },
-  {
-    "id": "2015-12-14-dawn-streaming-music-sales",
-    "date": "2015-12-14",
-    "title": "Research on streaming, sales, and piracy in Dawn",
-    "description": "Dawn covers our paper “As Streaming Reaches Flood Stage, Does it Stimulate or Depress Music Sales?”",
-    "links": [
-      {
-        "label": "Read the Dawn article",
-        "url": "https://www.dawn.com/news/1226124/spotify-streaming-leads-to-fewer-track-sales-less-piracy"
-      },
-      {
-        "label": "See the research paper",
-        "url": "https://luis-aguiar.com/research.html#streaming-music-sales"
-      }
-    ],
-    "category": "Media",
-    "logo": {
-      "src": "assets/news-media-dawn-com.png",
-      "alt": "Dawn"
-    },
-    "language": "English"
   },
   {
     "id": "2015-10-31-digitopoly-streaming-music-sales",
@@ -1911,11 +1866,11 @@ window.newsEntries = [
   {
     "id": "2015-10-28-vice-motherboard-streaming-music-sales",
     "date": "2015-10-28",
-    "title": "Research on streaming, sales, and piracy in VICE / Motherboard",
-    "description": "VICE / Motherboard covers our paper “As Streaming Reaches Flood Stage, Does it Stimulate or Depress Music Sales?”",
+    "title": "Research on streaming, sales, and piracy in VICE",
+    "description": "VICE covers our paper “As Streaming Reaches Flood Stage, Does it Stimulate or Depress Music Sales?”",
     "links": [
       {
-        "label": "Read the VICE / Motherboard article",
+        "label": "Read the VICE article",
         "url": "https://www.vice.com/en/article/every-47th-play-on-spotify-reduces-piracy-by-one-illegal-download-study-says/"
       },
       {
@@ -1926,7 +1881,7 @@ window.newsEntries = [
     "category": "Media",
     "logo": {
       "src": "assets/news-media-vice-motherboard.png",
-      "alt": "VICE / Motherboard",
+      "alt": "VICE",
       "size": "wide",
       "tone": "dark"
     },
