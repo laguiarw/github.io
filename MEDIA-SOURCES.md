@@ -107,3 +107,58 @@ The added Media cards use local copies of publisher mastheads and logos. Existin
 | TorrentFreak | [assets/news-media-torrentfreak-com.svg](assets/news-media-torrentfreak-com.svg) | [Original artwork](https://torrentfreak.com/wp-content/themes/torrentfreak/build/assets/img/logo.svg) |
 | VoxEU / CEPR | [assets/news-media-cepr-org.png](assets/news-media-cepr-org.png) | [Original artwork](https://cepr.org/system/files/2025-06/CEPR_Brochure_2025_web.pdf#page=19) |
 | WIRED | [assets/news-media-wired-com.svg](assets/news-media-wired-com.svg) | [Original artwork](https://www.wired.com/verso/static/wired-us/assets/logo-reverse.svg) |
+
+
+## Research-page media additions, 28 December 2026
+
+Added 20 news entries covering 21 newly listed research-page URLs. The December 2026 El País article and its English translation share one entry, dated to the Spanish original (2 December); the English version was published on 3 December. Both language labels appear together. Existing entries and links are retained.
+
+Descriptions name the paper and use “our paper” for joint work, without coauthor credits. Existing outlet artwork is reused where available. The temporary typographic labels were replaced with publisher artwork; see the logo sources below.
+
+| Date used | Outlet and source | Date evidence |
+| --- | --- | --- |
+| 2021-10-07 | [CelebrityAccess](https://celebrityaccess.com/2021/10/07/new-analysis-proves-power-of-playlist-ranking-shows-spotify-favors-indie-and-female-artists/) | Publisher’s displayed/indexed date or dated article URL. |
+| 2026-12-02 | [El País](https://elpais.com/us/entretenimiento/2026-12-02/spotify-wrapped-evidencia-la-brecha-de-genero-en-la-musica-la-discriminacion-se-reproduce-en-los-algoritmos.html) | Publisher’s displayed/indexed date or dated article URL. |
+| 2018-06-19 | [Yahoo Finance](https://finance.yahoo.com/news/clear-evidence-spotify-can-make-break-artist-155524325.html) | Publisher’s displayed/indexed date or dated article URL. |
+| 2018-09-24 | [Music Business Worldwide](https://www.musicbusinessworldwide.com/spotify-is-testing-semi-personalized-playlists-what-might-that-mean-for-record-labels/) | Publisher’s displayed/indexed date or dated article URL. |
+| 2018-06-22 | [Digital Music News](https://www.digitalmusicnews.com/2018/06/22/spotify-playlist-artist-royalties/) | Publisher’s displayed/indexed date or dated article URL. |
+| 2021-01-04 | [The Conversation](https://theconversation.com/stream-weavers-the-musicians-dilemma-in-spotifys-pay-to-play-plan-151479) | Publisher’s displayed/indexed date or dated article URL. |
+| 2019-05-07 | [Xataka](https://www.xataka.com/magnet/1-industria-musical-grandes-nombres-se-llevan-60-ingresos-concierto) | Publisher’s displayed/indexed date or dated article URL. |
+| 2015-05-15 | [The Register](https://www.theregister.com/offbeat/2015/05/15/blocking-pirate-sites-doesnt-weaken-pirates-say-euroboffins/873781) | Publisher’s displayed/indexed date or dated article URL. |
+| 2015-05-18 | [FOCUS Online](https://www.focus.de/digital/internet/alternativ-anbieter-fuellten-die-luecke-forscher-schliessung-von-kino-to-hat-nichts-gebracht_id_4689703.html) | Publisher-indexed date: 18 May 2015. Direct URL remains unavailable, as recorded in MEDIA-LINK-AUDIT.md. |
+| 2015-05-15 | [Europa Press](https://www.europapress.es/portaltic/internet/noticia-cerrar-bloquear-sitios-pirata-no-sirve-nada-20150515103050.html) | Publisher’s displayed/indexed date or dated article URL. |
+| 2015-05-18 | [ZDNet France](https://www.zdnet.fr/actualites/bloquer-les-sites-de-piratage-pas-si-efficace-que-cela-39819422.htm) | Publisher’s displayed/indexed date or dated article URL. |
+| 2026-10-30 | [Freakonomics Radio](https://freakonomics.com/podcast/whats-our-job-as-humans-anymore/) | Publisher’s displayed/indexed date or dated article URL. |
+| 2020-07-09 | [NBER Reporter](https://www.nber.org/reporter/2020number2/economics-digitization) | Publisher’s online publication date (9 July); print issue is June 2020. |
+| 2019-01 | [Slate](https://slate.com/technology/2019/01/netflix-streaming-global-trade-entertainment-markets.html) | Month in the supplied publisher URL; exact day unverified. |
+| 2017-02-10 | [The Irish Times](https://www.irishtimes.com/news/ireland/irish-news/music-industry-shows-movie-makers-the-way-with-illegal-downloads-1.2971461) | Publisher’s displayed/indexed date or dated article URL. |
+| 2015-10-28 | [VICE / Motherboard](https://www.vice.com/en/article/every-47th-play-on-spotify-reduces-piracy-by-one-illegal-download-study-says/) | Publisher’s displayed/indexed date or dated article URL. |
+| 2016-08-18 | [The Ringer](https://www.theringer.com/2016/08/18/tech/streaming-exclusives-piracy-problem-84db5806bfce) | Publisher’s displayed/indexed date or dated article URL. |
+| 2015-10-28 | [Digital Music News](https://www.digitalmusicnews.com/2015/10/28/spotify-kills-piracy-and-paid-downloads-european-study-finds/) | Publisher’s displayed/indexed date or dated article URL. |
+| 2015-10-28 | [Gizmodo en Español](https://es.gizmodo.com/spotify-ha-frenado-la-pirateria-revela-la-comision-eur-1739248424) | Publisher’s displayed/indexed date or dated article URL. |
+| 2016-01-04 | [WIRED](https://www.wired.it/play/musica/2016/01/04/musica-streaming-meno-dischi-venduti-calo-pirateria/) | Publisher’s displayed/indexed date or dated article URL. |
+
+Four previously documented links remain pending rather than receiving invented dates: FiveThirtyEight (redirects to general ABC politics), both IPdigIT articles (404), and WSJ BL-TEB-5357 (identity/date unverified). These links remain on the Research page. FOCUS is included because its publisher-indexed article establishes both identity and date, despite the unavailable direct URL.
+
+
+### Logos for the new entries
+
+All 15 temporary outlet labels have been replaced with sourced artwork stored locally. NBER and The Ringer SVGs were extracted from their publisher headers; the Gizmodo wordmark was extracted from its published SVG sprite. CelebrityAccess uses its official @CelebrityAccess profile image because the publisher site blocks direct automated requests. White Music Business Worldwide and VICE artwork uses the existing dark backing. Other new entries reuse existing El País, Digital Music News, Slate, and WIRED assets.
+
+| Outlet | Local artwork | Source |
+| --- | --- | --- |
+| Freakonomics Radio | [assets/news-media-freakonomics-radio.png](assets/news-media-freakonomics-radio.png) | [Publisher artwork](https://freakonomics.com/wp-content/themes/freakonomics_2021/images/logo.png) |
+| CelebrityAccess | [assets/news-media-celebrityaccess.jpg](assets/news-media-celebrityaccess.jpg) | [Publisher artwork](https://pbs.twimg.com/profile_images/1554650328338993155/RpfXaLqU_400x400.jpg) |
+| The Conversation | [assets/news-media-the-conversation.svg](assets/news-media-the-conversation.svg) | [Publisher artwork](https://cdn.theconversation.com/_next/static/media/logo.1eykc-_f6vxbf.svg) |
+| NBER Reporter | [assets/news-media-nber-reporter.svg](assets/news-media-nber-reporter.svg) | [Publisher artwork](https://www.nber.org/) |
+| Xataka | [assets/news-media-xataka.png](assets/news-media-xataka.png) | [Publisher artwork](https://img.weblogssl.com/css/xataka/p/amp/images/logo.png) |
+| Music Business Worldwide | [assets/news-media-music-business-worldwide.svg](assets/news-media-music-business-worldwide.svg) | [Publisher artwork](https://www.musicbusinessworldwide.com/wp-content/themes/mb/assets/img/mb-logo.svg) |
+| Yahoo Finance | [assets/news-media-yahoo-finance.png](assets/news-media-yahoo-finance.png) | [Publisher artwork](https://s.yimg.com/cv/apiv2/cv/apiv2/social/images/yahoo-finance-default-logo.png) |
+| The Irish Times | [assets/news-media-the-irish-times.png](assets/news-media-the-irish-times.png) | [Publisher artwork](https://www.irishtimes.com/) |
+| The Ringer | [assets/news-media-the-ringer.svg](assets/news-media-the-ringer.svg) | [Publisher artwork](https://www.theringer.com/) |
+| VICE / Motherboard | [assets/news-media-vice-motherboard.png](assets/news-media-vice-motherboard.png) | [Publisher artwork](https://www.vice.com/wp-content/uploads/sites/2/2024/06/vice-logo_white@2x.png) |
+| Gizmodo en Español | [assets/news-media-gizmodo-en-espa-ol.svg](assets/news-media-gizmodo-en-espa-ol.svg) | [Publisher artwork](https://es.gizmodo.com/app/themes/gizmodo/public/images/icons.svg) |
+| FOCUS Online | [assets/news-media-focus-online.png](assets/news-media-focus-online.png) | [Publisher artwork](https://www.focus.de/ctf/focus/images/logo-focus-square.png) |
+| ZDNet France | [assets/news-media-zdnet-france.png](assets/news-media-zdnet-france.png) | [Publisher artwork](https://www.zdnet.fr/wp-content/uploads/zdnet/2024/03/zdnet-logo.png) |
+| The Register | [assets/news-media-the-register.svg](assets/news-media-the-register.svg) | [Publisher artwork](https://www.theregister.com/view-resources/dachser2/public/theregister/logo.svg) |
+| Europa Press | [assets/news-media-europa-press.png](assets/news-media-europa-press.png) | [Publisher artwork](https://s01.europapress.net/imagenes/estaticos/amp-logo/logo-europapress.png) |

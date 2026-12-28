@@ -45,6 +45,32 @@ window.newsEntries = [
     }
   },
   {
+    "id": "2026-12-02-el-pa-s-playlisting-favorites",
+    "date": "2026-12-02",
+    "title": "Research on playlist bias in El País",
+    "description": "El País covers our paper “Playlisting Favorites: Measuring Platform Bias in the Music Industry.”",
+    "links": [
+      {
+        "label": "Read the El País article",
+        "url": "https://elpais.com/us/entretenimiento/2026-12-02/spotify-wrapped-evidencia-la-brecha-de-genero-en-la-musica-la-discriminacion-se-reproduce-en-los-algoritmos.html"
+      },
+      {
+        "label": "Read the English version",
+        "url": "https://english.elpais.com/culture/2026-12-03/spotify-wrapped-highlights-the-gender-gap-in-music-discrimination-is-reproduced-in-algorithms.html"
+      },
+      {
+        "label": "See the research paper",
+        "url": "https://luis-aguiar.com/research.html#playlisting-favorites"
+      }
+    ],
+    "category": "Media",
+    "logo": {
+      "src": "assets/news-elpais.svg",
+      "alt": "El País"
+    },
+    "language": "Spanish and English"
+  },
+  {
     "id": "2026-11-24-universidad-carlos-iii-de-madrid-business-seminar",
     "date": "2026-11-24",
     "title": "Seminar talk at Universidad Carlos III de Madrid (UC3M) — Business Seminar",
@@ -86,6 +112,29 @@ window.newsEntries = [
       "src": "assets/news-ie.svg",
       "alt": "IE Business School"
     }
+  },
+  {
+    "id": "2026-10-30-freakonomics-radio-quality-predictability",
+    "date": "2026-10-30",
+    "title": "Research on digitization and music variety in Freakonomics Radio",
+    "description": "Freakonomics Radio discusses our paper “Quality Predictability and the Welfare Benefits from New Products: Evidence from the Digitization of Recorded Music.”",
+    "links": [
+      {
+        "label": "Listen to the podcast",
+        "url": "https://freakonomics.com/podcast/whats-our-job-as-humans-anymore/"
+      },
+      {
+        "label": "See the research paper",
+        "url": "https://luis-aguiar.com/research.html#quality-predictability"
+      }
+    ],
+    "category": "Media",
+    "logo": {
+      "src": "assets/news-media-freakonomics-radio.png",
+      "alt": "Freakonomics Radio",
+      "size": "wide"
+    },
+    "language": "English"
   },
   {
     "id": "2026-10-22-digital-markets-workshop-university-of-mannheim",
@@ -861,7 +910,7 @@ window.newsEntries = [
     "id": "2023-02-23-new-paper-accepted-by-the-journal-of-economics-management-strategy",
     "date": "2023-02-23",
     "title": "Paper accepted by JEMS",
-    "description": "“Platforms and the Transformation of the Content Industries,” my paper with Imke Reimers and Joel Waldfogel, was accepted by the Journal of Economics & Management Strategy and is available open access.",
+    "description": "Our paper “Platforms and the Transformation of the Content Industries” was accepted by the Journal of Economics & Management Strategy and is available open access.",
     "links": [
       {
         "label": "Read the open-access paper",
@@ -878,7 +927,7 @@ window.newsEntries = [
     "id": "2023-02-21-spotify-playlists-study-among-the-journal-of-industrial-economics-most-cited-papers",
     "date": "2023-02-21",
     "title": "Recognition for Spotify playlists study",
-    "description": "“Platforms, Power, and Promotion: Evidence from Spotify Playlists,” my paper with Joel Waldfogel, was among the Journal of Industrial Economics’ most cited articles during 2021–2022.",
+    "description": "Our paper “Platforms, Power, and Promotion: Evidence from Spotify Playlists” was among the Journal of Industrial Economics’ most cited articles during 2021–2022.",
     "links": [
       {
         "label": "Read the published paper",
@@ -961,7 +1010,7 @@ window.newsEntries = [
     "id": "2022-07-22-kronenzeitung-off-platform-tracking",
     "date": "2022-07-22",
     "title": "Research on Facebook tracking in Kronenzeitung",
-    "description": "Kronenzeitung covers my research on Facebook tracking.",
+    "description": "Kronenzeitung covers our paper “Off-Platform Tracking and Data Externalities: Evidence from Facebook.”",
     "links": [
       {
         "label": "Read the Kronenzeitung article",
@@ -983,7 +1032,7 @@ window.newsEntries = [
     "id": "2022-07-22-der-standard-off-platform-tracking",
     "date": "2022-07-22",
     "title": "Research on Facebook tracking in Der Standard",
-    "description": "Der Standard covers my research on Facebook tracking.",
+    "description": "Der Standard covers our paper “Off-Platform Tracking and Data Externalities: Evidence from Facebook.”",
     "links": [
       {
         "label": "Read the Der Standard article",
@@ -1006,7 +1055,7 @@ window.newsEntries = [
     "id": "2022-07-21-br-off-platform-tracking",
     "date": "2022-07-21",
     "title": "Research on Facebook tracking in BR",
-    "description": "BR covers my research on Facebook tracking.",
+    "description": "BR covers our paper “Off-Platform Tracking and Data Externalities: Evidence from Facebook.”",
     "links": [
       {
         "label": "Read the BR article",
@@ -1028,7 +1077,7 @@ window.newsEntries = [
     "id": "2022-07-21-pc-welt-off-platform-tracking",
     "date": "2022-07-21",
     "title": "Research on Facebook tracking in PC-Welt",
-    "description": "PC-Welt covers my research on Facebook tracking.",
+    "description": "PC-Welt covers our paper “Off-Platform Tracking and Data Externalities: Evidence from Facebook.”",
     "links": [
       {
         "label": "Read the PC-Welt article",
@@ -1051,7 +1100,7 @@ window.newsEntries = [
     "id": "2022-07-20-heise-off-platform-tracking",
     "date": "2022-07-20",
     "title": "Research on Facebook tracking in Heise",
-    "description": "Heise covers my research on Facebook tracking.",
+    "description": "Heise covers our paper “Off-Platform Tracking and Data Externalities: Evidence from Facebook.”",
     "links": [
       {
         "label": "Read the Heise article",
@@ -1073,7 +1122,7 @@ window.newsEntries = [
     "id": "2022-07-20-tagesspiegel-off-platform-tracking",
     "date": "2022-07-20",
     "title": "Research on Facebook tracking in Tagesspiegel",
-    "description": "Tagesspiegel covers my research on Facebook tracking.",
+    "description": "Tagesspiegel covers our paper “Off-Platform Tracking and Data Externalities: Evidence from Facebook.”",
     "links": [
       {
         "label": "Read the Tagesspiegel article",
@@ -1112,7 +1161,7 @@ window.newsEntries = [
     "id": "2022-06-02-horizons-off-platform-tracking",
     "date": "2022-06-02",
     "title": "Research on Facebook tracking in Horizons",
-    "description": "Horizons features my research on how Facebook can collect information about people who do not use the platform.",
+    "description": "Horizons covers our paper “Off-Platform Tracking and Data Externalities: Evidence from Facebook.”",
     "links": [
       {
         "label": "Read the Horizons article",
@@ -1211,7 +1260,7 @@ window.newsEntries = [
     "id": "2021-10-07-digital-music-news-playlisting-favorites",
     "date": "2021-10-07",
     "title": "Research on playlist bias in Digital Music News",
-    "description": "Digital Music News covers my research on playlist bias.",
+    "description": "Digital Music News covers our paper “Playlisting Favorites: Measuring Platform Bias in the Music Industry.”",
     "links": [
       {
         "label": "Read the Digital Music News article",
@@ -1233,7 +1282,7 @@ window.newsEntries = [
     "id": "2021-research-on-playlist-bias-featured-in-variety",
     "date": "2021-10-06",
     "title": "Research on playlist bias featured in Variety",
-    "description": "Variety features my research on platform bias in the music industry, drawing on “Playlisting Favorites: Measuring Platform Bias in the Music Industry,” my paper with Joel Waldfogel and Sarah Waldfogel.",
+    "description": "Variety covers our paper “Playlisting Favorites: Measuring Platform Bias in the Music Industry.”",
     "links": [
       {
         "label": "Read the Variety article",
@@ -1255,7 +1304,7 @@ window.newsEntries = [
     "id": "2021-research-on-playlist-bias-featured-in-el-pais",
     "date": "2021-09-11",
     "title": "Research on playlist bias featured in El País",
-    "description": "El País features my research on platform bias in the music industry, drawing on “Playlisting Favorites: Measuring Platform Bias in the Music Industry,” my paper with Joel Waldfogel and Sarah Waldfogel.",
+    "description": "El País covers our paper “Playlisting Favorites: Measuring Platform Bias in the Music Industry.”",
     "links": [
       {
         "label": "Read the El País article",
@@ -1272,6 +1321,52 @@ window.newsEntries = [
       "alt": "El País"
     },
     "language": "Spanish"
+  },
+  {
+    "id": "2021-01-04-the-conversation-platforms-power-promotion",
+    "date": "2021-01-04",
+    "title": "Research on Spotify playlists in The Conversation",
+    "description": "The Conversation covers our paper “Platforms, Power, and Promotion: Evidence from Spotify Playlists.”",
+    "links": [
+      {
+        "label": "Read the The Conversation article",
+        "url": "https://theconversation.com/stream-weavers-the-musicians-dilemma-in-spotifys-pay-to-play-plan-151479"
+      },
+      {
+        "label": "See the research paper",
+        "url": "https://luis-aguiar.com/research.html#platforms-power-promotion"
+      }
+    ],
+    "category": "Media",
+    "logo": {
+      "src": "assets/news-media-the-conversation.svg",
+      "alt": "The Conversation",
+      "size": "wide"
+    },
+    "language": "English"
+  },
+  {
+    "id": "2020-07-09-nber-reporter-quality-predictability",
+    "date": "2020-07-09",
+    "title": "Research on digitization and music variety in NBER Reporter",
+    "description": "NBER Reporter discusses our paper “Quality Predictability and the Welfare Benefits from New Products: Evidence from the Digitization of Recorded Music.”",
+    "links": [
+      {
+        "label": "Read the NBER Reporter article",
+        "url": "https://www.nber.org/reporter/2020number2/economics-digitization"
+      },
+      {
+        "label": "See the research paper",
+        "url": "https://luis-aguiar.com/research.html#quality-predictability"
+      }
+    ],
+    "category": "Media",
+    "logo": {
+      "src": "assets/news-media-nber-reporter.svg",
+      "alt": "NBER Reporter",
+      "size": "wide"
+    },
+    "language": "English"
   },
   {
     "id": "2020-sonntagszeitung-digitalization",
@@ -1292,10 +1387,33 @@ window.newsEntries = [
     "language": "German"
   },
   {
+    "id": "2019-05-07-xataka-platforms-power-promotion",
+    "date": "2019-05-07",
+    "title": "Research on Spotify playlists in Xataka",
+    "description": "Xataka covers our paper “Platforms, Power, and Promotion: Evidence from Spotify Playlists.”",
+    "links": [
+      {
+        "label": "Read the Xataka article",
+        "url": "https://www.xataka.com/magnet/1-industria-musical-grandes-nombres-se-llevan-60-ingresos-concierto"
+      },
+      {
+        "label": "See the research paper",
+        "url": "https://luis-aguiar.com/research.html#platforms-power-promotion"
+      }
+    ],
+    "category": "Media",
+    "logo": {
+      "src": "assets/news-media-xataka.png",
+      "alt": "Xataka",
+      "size": "wide"
+    },
+    "language": "Spanish"
+  },
+  {
     "id": "2019-04-28-the-guardian-platforms-power-promotion",
     "date": "2019-04-28",
     "title": "Research on Spotify playlists in The Guardian",
-    "description": "The Guardian covers my research on Spotify playlists.",
+    "description": "The Guardian covers our paper “Platforms, Power, and Promotion: Evidence from Spotify Playlists.”",
     "links": [
       {
         "label": "Read the The Guardian article",
@@ -1317,7 +1435,7 @@ window.newsEntries = [
     "id": "2019-02-16-voxeu-platforms-power-promotion",
     "date": "2019-02-16",
     "title": "Column on Spotify playlists in VoxEU",
-    "description": "In a column with Joel Waldfogel, I discuss our research on how Spotify playlists affect music discovery and song success.",
+    "description": "A non-technical exposition of our paper “Platforms, Power, and Promotion: Evidence from Spotify Playlists.”",
     "links": [
       {
         "label": "Read the VoxEU article",
@@ -1336,10 +1454,32 @@ window.newsEntries = [
     "language": "English"
   },
   {
+    "id": "2019-01-slate-netflix-digital-trade",
+    "date": "2019-01",
+    "title": "Research on Netflix and digital trade in Slate",
+    "description": "A non-technical exposition of our paper “Netflix: Global Hegemon or Facilitator of Frictionless Digital Trade?”",
+    "links": [
+      {
+        "label": "Read the Slate article",
+        "url": "https://slate.com/technology/2019/01/netflix-streaming-global-trade-entertainment-markets.html"
+      },
+      {
+        "label": "See the research paper",
+        "url": "https://luis-aguiar.com/research.html#netflix-digital-trade"
+      }
+    ],
+    "category": "Media",
+    "logo": {
+      "src": "assets/news-media-slate-com.svg",
+      "alt": "Slate"
+    },
+    "language": "English"
+  },
+  {
     "id": "2018-11-19-lse-business-review-quality-predictability",
     "date": "2018-11-19",
     "title": "Article on digitization and music variety in LSE Business Review",
-    "description": "With Joel Waldfogel, I explain our research on the benefits consumers gain from the new music made possible by digitization.",
+    "description": "A non-technical exposition of our paper “Quality Predictability and the Welfare Benefits from New Products: Evidence from the Digitization of Recorded Music.”",
     "links": [
       {
         "label": "Read the LSE Business Review article",
@@ -1358,10 +1498,79 @@ window.newsEntries = [
     "language": "English"
   },
   {
+    "id": "2018-09-24-music-business-worldwide-platforms-power-promotion",
+    "date": "2018-09-24",
+    "title": "Research on Spotify playlists in Music Business Worldwide",
+    "description": "Music Business Worldwide covers our paper “Platforms, Power, and Promotion: Evidence from Spotify Playlists.”",
+    "links": [
+      {
+        "label": "Read the Music Business Worldwide article",
+        "url": "https://www.musicbusinessworldwide.com/spotify-is-testing-semi-personalized-playlists-what-might-that-mean-for-record-labels/"
+      },
+      {
+        "label": "See the research paper",
+        "url": "https://luis-aguiar.com/research.html#platforms-power-promotion"
+      }
+    ],
+    "category": "Media",
+    "logo": {
+      "src": "assets/news-media-music-business-worldwide.svg",
+      "alt": "Music Business Worldwide",
+      "size": "wide",
+      "tone": "dark"
+    },
+    "language": "English"
+  },
+  {
+    "id": "2018-06-22-digital-music-news-platforms-power-promotion",
+    "date": "2018-06-22",
+    "title": "Research on Spotify playlists in Digital Music News",
+    "description": "Digital Music News covers our paper “Platforms, Power, and Promotion: Evidence from Spotify Playlists.”",
+    "links": [
+      {
+        "label": "Read the Digital Music News article",
+        "url": "https://www.digitalmusicnews.com/2018/06/22/spotify-playlist-artist-royalties/"
+      },
+      {
+        "label": "See the research paper",
+        "url": "https://luis-aguiar.com/research.html#platforms-power-promotion"
+      }
+    ],
+    "category": "Media",
+    "logo": {
+      "src": "assets/news-media-digitalmusicnews-com.png",
+      "alt": "Digital Music News"
+    },
+    "language": "English"
+  },
+  {
+    "id": "2018-06-19-yahoo-finance-platforms-power-promotion",
+    "date": "2018-06-19",
+    "title": "Research on Spotify playlists in Yahoo Finance",
+    "description": "Yahoo Finance covers our paper “Platforms, Power, and Promotion: Evidence from Spotify Playlists.”",
+    "links": [
+      {
+        "label": "Read the Yahoo Finance article",
+        "url": "https://finance.yahoo.com/news/clear-evidence-spotify-can-make-break-artist-155524325.html"
+      },
+      {
+        "label": "See the research paper",
+        "url": "https://luis-aguiar.com/research.html#platforms-power-promotion"
+      }
+    ],
+    "category": "Media",
+    "logo": {
+      "src": "assets/news-media-yahoo-finance.png",
+      "alt": "Yahoo Finance",
+      "size": "wide"
+    },
+    "language": "English"
+  },
+  {
     "id": "2018-06-06-wall-street-journal-platforms-power-promotion",
     "date": "2018-06-06",
     "title": "Research on Spotify playlists in Wall Street Journal",
-    "description": "Wall Street Journal covers my research on Spotify playlists.",
+    "description": "Wall Street Journal covers our paper “Platforms, Power, and Promotion: Evidence from Spotify Playlists.”",
     "links": [
       {
         "label": "Read the Wall Street Journal article",
@@ -1384,7 +1593,7 @@ window.newsEntries = [
     "id": "2018-02-28-longitud-de-onda-streaming-music-sales",
     "date": "2018-02-28",
     "title": "Interview on music streaming on RTVE’s Longitud de onda",
-    "description": "I discuss how free streaming has changed music consumption on RTVE’s Longitud de onda.",
+    "description": "On RTVE’s Longitud de onda, I discuss our paper “As Streaming Reaches Flood Stage, Does it Stimulate or Depress Music Sales?” and my paper “Let the Music Play? Free Streaming and its Effects on Digital Music Consumption.”",
     "links": [
       {
         "label": "Listen to the interview",
@@ -1410,7 +1619,7 @@ window.newsEntries = [
     "id": "2017-03-20-nada-es-gratis-streaming-music-sales",
     "date": "2017-03-20",
     "title": "Article on the economics of streaming in Nada es Gratis",
-    "description": "In an article with Daniel García, I discuss our research on music streaming and its effects on music sales.",
+    "description": "A non-technical exposition of our paper “As Streaming Reaches Flood Stage, Does it Stimulate or Depress Music Sales?”",
     "links": [
       {
         "label": "Read the Nada es Gratis article",
@@ -1429,10 +1638,79 @@ window.newsEntries = [
     "language": "Spanish"
   },
   {
+    "id": "2017-02-10-the-irish-times-streaming-music-sales",
+    "date": "2017-02-10",
+    "title": "Research on streaming, sales, and piracy in The Irish Times",
+    "description": "The Irish Times covers our paper “As Streaming Reaches Flood Stage, Does it Stimulate or Depress Music Sales?”",
+    "links": [
+      {
+        "label": "Read the The Irish Times article",
+        "url": "https://www.irishtimes.com/news/ireland/irish-news/music-industry-shows-movie-makers-the-way-with-illegal-downloads-1.2971461"
+      },
+      {
+        "label": "See the research paper",
+        "url": "https://luis-aguiar.com/research.html#streaming-music-sales"
+      }
+    ],
+    "category": "Media",
+    "logo": {
+      "src": "assets/news-media-the-irish-times.png",
+      "alt": "The Irish Times",
+      "size": "wide"
+    },
+    "language": "English"
+  },
+  {
+    "id": "2016-08-18-the-ringer-streaming-music-sales",
+    "date": "2016-08-18",
+    "title": "Research on streaming, sales, and piracy in The Ringer",
+    "description": "The Ringer covers our paper “As Streaming Reaches Flood Stage, Does it Stimulate or Depress Music Sales?”",
+    "links": [
+      {
+        "label": "Read the The Ringer article",
+        "url": "https://www.theringer.com/2016/08/18/tech/streaming-exclusives-piracy-problem-84db5806bfce"
+      },
+      {
+        "label": "See the research paper",
+        "url": "https://luis-aguiar.com/research.html#streaming-music-sales"
+      }
+    ],
+    "category": "Media",
+    "logo": {
+      "src": "assets/news-media-the-ringer.svg",
+      "alt": "The Ringer",
+      "size": "wide"
+    },
+    "language": "English"
+  },
+  {
+    "id": "2016-01-04-wired-italia-streaming-music-sales",
+    "date": "2016-01-04",
+    "title": "Research on streaming, sales, and piracy in WIRED Italia",
+    "description": "WIRED Italia covers our paper “As Streaming Reaches Flood Stage, Does it Stimulate or Depress Music Sales?”",
+    "links": [
+      {
+        "label": "Read the WIRED Italia article",
+        "url": "https://www.wired.it/play/musica/2016/01/04/musica-streaming-meno-dischi-venduti-calo-pirateria/"
+      },
+      {
+        "label": "See the research paper",
+        "url": "https://luis-aguiar.com/research.html#streaming-music-sales"
+      }
+    ],
+    "category": "Media",
+    "logo": {
+      "src": "assets/news-media-wired-com.svg",
+      "alt": "WIRED",
+      "tone": "dark"
+    },
+    "language": "Italian"
+  },
+  {
     "id": "2015-12-14-dawn-streaming-music-sales",
     "date": "2015-12-14",
     "title": "Research on streaming, sales, and piracy in Dawn",
-    "description": "Dawn covers my research on streaming, sales, and piracy.",
+    "description": "Dawn covers our paper “As Streaming Reaches Flood Stage, Does it Stimulate or Depress Music Sales?”",
     "links": [
       {
         "label": "Read the Dawn article",
@@ -1454,7 +1732,7 @@ window.newsEntries = [
     "id": "2015-10-31-digitopoly-streaming-music-sales",
     "date": "2015-10-31",
     "title": "Response to Billboard’s coverage of streaming research",
-    "description": "My coauthor Joel Waldfogel responds to Billboard’s coverage of our research on streaming and music sales.",
+    "description": "Joel Waldfogel responds to Billboard’s coverage of our paper “As Streaming Reaches Flood Stage, Does it Stimulate or Depress Music Sales?”",
     "links": [
       {
         "label": "Read the Digitopoly article",
@@ -1477,7 +1755,7 @@ window.newsEntries = [
     "id": "2015-10-30-wall-street-journal-streaming-music-sales",
     "date": "2015-10-30",
     "title": "Research on streaming, sales, and piracy in Wall Street Journal",
-    "description": "Wall Street Journal covers my research on streaming, sales, and piracy.",
+    "description": "Wall Street Journal covers our paper “As Streaming Reaches Flood Stage, Does it Stimulate or Depress Music Sales?”",
     "links": [
       {
         "label": "Read the Wall Street Journal article",
@@ -1500,7 +1778,7 @@ window.newsEntries = [
     "id": "2015-10-30-billboard-streaming-music-sales",
     "date": "2015-10-30",
     "title": "Research on streaming, sales, and piracy in Billboard",
-    "description": "Billboard covers my research on streaming, sales, and piracy.",
+    "description": "Billboard covers our paper “As Streaming Reaches Flood Stage, Does it Stimulate or Depress Music Sales?”",
     "links": [
       {
         "label": "Read the Billboard article",
@@ -1522,7 +1800,7 @@ window.newsEntries = [
     "id": "2015-10-30-forbes-streaming-music-sales",
     "date": "2015-10-30",
     "title": "Research on streaming, sales, and piracy in Forbes",
-    "description": "Forbes covers my research on streaming, sales, and piracy.",
+    "description": "Forbes covers our paper “As Streaming Reaches Flood Stage, Does it Stimulate or Depress Music Sales?”",
     "links": [
       {
         "label": "Read the Forbes article",
@@ -1544,7 +1822,7 @@ window.newsEntries = [
     "id": "2015-10-28-ars-technica-streaming-music-sales",
     "date": "2015-10-28",
     "title": "Research on streaming, sales, and piracy in Ars Technica",
-    "description": "Ars Technica covers my research on streaming, sales, and piracy.",
+    "description": "Ars Technica covers our paper “As Streaming Reaches Flood Stage, Does it Stimulate or Depress Music Sales?”",
     "links": [
       {
         "label": "Read the Ars Technica article",
@@ -1566,7 +1844,7 @@ window.newsEntries = [
     "id": "2015-10-28-torrentfreak-streaming-music-sales",
     "date": "2015-10-28",
     "title": "Research on streaming, sales, and piracy in TorrentFreak",
-    "description": "TorrentFreak covers my research on streaming, sales, and piracy.",
+    "description": "TorrentFreak covers our paper “As Streaming Reaches Flood Stage, Does it Stimulate or Depress Music Sales?”",
     "links": [
       {
         "label": "Read the TorrentFreak article",
@@ -1589,7 +1867,7 @@ window.newsEntries = [
     "id": "2015-10-28-engadget-streaming-music-sales",
     "date": "2015-10-28",
     "title": "Research on streaming, sales, and piracy in Engadget",
-    "description": "Engadget covers my research on streaming, sales, and piracy.",
+    "description": "Engadget covers our paper “As Streaming Reaches Flood Stage, Does it Stimulate or Depress Music Sales?”",
     "links": [
       {
         "label": "Read the Engadget article",
@@ -1611,7 +1889,7 @@ window.newsEntries = [
     "id": "2015-10-28-el-confidencial-streaming-music-sales",
     "date": "2015-10-28",
     "title": "Research on streaming, sales, and piracy in El Confidencial",
-    "description": "El Confidencial covers my research on streaming, sales, and piracy.",
+    "description": "El Confidencial covers our paper “As Streaming Reaches Flood Stage, Does it Stimulate or Depress Music Sales?”",
     "links": [
       {
         "label": "Read the El Confidencial article",
@@ -1631,10 +1909,79 @@ window.newsEntries = [
     "language": "Spanish"
   },
   {
+    "id": "2015-10-28-vice-motherboard-streaming-music-sales",
+    "date": "2015-10-28",
+    "title": "Research on streaming, sales, and piracy in VICE / Motherboard",
+    "description": "VICE / Motherboard covers our paper “As Streaming Reaches Flood Stage, Does it Stimulate or Depress Music Sales?”",
+    "links": [
+      {
+        "label": "Read the VICE / Motherboard article",
+        "url": "https://www.vice.com/en/article/every-47th-play-on-spotify-reduces-piracy-by-one-illegal-download-study-says/"
+      },
+      {
+        "label": "See the research paper",
+        "url": "https://luis-aguiar.com/research.html#streaming-music-sales"
+      }
+    ],
+    "category": "Media",
+    "logo": {
+      "src": "assets/news-media-vice-motherboard.png",
+      "alt": "VICE / Motherboard",
+      "size": "wide",
+      "tone": "dark"
+    },
+    "language": "English"
+  },
+  {
+    "id": "2015-10-28-digital-music-news-streaming-music-sales",
+    "date": "2015-10-28",
+    "title": "Research on streaming, sales, and piracy in Digital Music News",
+    "description": "Digital Music News covers our paper “As Streaming Reaches Flood Stage, Does it Stimulate or Depress Music Sales?”",
+    "links": [
+      {
+        "label": "Read the Digital Music News article",
+        "url": "https://www.digitalmusicnews.com/2015/10/28/spotify-kills-piracy-and-paid-downloads-european-study-finds/"
+      },
+      {
+        "label": "See the research paper",
+        "url": "https://luis-aguiar.com/research.html#streaming-music-sales"
+      }
+    ],
+    "category": "Media",
+    "logo": {
+      "src": "assets/news-media-digitalmusicnews-com.png",
+      "alt": "Digital Music News"
+    },
+    "language": "English"
+  },
+  {
+    "id": "2015-10-28-gizmodo-en-espa-ol-streaming-music-sales",
+    "date": "2015-10-28",
+    "title": "Research on streaming, sales, and piracy in Gizmodo en Español",
+    "description": "Gizmodo en Español covers our paper “As Streaming Reaches Flood Stage, Does it Stimulate or Depress Music Sales?”",
+    "links": [
+      {
+        "label": "Read the Gizmodo en Español article",
+        "url": "https://es.gizmodo.com/spotify-ha-frenado-la-pirateria-revela-la-comision-eur-1739248424"
+      },
+      {
+        "label": "See the research paper",
+        "url": "https://luis-aguiar.com/research.html#streaming-music-sales"
+      }
+    ],
+    "category": "Media",
+    "logo": {
+      "src": "assets/news-media-gizmodo-en-espa-ol.svg",
+      "alt": "Gizmodo en Español",
+      "size": "wide"
+    },
+    "language": "Spanish"
+  },
+  {
     "id": "2015-10-27-the-atlantic-streaming-music-sales",
     "date": "2015-10-27",
     "title": "Research on streaming, sales, and piracy in The Atlantic",
-    "description": "The Atlantic covers my research on streaming, sales, and piracy.",
+    "description": "The Atlantic covers our paper “As Streaming Reaches Flood Stage, Does it Stimulate or Depress Music Sales?”",
     "links": [
       {
         "label": "Read the The Atlantic article",
@@ -1656,7 +2003,7 @@ window.newsEntries = [
     "id": "2015-10-26-slate-streaming-music-sales",
     "date": "2015-10-26",
     "title": "Research on streaming, sales, and piracy in Slate",
-    "description": "Slate covers my research on streaming, sales, and piracy.",
+    "description": "Slate covers our paper “As Streaming Reaches Flood Stage, Does it Stimulate or Depress Music Sales?”",
     "links": [
       {
         "label": "Read the Slate article",
@@ -1678,7 +2025,7 @@ window.newsEntries = [
     "id": "2015-05-18-spiegel-online-catch-me-if-you-can",
     "date": "2015-05-18",
     "title": "Research on copyright enforcement in Spiegel Online",
-    "description": "Spiegel Online covers my research on copyright enforcement.",
+    "description": "Spiegel Online covers our paper “Catch Me if You Can: Effectiveness and Consequences of Online Copyright Enforcement.”",
     "links": [
       {
         "label": "Read the Spiegel Online article",
@@ -1701,7 +2048,7 @@ window.newsEntries = [
     "id": "2015-05-18-nzz-catch-me-if-you-can",
     "date": "2015-05-18",
     "title": "Research on copyright enforcement in NZZ",
-    "description": "NZZ covers my research on copyright enforcement.",
+    "description": "NZZ covers our paper “Catch Me if You Can: Effectiveness and Consequences of Online Copyright Enforcement.”",
     "links": [
       {
         "label": "Read the NZZ article",
@@ -1721,10 +2068,55 @@ window.newsEntries = [
     "language": "German"
   },
   {
+    "id": "2015-05-18-focus-online-catch-me-if-you-can",
+    "date": "2015-05-18",
+    "title": "Research on copyright enforcement in FOCUS Online",
+    "description": "FOCUS Online covers our paper “Catch Me if You Can: Effectiveness and Consequences of Online Copyright Enforcement.”",
+    "links": [
+      {
+        "label": "Read the FOCUS Online article",
+        "url": "https://www.focus.de/digital/internet/alternativ-anbieter-fuellten-die-luecke-forscher-schliessung-von-kino-to-hat-nichts-gebracht_id_4689703.html"
+      },
+      {
+        "label": "See the research paper",
+        "url": "https://luis-aguiar.com/research.html#catch-me-if-you-can"
+      }
+    ],
+    "category": "Media",
+    "logo": {
+      "src": "assets/news-media-focus-online.png",
+      "alt": "FOCUS Online"
+    },
+    "language": "German"
+  },
+  {
+    "id": "2015-05-18-zdnet-france-catch-me-if-you-can",
+    "date": "2015-05-18",
+    "title": "Research on copyright enforcement in ZDNet France",
+    "description": "ZDNet France covers our paper “Catch Me if You Can: Effectiveness and Consequences of Online Copyright Enforcement.”",
+    "links": [
+      {
+        "label": "Read the ZDNet France article",
+        "url": "https://www.zdnet.fr/actualites/bloquer-les-sites-de-piratage-pas-si-efficace-que-cela-39819422.htm"
+      },
+      {
+        "label": "See the research paper",
+        "url": "https://luis-aguiar.com/research.html#catch-me-if-you-can"
+      }
+    ],
+    "category": "Media",
+    "logo": {
+      "src": "assets/news-media-zdnet-france.png",
+      "alt": "ZDNet France",
+      "size": "wide"
+    },
+    "language": "French"
+  },
+  {
     "id": "2015-05-15-engadget-catch-me-if-you-can",
     "date": "2015-05-15",
     "title": "Research on copyright enforcement in Engadget",
-    "description": "Engadget covers my research on copyright enforcement.",
+    "description": "Engadget covers our paper “Catch Me if You Can: Effectiveness and Consequences of Online Copyright Enforcement.”",
     "links": [
       {
         "label": "Read the Engadget article",
@@ -1746,7 +2138,7 @@ window.newsEntries = [
     "id": "2015-05-15-wired-catch-me-if-you-can",
     "date": "2015-05-15",
     "title": "Research on copyright enforcement in Wired",
-    "description": "Wired covers my research on copyright enforcement.",
+    "description": "Wired covers our paper “Catch Me if You Can: Effectiveness and Consequences of Online Copyright Enforcement.”",
     "links": [
       {
         "label": "Read the Wired article",
@@ -1769,7 +2161,7 @@ window.newsEntries = [
     "id": "2015-05-15-business-insider-catch-me-if-you-can",
     "date": "2015-05-15",
     "title": "Research on copyright enforcement in Business Insider",
-    "description": "Business Insider covers my research on copyright enforcement.",
+    "description": "Business Insider covers our paper “Catch Me if You Can: Effectiveness and Consequences of Online Copyright Enforcement.”",
     "links": [
       {
         "label": "Read the Business Insider article",
@@ -1789,10 +2181,56 @@ window.newsEntries = [
     "language": "English"
   },
   {
+    "id": "2015-05-15-the-register-catch-me-if-you-can",
+    "date": "2015-05-15",
+    "title": "Research on copyright enforcement in The Register",
+    "description": "The Register covers our paper “Catch Me if You Can: Effectiveness and Consequences of Online Copyright Enforcement.”",
+    "links": [
+      {
+        "label": "Read the The Register article",
+        "url": "https://www.theregister.com/offbeat/2015/05/15/blocking-pirate-sites-doesnt-weaken-pirates-say-euroboffins/873781"
+      },
+      {
+        "label": "See the research paper",
+        "url": "https://luis-aguiar.com/research.html#catch-me-if-you-can"
+      }
+    ],
+    "category": "Media",
+    "logo": {
+      "src": "assets/news-media-the-register.svg",
+      "alt": "The Register",
+      "size": "wide"
+    },
+    "language": "English"
+  },
+  {
+    "id": "2015-05-15-europa-press-catch-me-if-you-can",
+    "date": "2015-05-15",
+    "title": "Research on copyright enforcement in Europa Press",
+    "description": "Europa Press covers our paper “Catch Me if You Can: Effectiveness and Consequences of Online Copyright Enforcement.”",
+    "links": [
+      {
+        "label": "Read the Europa Press article",
+        "url": "https://www.europapress.es/portaltic/internet/noticia-cerrar-bloquear-sitios-pirata-no-sirve-nada-20150515103050.html"
+      },
+      {
+        "label": "See the research paper",
+        "url": "https://luis-aguiar.com/research.html#catch-me-if-you-can"
+      }
+    ],
+    "category": "Media",
+    "logo": {
+      "src": "assets/news-media-europa-press.png",
+      "alt": "Europa Press",
+      "size": "wide"
+    },
+    "language": "Spanish"
+  },
+  {
     "id": "2015-05-14-torrentfreak-catch-me-if-you-can",
     "date": "2015-05-14",
     "title": "Research on copyright enforcement in TorrentFreak",
-    "description": "TorrentFreak covers my research on copyright enforcement.",
+    "description": "TorrentFreak covers our paper “Catch Me if You Can: Effectiveness and Consequences of Online Copyright Enforcement.”",
     "links": [
       {
         "label": "Read the TorrentFreak article",
@@ -1815,7 +2253,7 @@ window.newsEntries = [
     "id": "2015-05-bild-catch-me-if-you-can",
     "date": "2015-05",
     "title": "Research on copyright enforcement in Bild",
-    "description": "Bild covers my research on copyright enforcement.",
+    "description": "Bild covers our paper “Catch Me if You Can: Effectiveness and Consequences of Online Copyright Enforcement.”",
     "links": [
       {
         "label": "Read the Bild article",
@@ -1837,7 +2275,7 @@ window.newsEntries = [
     "id": "2015-01-08-the-economist-quality-predictability",
     "date": "2015-01-08",
     "title": "Research on digitization and music variety in The Economist",
-    "description": "The Economist covers my research on digitization and music variety.",
+    "description": "The Economist covers our paper “Quality Predictability and the Welfare Benefits from New Products: Evidence from the Digitization of Recorded Music.”",
     "links": [
       {
         "label": "Read the The Economist article",
@@ -1859,7 +2297,7 @@ window.newsEntries = [
     "id": "2013-03-22-techdirt-digital-music-consumption",
     "date": "2013-03-22",
     "title": "Research on digital music consumption in Techdirt",
-    "description": "Techdirt covers my research on digital music consumption.",
+    "description": "Techdirt covers our paper “Digital Music Consumption on the Internet: Evidence from Clickstream Data.”",
     "links": [
       {
         "label": "Read the Techdirt article",
@@ -1882,7 +2320,7 @@ window.newsEntries = [
     "id": "2013-03-21-wired-digital-music-consumption",
     "date": "2013-03-21",
     "title": "Research on digital music consumption in Wired",
-    "description": "Wired covers my research on digital music consumption.",
+    "description": "Wired covers our paper “Digital Music Consumption on the Internet: Evidence from Clickstream Data.”",
     "links": [
       {
         "label": "Read the Wired article",
@@ -1905,7 +2343,7 @@ window.newsEntries = [
     "id": "2013-03-20-bbc-digital-music-consumption",
     "date": "2013-03-20",
     "title": "Research on digital music consumption in BBC",
-    "description": "BBC covers my research on digital music consumption.",
+    "description": "BBC covers our paper “Digital Music Consumption on the Internet: Evidence from Clickstream Data.”",
     "links": [
       {
         "label": "Read the BBC article",
@@ -1927,7 +2365,7 @@ window.newsEntries = [
     "id": "2013-03-19-el-mundo-digital-music-consumption",
     "date": "2013-03-19",
     "title": "Research on digital music consumption in El Mundo",
-    "description": "El Mundo covers my research on digital music consumption.",
+    "description": "El Mundo covers our paper “Digital Music Consumption on the Internet: Evidence from Clickstream Data.”",
     "links": [
       {
         "label": "Read the El Mundo article",
@@ -1949,7 +2387,7 @@ window.newsEntries = [
     "id": "2013-03-18-el-blog-salmon-digital-music-consumption",
     "date": "2013-03-18",
     "title": "Research on digital music consumption in El Blog Salmón",
-    "description": "El Blog Salmón covers my research on digital music consumption.",
+    "description": "El Blog Salmón covers our paper “Digital Music Consumption on the Internet: Evidence from Clickstream Data.”",
     "links": [
       {
         "label": "Read the El Blog Salmón article",

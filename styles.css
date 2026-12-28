@@ -2455,3 +2455,22 @@ body .nav a[aria-current="page"] {
 @media (max-width: 900px) {
   .home-page .content-section.affiliations-section { grid-template-columns: 1fr; }
 }
+
+
+/* Clip unused canvas space and subtract it from the logo layout in all browsers. */
+.news-copy .news-logo:is([src="assets/news-media-xataka.png"], [src="assets/news-media-europa-press.png"], [src="assets/news-media-elblogsalmon-com.png"]) {
+  --wordmark-width: 112px;
+  --wordmark-fraction: .62;
+  width: calc(var(--wordmark-width) / var(--wordmark-fraction));
+  height: calc(var(--wordmark-width) / var(--wordmark-fraction) / 10);
+  max-width: none;
+  object-fit: fill;
+  clip-path: inset(0 calc(100% * (1 - var(--wordmark-fraction))) 0 0);
+  margin-right: calc(var(--wordmark-width) - var(--wordmark-width) / var(--wordmark-fraction));
+}
+.news-copy .news-logo[src="assets/news-media-xataka.png"] { --wordmark-fraction: .65; }
+.news-recent-upcoming .news-copy .news-logo:is([src="assets/news-media-xataka.png"], [src="assets/news-media-europa-press.png"], [src="assets/news-media-elblogsalmon-com.png"]) { --wordmark-width: 100px; }
+@media (max-width: 600px) {
+  .news-copy .news-logo:is([src="assets/news-media-xataka.png"], [src="assets/news-media-europa-press.png"], [src="assets/news-media-elblogsalmon-com.png"]) { --wordmark-width: 100px; }
+  .news-recent-upcoming .news-copy .news-logo:is([src="assets/news-media-xataka.png"], [src="assets/news-media-europa-press.png"], [src="assets/news-media-elblogsalmon-com.png"]) { --wordmark-width: 92px; }
+}

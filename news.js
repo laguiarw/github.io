@@ -106,6 +106,9 @@
     } else if (compact && entry.category !== 'Talks') {
       const link = make('a', '', entry.title);
       link.href = `news.html#${entry.id}`;
+      link.target = '_blank';
+      link.rel = 'noopener noreferrer';
+      link.setAttribute('aria-label', `${entry.title} (opens in a new tab)`);
       title.append(link);
     } else title.textContent = entry.title;
     content.append(title);
@@ -117,11 +120,9 @@
         if (index) links.append(document.createTextNode(' · '));
         const link = make('a', '', item.label);
         link.href = item.url;
-        if (item.label === 'More info' || ['Talks', 'Organized Events'].includes(entry.category)) {
-          link.target = '_blank';
-          link.rel = 'noopener noreferrer';
-          link.setAttribute('aria-label', `${item.label}: ${entry.title} (opens in a new tab)`);
-        }
+        link.target = '_blank';
+        link.rel = 'noopener noreferrer';
+        link.setAttribute('aria-label', `${item.label}: ${entry.title} (opens in a new tab)`);
         links.append(link);
       });
       content.append(links);
