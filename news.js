@@ -149,7 +149,6 @@
   const output = make('div', 'news-sections');
   const selectedCategories = new Set();
   let showAllEntries = false;
-  let categoryLanding = false;
   const readCategories = () => {
     selectedCategories.clear();
     showAllEntries = false;
@@ -158,7 +157,6 @@
       const category = categories.find(category => category.toLowerCase() === value.toLowerCase());
       if (category) selectedCategories.add(category);
     });
-    categoryLanding = selectedCategories.size > 0;
   };
   const updateUrl = () => {
     const url = new URL(location.href);
@@ -265,8 +263,6 @@
   };
   function render() {
     const filtered = selectedCategories.size > 0;
-    const overview = root.querySelector('.news-recent-upcoming');
-    if (overview) overview.hidden = categoryLanding && filtered;
     filterButtons.forEach(({button, value}) => button.setAttribute('aria-pressed', String(value === 'all' ? !filtered : selectedCategories.has(value))));
     reset.disabled = !filtered && !showAllEntries;
     output.replaceChildren();
