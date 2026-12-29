@@ -2503,3 +2503,11 @@ main > h2::before,
 
 /* Archive actions wrap together on narrow screens. */
 .news-archive-actions { display: flex; flex-wrap: wrap; justify-content: flex-end; gap: 4px 12px; }
+
+/* Tighten the transition from the biography to the CV heading. */
+.bio-summary { padding-top: 12px; padding-bottom: 20px; margin-top: 0; }
+.bio-summary > p:last-child { margin-bottom: 0; }
+
+/* A clear, compact document link beneath the CV heading. */
+.cv-section { padding-top: 12px; margin-top: 0; }
+.cv-section .cv-description { text-align: left; }
