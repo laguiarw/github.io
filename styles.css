@@ -2475,3 +2475,31 @@ body .nav a[aria-current="page"] {
   .news-copy .news-logo:is([src="assets/news-media-xataka.png"], [src="assets/news-media-europa-press.png"], [src="assets/news-media-elblogsalmon-com.png"]) { --wordmark-width: 100px; }
   .news-recent-upcoming .news-copy .news-logo:is([src="assets/news-media-xataka.png"], [src="assets/news-media-europa-press.png"], [src="assets/news-media-elblogsalmon-com.png"]) { --wordmark-width: 92px; }
 }
+
+/* Quiet visual signature: accent major headings, leaving the homepage name plain. */
+.page-header > h1,
+.paper-section > h1,
+main > h2,
+.news-group > h2,
+.media-coverage-page main > section > h2,
+.recent-news-heading > h2 {
+  position: relative;
+  padding-left: 26px;
+}
+.page-header > h1::before,
+.paper-section > h1::before,
+main > h2::before,
+.news-group > h2::before,
+.media-coverage-page main > section > h2::before,
+.recent-news-heading > h2::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: .52em;
+  width: 14px;
+  height: 2px;
+  background: var(--blue);
+}
+
+/* Archive actions wrap together on narrow screens. */
+.news-archive-actions { display: flex; flex-wrap: wrap; justify-content: flex-end; gap: 4px 12px; }
