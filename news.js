@@ -197,7 +197,7 @@
   const count = make('p', 'news-result-count');
   count.setAttribute('role', 'status');
   count.setAttribute('aria-live', 'polite');
-  const reset = make('button', 'news-reset', 'Reset filters');
+  const reset = make('button', 'news-reset news-year-control', 'Reset filters');
   reset.type = 'button';
   reset.addEventListener('click', () => {
     showAllEntries = false;
@@ -205,14 +205,14 @@
     updateUrl();
     render();
   });
-  const collapseAll = make('button', 'news-reset', 'Collapse all');
+  const collapseAll = make('button', 'news-reset news-year-control', 'Collapse all');
   collapseAll.type = 'button';
   collapseAll.setAttribute('aria-controls', 'news-results');
   collapseAll.addEventListener('click', () => {
     output.querySelectorAll('.news-year').forEach(year => { year.open = false; });
     updateYearControls();
   });
-  const expandAll = make('button', 'news-reset', 'Expand all');
+  const expandAll = make('button', 'news-reset news-year-control', 'Expand all');
   expandAll.type = 'button';
   expandAll.setAttribute('aria-controls', 'news-results');
   expandAll.addEventListener('click', () => {
