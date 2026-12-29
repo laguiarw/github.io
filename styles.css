@@ -2642,6 +2642,7 @@ main a.hand-stroke-link,
 :root .home-page .recent-news .news-entry:not(:last-child)::after { background: #eeeee9; opacity: .5; }
 
 /* Tapered, irregular pen outlines echo the link and divider strokes. */
+.home-page .hero-portrait,
 .paper-card,
 .news-recent-upcoming,
 .contact-card-single,
@@ -2661,3 +2662,6 @@ main a.hand-stroke-link,
   border-image-outset: 2px;
   border-image-repeat: stretch;
 }
+
+/* Give the portrait the same fine frame as the content boxes. */
+.home-page .hero-portrait { border: 1px solid var(--card-border2); padding: 0; }
