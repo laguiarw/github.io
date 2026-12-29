@@ -2194,6 +2194,7 @@ body .nav a[aria-current="page"] {
 .recent-news-heading { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 12px 24px; margin-bottom: 28px; }
 .recent-news-heading h2 { margin: 0; font-size: calc(var(--h2-size) - 2px); }
 .recent-news .news-all { font-size: var(--small-font-size); white-space: nowrap; }
+.recent-news-footer { margin: 24px 0 0; text-align: right; }
 .recent-news .news-all span { display: inline-block; margin-left: 6px; }
 .recent-news .news-entry { grid-template-columns: var(--funding-logo-column) minmax(0, 1fr); column-gap: var(--funding-column-gap); padding: 14px 0; }
 .recent-news .news-entry:last-child { border-bottom: 0; }
