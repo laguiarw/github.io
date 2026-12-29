@@ -2751,3 +2751,20 @@ main a.hand-stroke-link,
 /* Archive year controls use the same pen underline as ordinary links. */
 .news-page .news-year-control:not(:disabled) { background-origin: content-box; background-position: left bottom; }
 .news-page .news-year-control:not(:disabled):is(:hover, :focus-visible) { color: color-mix(in srgb, var(--blue) 75%, var(--ink)); }
+
+/* Replace native mobile tap flashes with fitted pen-frame press feedback. */
+.research-page .paper-link-button { -webkit-tap-highlight-color: transparent; }
+.paper-link-button[data-paper-type="doi"] { --paper-loop-pressed: url("assets/paper-link-doi-pressed.svg"); }
+.paper-link-button[data-paper-type="open-access"] { --paper-loop-pressed: url("assets/paper-link-open-access-pressed.svg"); }
+.paper-link-button[data-paper-type="working-paper"] { --paper-loop-pressed: url("assets/paper-link-working-paper-pressed.svg"); }
+.paper-link-button[data-paper-type="nber"] { --paper-loop-pressed: url("assets/paper-link-nber-pressed.svg"); }
+.paper-link-button[data-paper-type="cesifo"] { --paper-loop-pressed: url("assets/paper-link-cesifo-pressed.svg"); }
+.paper-link-button[data-paper-type="diw"] { --paper-loop-pressed: url("assets/paper-link-diw-pressed.svg"); }
+.paper-link-button[data-paper-type="cepr"] { --paper-loop-pressed: url("assets/paper-link-cepr-pressed.svg"); }
+.paper-link-button[data-paper-type="ssrn"] { --paper-loop-pressed: url("assets/paper-link-ssrn-pressed.svg"); }
+.paper-link-button[data-paper-type="pdf"] { --paper-loop-pressed: url("assets/paper-link-pdf-pressed.svg"); }
+@media (hover: none) and (pointer: coarse) {
+  :root .research-page .paper-actions a.paper-link-button[data-paper-type]:not(:active):not(:focus-visible) { border-image-source: var(--paper-loop); }
+}
+:root .research-page .paper-actions a.paper-link-button:active { border-image-source: url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%22120%22%20height%3D%2280%22%20viewBox%3D%220%200%20120%2080%22%3E%3Cpath%20d%3D%22M7.3%205.6%20L28%206.1%20L55%205.1%20L83%205.8%20L111.8%205.3%20Q114.8%205.4%20114.4%208.2%20L114.9%2028%20L114.2%2049%20L114.7%2071.9%20Q114.9%2074.9%20111.9%2074.5%20L85%2074.9%20L57%2074.1%20L29%2074.9%20L8.1%2074.4%20Q5.1%2074.9%205.6%2070.9%20L5.1%2051%20L5.8%2029%20L5.3%209.1%20Q5.1%205.2%207.3%205.6%20Z%22%20fill%3D%22%23eef2fc%22%2F%3E%3Cpath%20fill%3D%22rgb(35%2C79%2C210)%22%20fill-rule%3D%22evenodd%22%20d%3D%22M7%205%20L28%205.5%20L55%204.5%20L83%205.2%20L112%204.7%20Q115.4%204.8%20115%208%20L115.5%2028%20L114.8%2049%20L115.3%2072%20Q115.5%2075.5%20112%2075.1%20L85%2075.5%20L57%2074.7%20L29%2075.5%20L8%2075%20Q4.5%2075.5%205%2071%20L4.5%2051%20L5.2%2029%20L4.7%209%20Q4.5%204.6%207%205%20Z%20M7.3%205.6%20L28%206.1%20L55%205.1%20L83%205.8%20L111.8%205.3%20Q114.8%205.4%20114.4%208.2%20L114.9%2028%20L114.2%2049%20L114.7%2071.9%20Q114.9%2074.9%20111.9%2074.5%20L85%2074.9%20L57%2074.1%20L29%2074.9%20L8.1%2074.4%20Q5.1%2074.9%205.6%2070.9%20L5.1%2051%20L5.8%2029%20L5.3%209.1%20Q5.1%205.2%207.3%205.6%20Z%22%2F%3E%3C%2Fsvg%3E"); }
+:root .research-page .paper-actions a.paper-link-button[data-paper-type]:active { border-image-source: var(--paper-loop-pressed); }
