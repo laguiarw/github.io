@@ -116,7 +116,7 @@ window.newsEntries = [
   {
     "id": "2026-10-30-freakonomics-radio-quality-predictability",
     "date": "2026-10-30",
-    "title": "Research on digitization and music variety in Freakonomics Radio",
+    "title": "Research on the effects of digitization on the music industry in Freakonomics Radio",
     "description": "On Freakonomics Radio, my coauthor Joel Waldfogel discusses findings and implications from our paper ‘Quality Predictability and the Welfare Benefits from New Products: Evidence from the Digitization of Recorded Music’ in a broader conversation about AI’s effects on creativity and the creative industries.",
     "links": [
       {
@@ -511,7 +511,7 @@ window.newsEntries = [
     "id": "2025-02-schweizer-familie-jelmoli",
     "date": "2025-02",
     "title": "Commentary on Jelmoli’s closure in Schweizer Familie",
-    "description": "I comment on Jelmoli’s closure and how online shopping is changing department stores in “Im Glaspalast gehn die Lichter aus,” Schweizer Familie, issue 9/2025.",
+    "description": "I comment on the closure of Jelmoli, Switzerland’s largest premium department store, and the impact of online shopping on traditional retail.",
     "links": [
       {
         "label": "Read the magazine article (PDF)",

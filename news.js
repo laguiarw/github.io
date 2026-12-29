@@ -148,6 +148,24 @@
   const controls = make('div', 'news-controls');
   const output = make('div', 'news-sections');
   const selectedCategories = new Set();
+  let showAllEntries = false;
+  const readCategories = () => {
+    selectedCategories.clear();
+    showAllEntries = false;
+    new URL(location.href).searchParams.getAll('category').forEach(value => {
+      if (value.toLowerCase() === 'all') showAllEntries = true;
+      const category = categories.find(category => category.toLowerCase() === value.toLowerCase());
+      if (category) selectedCategories.add(category);
+    });
+  };
+  const updateUrl = () => {
+    const url = new URL(location.href);
+    url.searchParams.delete('category');
+    if (showAllEntries && !selectedCategories.size) url.searchParams.append('category', 'all');
+    categories.filter(category => selectedCategories.has(category)).forEach(category => url.searchParams.append('category', category.toLowerCase()));
+    history.replaceState(null, '', url);
+  };
+  readCategories();
   const filterButtons = [];
   const filterGroup = (legend, values) => {
     const group = make('fieldset', 'news-filter-group');
@@ -156,14 +174,16 @@
     values.forEach(([value, label]) => {
       const button = make('button', 'news-filter', label);
       button.type = 'button';
-      button.setAttribute('aria-pressed', String(value === 'all'));
+      button.setAttribute('aria-pressed', 'false');
       button.setAttribute('aria-controls', 'news-results');
       button.setAttribute('data-category', value);
       filterButtons.push({button, value});
       button.addEventListener('click', () => {
+        showAllEntries = true;
         if (value === 'all') selectedCategories.clear();
         else if (selectedCategories.has(value)) selectedCategories.delete(value);
         else selectedCategories.add(value);
+        updateUrl();
         render();
       });
       buttons.append(button);
@@ -179,7 +199,9 @@
   const reset = make('button', 'news-reset', 'Reset filters');
   reset.type = 'button';
   reset.addEventListener('click', () => {
+    showAllEntries = false;
     selectedCategories.clear();
+    updateUrl();
     render();
   });
   toolbar.append(count, reset);
@@ -214,17 +236,21 @@
   };
   function render() {
     const filtered = selectedCategories.size > 0;
-    filterButtons.forEach(({button, value}) => button.setAttribute('aria-pressed', String(value === 'all' ? !filtered : selectedCategories.has(value))));
-    reset.disabled = !filtered;
+    const overview = root.querySelector('.news-recent-upcoming');
+    if (overview) overview.hidden = filtered || showAllEntries;
+    archiveHeading.textContent = filtered ? 'News' : 'Archive';
+    filterButtons.forEach(({button, value}) => button.setAttribute('aria-pressed', String(value === 'all' ? showAllEntries && !filtered : selectedCategories.has(value))));
+    reset.disabled = !filtered && !showAllEntries;
     output.replaceChildren();
     if (filtered) {
-      const matches = archived.filter(entry => selectedCategories.has(entry.category));
-      count.textContent = `${matches.length} archive ${matches.length === 1 ? 'entry' : 'entries'} · ${categories.filter(category => selectedCategories.has(category)).join(', ')}`;
+      const matches = entries.filter(entry => selectedCategories.has(entry.category));
+      count.textContent = `${matches.length} ${matches.length === 1 ? 'entry' : 'entries'} · ${categories.filter(category => selectedCategories.has(category)).join(', ')}`;
       archive(matches, true);
       if (!matches.length) output.append(make('p', 'news-empty', 'No news matches the selected categories. Choose another category or reset the filters.'));
     } else {
-      count.textContent = `${archived.length} archive entries · All categories`;
-      archive(archived, false);
+      const items = showAllEntries ? entries : archived;
+      count.textContent = `${items.length} archive entries · All categories`;
+      archive(items, showAllEntries);
     }
   }
   const revealHash = () => {
@@ -234,6 +260,7 @@
     let target = document.getElementById(id);
     if (!target) {
       selectedCategories.clear();
+      updateUrl();
       render();
       target = document.getElementById(id);
     }
@@ -241,7 +268,7 @@
     if (details) details.open = true;
     target?.scrollIntoView();
   };
-  // Keep the overview in place; filters replace only the archive below it.
+  // The initial overview is folded into the archive when a category is selected.
   section('Recent and Upcoming Events', [...upcoming, ...recentEntries], 'news-recent-upcoming', 'news-recent-upcoming-title');
   const archiveSection = make('section', 'news-group news-archive');
   const archiveHeading = make('h2', '', 'Archive');
@@ -252,4 +279,9 @@
   render();
   revealHash();
   window.addEventListener('hashchange', revealHash);
+  window.addEventListener('popstate', () => {
+    readCategories();
+    render();
+    revealHash();
+  });
 })();
