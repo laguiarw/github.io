@@ -2133,8 +2133,9 @@ body .nav a[aria-current="page"] {
 }
 .home-intro-combined .intro-text > .subtitle { margin-bottom: 0; }
 .home-intro-combined .intro-body-band {
-  margin-top: 32px;
+  margin-top: 16px;
   padding-block: var(--home-section-space);
+  padding-top: 20px;
 }
 .home-intro-combined .bio-copy > p:last-child { margin-bottom: 0; }
 .home-intro-combined .content-section.affiliations-section {
@@ -2538,7 +2539,9 @@ main > h2::before,
 /* A fine pen underline for ordinary text links in every state. */
 main :is(.bio-copy, .prose, .funding-text-cell, .news-copy p) a:not(.paper-link-button, .media-link-button, .profile-button),
 main a.news-all,
-.research-page .journal-name {
+main a.hand-stroke-link,
+.research-page .journal-name,
+.home-page .affiliation-underline {
   text-decoration: none;
   background-image: url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%20120%206%22%20preserveAspectRatio%3D%22none%22%3E%3Cpath%20d%3D%22M1%204.1%20L16%203.2%20L35%203.5%20L56%202.8%20L78%203%20L98%202.4%20L119%202.1%20L110%203.2%20L88%203.5%20L66%203.8%20L44%203.7%20L22%204.2%20Z%22%20fill%3D%22rgb(35%2C79%2C210)%22%20fill-opacity%3D%22.8%22%2F%3E%3C%2Fsvg%3E");
   background-repeat: no-repeat;
@@ -2553,3 +2556,87 @@ main a.news-all,
 :root body a[href]:is(:hover, :focus-visible) {
   color: color-mix(in srgb, var(--blue) 75%, var(--ink));
 }
+
+/* Keep the homepage affiliation in its original muted grey palette. */
+.home-page .affiliation-underline {
+  color: var(--muted);
+  background-image: url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%20120%206%22%20preserveAspectRatio%3D%22none%22%3E%3Cpath%20d%3D%22M1%204.1%20L16%203.2%20L35%203.5%20L56%202.8%20L78%203%20L98%202.4%20L119%202.1%20L110%203.2%20L88%203.5%20L66%203.8%20L44%203.7%20L22%204.2%20Z%22%20fill%3D%22%235d5d5d%22%20fill-opacity%3D%221%22%2F%3E%3C%2Fsvg%3E");
+}
+:root body.home-page a.affiliation-underline[href]:is(:hover, :focus-visible) {
+  color: #5f5f5f;
+  background-image: url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%20120%206%22%20preserveAspectRatio%3D%22none%22%3E%3Cpath%20d%3D%22M1%204.1%20L16%203.2%20L35%203.5%20L56%202.8%20L78%203%20L98%202.4%20L119%202.1%20L110%203.2%20L88%203.5%20L66%203.8%20L44%203.7%20L22%204.2%20Z%22%20fill%3D%22%23414141%22%20fill-opacity%3D%221%22%2F%3E%3C%2Fsvg%3E");
+}
+
+/* Hand-drawn homepage dividers, retaining their existing neutral colors. */
+.home-page { --hand-divider-mask: url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%20120%206%22%20preserveAspectRatio%3D%22none%22%3E%3Cpath%20d%3D%22M1%204.1%20L16%203.2%20L35%203.5%20L56%202.8%20L78%203%20L98%202.4%20L119%202.1%20L110%203.2%20L88%203.5%20L66%203.8%20L44%203.7%20L22%204.2%20Z%22%20fill%3D%22black%22%2F%3E%3C%2Fsvg%3E"); }
+.home-page .intro-body-band::before { display: none; }
+.home-page .intro-body-band::after,
+.home-page .affiliations-section::after,
+.home-page .funding-strip::after {
+  height: 6px;
+  background: var(--line);
+  -webkit-mask: var(--hand-divider-mask) center / 100% 100% no-repeat;
+  mask: var(--hand-divider-mask) center / 100% 100% no-repeat;
+}
+.home-page .recent-news,
+.home-page .footer-inner { position: relative; border-top: 0; }
+.home-page .site-header { border-bottom: 0; }
+.home-page .recent-news::before,
+.home-page .footer-inner::before,
+.home-page .site-header::after,
+.home-page .recent-news .news-entry:not(:last-child)::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  width: 100%;
+  height: 6px;
+  background: var(--line);
+  -webkit-mask: var(--hand-divider-mask) center / 100% 100% no-repeat;
+  mask: var(--hand-divider-mask) center / 100% 100% no-repeat;
+  pointer-events: none;
+}
+.home-page .recent-news::before,
+.home-page .footer-inner::before { top: -3px; }
+.home-page .site-header::after { bottom: -3px; }
+.home-page .recent-news .news-entry:not(:last-child) { position: relative; border-bottom: 0; }
+.home-page .recent-news .news-entry:not(:last-child)::after { bottom: -3px; background: #eeeee9; opacity: .5; }
+
+/* Share the homepage pen shape across section and list separators. */
+:root { --hand-divider-mask: url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%20120%206%22%20preserveAspectRatio%3D%22none%22%3E%3Cpath%20d%3D%22M1%204.1%20L16%203.2%20L35%203.5%20L56%202.8%20L78%203%20L98%202.4%20L119%202.1%20L110%203.2%20L88%203.5%20L66%203.8%20L44%203.7%20L22%204.2%20Z%22%20fill%3D%22black%22%2F%3E%3C%2Fsvg%3E"); }
+:root :is(.footer-inner, .table-list, .paper-item:not(:first-of-type), .funded-project + .funded-project, .news-page .news-year + .news-year, .coverage-details) { position: relative; border-top: 0; }
+:root :is(.table-list div, .contact-detail:not(:last-of-type), .funded-projects-page .page-header, .news-controls, .news-recent-upcoming > h2, .news-entry:not(:last-child)) { position: relative; border-bottom: 0; }
+:root .site-header { border-bottom: 0; }
+:root .footer-inner::before,
+:root .table-list::before,
+:root .paper-item:not(:first-of-type)::before,
+:root .funded-project + .funded-project::before,
+:root .news-page .news-year + .news-year::before,
+:root .coverage-details::before,
+:root .table-list div::after,
+:root .contact-detail:not(:last-of-type)::after,
+:root .funded-projects-page .page-header::after,
+:root .news-controls::after,
+:root .news-recent-upcoming > h2::after,
+:root .news-entry:not(:last-child)::after,
+:root .site-header::after {
+  content: ""; position: absolute; left: 0; width: 100%; height: 6px;
+  background: var(--line);
+  -webkit-mask: var(--hand-divider-mask) center / 100% 100% no-repeat;
+  mask: var(--hand-divider-mask) center / 100% 100% no-repeat;
+  pointer-events: none;
+}
+:root .footer-inner::before,
+:root .table-list::before,
+:root .paper-item:not(:first-of-type)::before,
+:root .funded-project + .funded-project::before,
+:root .news-page .news-year + .news-year::before,
+:root .coverage-details::before { top: -3px; }
+:root .table-list div::after,
+:root .contact-detail:not(:last-of-type)::after,
+:root .funded-projects-page .page-header::after,
+:root .news-controls::after,
+:root .news-recent-upcoming > h2::after,
+:root .news-entry:not(:last-child)::after,
+:root .site-header::after { bottom: -3px; }
+:root .coverage-details::before { background: var(--coverage-box-border); }
+:root .home-page .recent-news .news-entry:not(:last-child)::after { background: #eeeee9; opacity: .5; }
