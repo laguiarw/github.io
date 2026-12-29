@@ -2534,3 +2534,22 @@ main > h2::before,
   .home-page .recent-news .news-title { flex: 1; min-width: 0; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
   .home-page .recent-news .news-copy > .news-links { flex: 0 0 auto; margin: 0; white-space: nowrap; }
 }
+
+/* A fine pen underline for ordinary text links in every state. */
+main :is(.bio-copy, .prose, .funding-text-cell, .news-copy p) a:not(.paper-link-button, .media-link-button, .profile-button),
+main a.news-all,
+.research-page .journal-name {
+  text-decoration: none;
+  background-image: url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%20120%206%22%20preserveAspectRatio%3D%22none%22%3E%3Cpath%20d%3D%22M1%204.1%20L16%203.2%20L35%203.5%20L56%202.8%20L78%203%20L98%202.4%20L119%202.1%20L110%203.2%20L88%203.5%20L66%203.8%20L44%203.7%20L22%204.2%20Z%22%20fill%3D%22rgb(35%2C79%2C210)%22%20fill-opacity%3D%22.8%22%2F%3E%3C%2Fsvg%3E");
+  background-repeat: no-repeat;
+  background-position: left bottom;
+  background-size: 100% 5px;
+  padding-bottom: 3px;
+  -webkit-box-decoration-break: clone;
+  box-decoration-break: clone;
+}
+
+/* Use the same restrained hover and keyboard-focus tint for every link. */
+:root body a[href]:is(:hover, :focus-visible) {
+  color: color-mix(in srgb, var(--blue) 75%, var(--ink));
+}
