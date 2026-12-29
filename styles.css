@@ -2191,7 +2191,7 @@ body .nav a[aria-current="page"] {
 .news-photo figcaption { margin-top: 8px; color: var(--muted); font-size: var(--caption-font-size); }
 .home-intro-combined > .profile-buttons { order: 7; }
 .recent-news { grid-column: 1 / -1; order: 6; width: 100%; min-width: 0; justify-self: stretch; margin-top: 0; border-top: 1px solid var(--home-line-color); padding-top: var(--home-section-space, 36px); padding-bottom: 0; }
-.recent-news-heading { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 12px 24px; margin-bottom: 8px; }
+.recent-news-heading { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 12px 24px; margin-bottom: 28px; }
 .recent-news-heading h2 { margin: 0; font-size: calc(var(--h2-size) - 2px); }
 .recent-news .news-all { font-size: var(--small-font-size); white-space: nowrap; }
 .recent-news .news-all span { display: inline-block; margin-left: 6px; }
