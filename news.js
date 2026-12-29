@@ -111,6 +111,7 @@
       link.setAttribute('aria-label', `${entry.title} (opens in a new tab)`);
       title.append(link);
     } else title.textContent = entry.title;
+    if (compact) title.title = title.textContent;
     content.append(title);
     if (homepageLinks) content.append(homepageLinks);
     if (!(compact && entry.homepageTitle) && entry.category !== 'Talks' && entry.description) content.append(make('p', '', entry.description));

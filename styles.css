@@ -2525,3 +2525,12 @@ main > h2::before,
 /* A clear, compact document link beneath the CV heading. */
 .cv-section { padding-top: 12px; margin-top: 0; }
 .cv-section .cv-description { text-align: left; }
+
+/* Keep homepage news entries in a single desktop row, with links visible. */
+@media (min-width: 1000px) {
+  .home-page .recent-news .news-entry { grid-template-columns: 170px minmax(0, 1fr); column-gap: 24px; align-items: baseline; }
+  .home-page .recent-news .news-date { white-space: nowrap; }
+  .home-page .recent-news .news-copy { display: flex; align-items: baseline; gap: 16px; }
+  .home-page .recent-news .news-title { flex: 1; min-width: 0; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .home-page .recent-news .news-copy > .news-links { flex: 0 0 auto; margin: 0; white-space: nowrap; }
+}
