@@ -1,5 +1,5 @@
-2026/12/29-09:39:39.356 ba5c Recovering log #15
-2026/12/29-09:39:39.357 ba5c Level-0 table #18: started
-2026/12/29-09:39:39.360 ba5c Level-0 table #18: 3912 bytes OK
-2026/12/29-09:39:39.379 ba5c Delete type=0 #15
-2026/12/29-09:39:39.379 ba5c Delete type=3 #13
+2026/12/29-11:34:06.591 ace4 Recovering log #35
+2026/12/29-11:34:06.591 ace4 Level-0 table #37: started
+2026/12/29-11:34:06.595 ace4 Level-0 table #37: 3912 bytes OK
+2026/12/29-11:34:06.611 ace4 Delete type=0 #35
+2026/12/29-11:34:06.611 ace4 Delete type=3 #33
