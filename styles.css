@@ -1572,8 +1572,8 @@ body .nav a[aria-current="page"] {
   display: inline-block;
   padding: 4px 11px;
   border-radius: 999px;
-  background: #eeece9;
-  color: #55514c;
+  background: #f8e8ed;
+  color: #82465c;
   font-size: 13px;
   font-weight: var(--weight-body);
   line-height: 1.4;
@@ -2246,10 +2246,10 @@ body .nav a[aria-current="page"] {
 .news-category { display: inline-block; font-size: 13px; font-weight: var(--weight-body); line-height: 1.4; padding: 4px 11px; color: var(--category-ink, var(--blue)); background: var(--category-bg, var(--lightblueBG)); border-radius: 999px; }
 .news-category[data-category="Talks"], .news-filter[data-category="Talks"] { --category-bg: #faf1d9; --category-ink: #735a18; }
 .news-category[data-category="Organized Events"], .news-filter[data-category="Organized Events"] { --category-bg: #e8f3f0; --category-ink: #2e655a; }
-.news-category[data-category="Grants"], .news-filter[data-category="Grants"] { --category-bg: #eaf0fb; --category-ink: #34527b; }
+.news-category[data-category="Grants"], .news-filter[data-category="Grants"] { --category-bg: #f8e8ed; --category-ink: #82465c; }
 .news-category[data-category="Publications"], .news-filter[data-category="Publications"] { --category-bg: #efeafb; --category-ink: #605080; }
 .news-category[data-category="Research visits"], .news-filter[data-category="Research visits"] { --category-bg: #faecdf; --category-ink: #80532f; }
-.news-category[data-category="Professional Appointments"], .news-filter[data-category="Professional Appointments"] { --category-bg: #f8e8ed; --category-ink: #82465c; }
+.news-category[data-category="Professional Appointments"], .news-filter[data-category="Professional Appointments"] { --category-bg: #eaf0fb; --category-ink: #34527b; }
 .news-category[data-category="Media"], .news-filter[data-category="Media"] { --category-bg: #e6f1f5; --category-ink: #35616e; }
 .news-status { color: var(--muted); font-size: 12px; line-height: 1.5; }
 .news-recent-upcoming { background: var(--paper-card-background); border: 1px solid var(--card-border2); border-radius: var(--paper-card-radius); padding: 22px 24px 4px; }
