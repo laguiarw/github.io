@@ -37,7 +37,7 @@ class Element {
 }
 const walk = node => [node, ...node.children.flatMap(walk)];
 const hasClass = (node, name) => node.className?.split(' ').includes(name);
-function render(date = '2026-12-26', hash = '', sourceEntries = entries, homeOnly = false) {
+function render(date = '2026-12-26', hash = '', sourceEntries = entries, homeOnly = false, query = '') {
   class Clock extends Date {
     constructor(...args) {super(...(args.length ? args : [date + 'T12:00:00']));}
   }
@@ -49,7 +49,7 @@ function render(date = '2026-12-26', hash = '', sourceEntries = entries, homeOnl
     querySelector: selector => selector === '[data-recent-news]' ? recent : homeOnly ? null : archive,
     getElementById: id => walk(archive).find(node => node.id === id)
   };
-  const location = {hash, href: 'https://example.test/news.html'+hash};
+  const location = {hash, href: 'https://example.test/news.html'+query+hash};
   vm.runInNewContext(renderer, {
     window: {newsEntries: sourceEntries, addEventListener: (event, fn) => {listeners[event]=fn;}},
     document, location, Date: Clock, Intl, URL, history: {replaceState(a,b,url) {location.href=String(url);}}
@@ -66,28 +66,15 @@ function render(date = '2026-12-26', hash = '', sourceEntries = entries, homeOnl
 
 
 const page=render();
-const expand=page.button('Expand all'), collapse=page.button('Collapse all');
-assert.equal(expand.disabled,false);
-assert.equal(collapse.disabled,true);
-expand.click();
-assert.equal(expand.disabled,true);
-assert.equal(collapse.disabled,false);
-const year=page.find('news-year')[0];
-year.open=false; year.listeners.toggle();
-assert.equal(expand.disabled,false);
-assert.equal(collapse.disabled,false);
-collapse.click();
-assert.equal(collapse.disabled,true);
-year.open=true; year.listeners.toggle();
-assert.equal(collapse.disabled,false);
-page.button('Talks').click();
-assert.equal(expand.disabled,true);
-assert.equal(collapse.disabled,false);
-page.button('Reset filters').click();
-assert.equal(expand.disabled,false);
-assert.equal(collapse.disabled,true);
-const empty=render('2026-12-26','',entries.filter(entry=>entry.category!=='Media'));
-empty.button('Media').click();
-assert.equal(empty.button('Expand all').disabled,true);
-assert.equal(empty.button('Collapse all').disabled,true);
-console.log('Passed: button states track bulk actions, manual toggles, filters, reset, and empty results.');
+assert.equal(Boolean(page.group('news-recent-upcoming').hidden),false);
+page.button('Media').click();
+assert.equal(Boolean(page.group('news-recent-upcoming').hidden),false);
+const landing=render('2026-12-26','',entries,false,'?category=media');
+assert.equal(landing.group('news-recent-upcoming').hidden,true);
+assert.equal(landing.button('Media').attributes['aria-pressed'],'true');
+assert(landing.archiveArticles().every(node=>entries.find(entry=>entry.id===node.id).category==='Media'));
+landing.button('Reset filters').click();
+assert.equal(landing.group('news-recent-upcoming').hidden,false);
+assert.equal(landing.button('All').attributes['aria-pressed'],'true');
+assert(landing.find('news-year').every(year=>!year.open));
+console.log('Passed: direct media link hides overview; regular-page tag selection keeps it visible; reset restores the full view.');
