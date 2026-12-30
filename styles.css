@@ -2539,6 +2539,7 @@ main > h2::before,
 /* A fine pen underline for ordinary text links in every state. */
 main :is(.bio-copy, .prose, .funding-text-cell, .news-copy p) a:not(.paper-link-button, .media-link-button, .profile-button),
 main a.news-all,
+.nav a[href="news.html"]:is(.active, [aria-current="page"]) > .nav-label,
 .news-page .news-year-control:not(:disabled),
 main a.hand-stroke-link,
 .research-page .journal-name,
@@ -2840,3 +2841,27 @@ main a.hand-stroke-link,
 .nav a[href="grants.html"] { --nav-circle: url("assets/nav-circle-grants.svg"); }
 .nav a[href="news.html"] { --nav-circle: url("assets/nav-circle-news.svg"); }
 .nav a[href="contact.html"] { --nav-circle: url("assets/nav-circle-contact.svg"); }
+
+/* A small scribbled mark draws attention to News without shifting the menu. */
+.nav a[href="news.html"] > .nav-label::after {
+  content: "";
+  position: absolute;
+  width: 14px;
+  height: 28px;
+  left: calc(100% - 1px);
+  top: 50%;
+  transform: translateY(-55%) rotate(7deg);
+  background: url("assets/news-exclamation.svg") center / contain no-repeat;
+  pointer-events: none;
+}
+
+/* Active News keeps its attention mark and uses the pen underline. */
+.nav a[href="news.html"]:is(.active, [aria-current="page"]) > .nav-label::before { display: none; }
+
+/* Give the active News underline a weight comparable to the navigation circles. */
+.nav a[href="news.html"]:is(.active, [aria-current="page"]) > .nav-label { background-size: 100% 7px; }
+
+/* Leave room for the News attention mark before Contact on desktop. */
+@media (min-width: 861px) and (hover: hover) and (pointer: fine) {
+  .nav a[href="news.html"] { margin-right: 12px; }
+}
