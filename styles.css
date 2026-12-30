@@ -2789,3 +2789,8 @@ main a.hand-stroke-link,
 :root .coverage-groups :is(.paper-link-button, .media-link-button):not([data-paper-type]):active,
 :root .coverage-details :is(.paper-link-button, .media-link-button):not([data-paper-type]):active { border-image-source: url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%22120%22%20height%3D%2280%22%20viewBox%3D%220%200%20120%2080%22%3E%3Cpath%20d%3D%22M7.3%205.6%20L28%206.1%20L55%205.1%20L83%205.8%20L111.8%205.3%20Q114.8%205.4%20114.4%208.2%20L114.9%2028%20L114.2%2049%20L114.7%2071.9%20Q114.9%2074.9%20111.9%2074.5%20L85%2074.9%20L57%2074.1%20L29%2074.9%20L8.1%2074.4%20Q5.1%2074.9%205.6%2070.9%20L5.1%2051%20L5.8%2029%20L5.3%209.1%20Q5.1%205.2%207.3%205.6%20Z%22%20fill%3D%22%23e9eef8%22%2F%3E%3Cpath%20fill%3D%22rgba(35%2C79%2C210%2C.5)%22%20fill-rule%3D%22evenodd%22%20d%3D%22M7%205%20L28%205.5%20L55%204.5%20L83%205.2%20L112%204.7%20Q115.4%204.8%20115%208%20L115.5%2028%20L114.8%2049%20L115.3%2072%20Q115.5%2075.5%20112%2075.1%20L85%2075.5%20L57%2074.7%20L29%2075.5%20L8%2075%20Q4.5%2075.5%205%2071%20L4.5%2051%20L5.2%2029%20L4.7%209%20Q4.5%204.6%207%205%20Z%20M7.3%205.6%20L28%206.1%20L55%205.1%20L83%205.8%20L111.8%205.3%20Q114.8%205.4%20114.4%208.2%20L114.9%2028%20L114.2%2049%20L114.7%2071.9%20Q114.9%2074.9%20111.9%2074.5%20L85%2074.9%20L57%2074.1%20L29%2074.9%20L8.1%2074.4%20Q5.1%2074.9%205.6%2070.9%20L5.1%2051%20L5.8%2029%20L5.3%209.1%20Q5.1%205.2%207.3%205.6%20Z%22%2F%3E%3C%2Fsvg%3E"); }
 .news-page .news-filter:active { border-image-source: var(--tag-outline-pressed); }
+
+/* Give News filter and item tags more room around their labels. */
+.news-page .news-filter,
+.news-page .news-category,
+.funded-projects-page .grant-tag { padding: 6px 15px; }
