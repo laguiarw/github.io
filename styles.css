@@ -2845,6 +2845,9 @@ main a.hand-stroke-link,
 /* A small scribbled mark draws attention to News without shifting the menu. */
 .nav a[href="news.html"] > .nav-label::after {
   content: "";
+  display: block;
+  visibility: visible;
+  opacity: 1;
   position: absolute;
   width: 14px;
   height: 28px;
