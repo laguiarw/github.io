@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="64" height="52" viewBox="0 0 64 52" fill="none">
+  <g stroke="#234fd2" stroke-linecap="round" stroke-linejoin="round">
+    <!-- Uneven, retraced pen lines keep the little mortarboard handmade. -->
+    <path d="M16 23 17 34Q28 42 40 33L41 22" stroke-width="1.7"/>
+    <path d="M18 25 18.5 33Q28 39 38.5 33.5M20 33l2-6m2 8 2-7m2 8 2-8m2 7 2-8m2 6 2-7" stroke-width=".8" opacity=".55"/>
+    <path d="M4 20 29 7 56 19 30 31 4 20Z" fill="#faf9f6" stroke-width="1.7"/>
+    <path d="m5 21 24-12 25 10M8 20l22 10 23-10" stroke-width=".8" opacity=".58"/>
+    <path d="m18 18 11-6 15 6m-22 2 8-4 10 4m-13 3 4-2 5 2" stroke-width=".85" opacity=".4"/>
+    <path d="M30 19q-2-2-3 0 0 2 3 1 11-1 19 3 4 3 2 12l-1 4" stroke-width="1.4"/>
+    <path d="m50 37-3 9m4-8-1 10m2-10 1 9m-4-10q2-2 4 0" stroke="#e9b51b" stroke-width="1.25"/>
+    <path d="M31 19q12 0 18 5 3 3 1 10" stroke-width=".65" opacity=".5"/>
+  </g>
+</svg>

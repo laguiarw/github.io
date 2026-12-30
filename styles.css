@@ -2836,6 +2836,21 @@ main a.hand-stroke-link,
 .nav a[href="index.html"] { --nav-circle: url("assets/nav-circle-index.svg"); }
 .nav a[href="bio-cv.html"] { --nav-circle: url("assets/nav-circle-bio-cv.svg"); }
 .nav a[href="research.html"] { --nav-circle: url("assets/nav-circle-research.svg"); }
+/* A scribbled mortarboard hangs at an angle from the initial R. */
+.nav a[href="research.html"] > .nav-label::after {
+  content: "";
+  position: absolute;
+  display: block;
+  width: 36px;
+  height: 30px;
+  left: -11px;
+  top: -16px;
+  transform: rotate(-17deg);
+  transform-origin: 55% 75%;
+  background: url("assets/research-scholar-hat.svg") center / contain no-repeat;
+  pointer-events: none;
+  z-index: 1;
+}
 .nav a[href="dm2-lab.html"] { --nav-circle: url("assets/nav-circle-dm2-lab.svg"); }
 .nav a[href="grants.html"] { --nav-circle: url("assets/nav-circle-grants.svg"); }
 .nav a[href="news.html"] { --nav-circle: url("assets/nav-circle-news.svg"); }
