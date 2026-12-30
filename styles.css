@@ -2539,7 +2539,6 @@ main > h2::before,
 /* A fine pen underline for ordinary text links in every state. */
 main :is(.bio-copy, .prose, .funding-text-cell, .news-copy p) a:not(.paper-link-button, .media-link-button, .profile-button),
 main a.news-all,
-.nav a[href="news.html"]:is(.active, [aria-current="page"]) > .nav-label,
 .news-page .news-year-control:not(:disabled),
 main a.hand-stroke-link,
 .research-page .journal-name,
@@ -2859,12 +2858,26 @@ main a.hand-stroke-link,
 }
 
 /* Active News keeps its attention mark and uses the pen underline. */
-.nav a[href="news.html"]:is(.active, [aria-current="page"]) > .nav-label::before { display: none; }
+.nav a[href="news.html"]:is(.active, [aria-current="page"]) > .nav-label::before {
+  display: block;
+  inset: auto 0 -4px;
+  height: 9px;
+  background: url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%20120%206%22%20preserveAspectRatio%3D%22none%22%3E%3Cpath%20d%3D%22M1%204.1%20L16%203.2%20L35%203.5%20L56%202.8%20L78%203%20L98%202.4%20L119%202.1%20L110%203.2%20L88%203.5%20L66%203.8%20L44%203.7%20L22%204.2%20Z%22%20fill%3D%22rgb(35%2C79%2C210)%22%20fill-opacity%3D%22.8%22%2F%3E%3C%2Fsvg%3E") center / 100% 100% no-repeat;
+}
 
-/* Give the active News underline a weight comparable to the navigation circles. */
-.nav a[href="news.html"]:is(.active, [aria-current="page"]) > .nav-label { background-size: 100% 7px; }
 
 /* Leave room for the News attention mark before Contact on desktop. */
 @media (min-width: 861px) and (hover: hover) and (pointer: fine) {
   .nav a[href="news.html"] { margin-right: 12px; }
+}
+
+/* Keep the News attention mark visible in the expanded mobile navigation. */
+@media (max-width: 860px), (hover: none) and (pointer: coarse) {
+  .nav a[href="news.html"] > .nav-label { overflow: visible; }
+  .nav a[href="news.html"] > .nav-label::after,
+  .nav a[href="news.html"]:is(.active, [aria-current="page"]) > .nav-label::after {
+    display: block;
+    visibility: visible;
+    opacity: 1;
+  }
 }
