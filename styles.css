@@ -2539,6 +2539,7 @@ main > h2::before,
 /* A fine pen underline for ordinary text links in every state. */
 main :is(.bio-copy, .prose, .funding-text-cell, .news-copy p) a:not(.paper-link-button, .media-link-button, .profile-button),
 main a.news-all,
+.nav a:is(.active, [aria-current="page"]) > .nav-label,
 .news-page .news-year-control:not(:disabled),
 main a.hand-stroke-link,
 .research-page .journal-name,
@@ -2810,3 +2811,10 @@ main a.hand-stroke-link,
 /* De-emphasize unselected filters, including when All is selected. */
 .news-page .news-filter-options:has(.news-filter[aria-pressed="true"]) .news-filter[aria-pressed="false"] { opacity: .55; }
 .news-page .news-filter-options:has(.news-filter[aria-pressed="true"]) .news-filter[aria-pressed="false"]:is(:hover, :focus-visible) { opacity: 1; }
+
+/* Selected archive tags retain the regular label weight. */
+.news-page .news-filter[aria-pressed="true"] { font-weight: var(--weight-body); }
+
+/* Underline the active navigation label with the same fine pen stroke. */
+.nav a.active::after,
+.nav a[aria-current="page"]::after { display: none; }
