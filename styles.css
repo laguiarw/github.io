@@ -2913,7 +2913,8 @@ main a.hand-stroke-link,
   .nav a[href="dm2-lab.html"] > .nav-label::after { top: -12px; left: calc(100% - 4px); }
 }
 
-/* Active DM² Lab uses the News-style underline and retains its sketched emblem. */
+/* Research and DM² Lab use the pen underline beneath their sketched emblems. */
+.nav a[href="research.html"]:is(.active, [aria-current="page"]) > .nav-label::before,
 .nav a[href="dm2-lab.html"]:is(.active, [aria-current="page"]) > .nav-label::before {
   display: block;
   inset: auto 0 -4px;
