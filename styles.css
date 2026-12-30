@@ -2843,9 +2843,9 @@ main a.hand-stroke-link,
   display: block;
   width: 36px;
   height: 30px;
-  left: -11px;
+  left: -12px;
   top: -13px;
-  transform: rotate(-17deg);
+  transform: rotate(-25deg) scale(0.75);
   transform-origin: 55% 75%;
   background: url("assets/research-scholar-hat.svg") center / contain no-repeat;
   pointer-events: none;
