@@ -114,7 +114,7 @@
     if (compact) title.title = title.textContent;
     content.append(title);
     if (homepageLinks) content.append(homepageLinks);
-    if (!(compact && entry.homepageTitle) && entry.category !== 'Talks' && entry.description) content.append(make('p', '', entry.description));
+    if (entry.description && (!compact || (!entry.homepageTitle && entry.category !== 'Talks'))) content.append(make('p', '', entry.description));
     if (!compact && entry.links?.length) {
       const links = make('p', 'news-links');
       entry.links.forEach((item, index) => {

@@ -393,7 +393,8 @@ window.newsEntries = [
   {
     "id": "2025-07-25-85th-annual-meeting-of-the-academy-of-management",
     "date": "2025-07-25",
-    "title": "Presentation at the 85th Annual Meeting of the Academy of Management (AOM)",
+    "title": "Invited panelist at the 85th Annual Meeting of the Academy of Management (AOM)",
+    "description": "I joined the Professional Development Workshop “All Fun and Games? The Entertainment Industry in Organization Research” as an invited panelist at the 85th Annual Meeting of the Academy of Management in Copenhagen, Denmark.",
     "links": [
       {
         "label": "More info",
@@ -528,7 +529,8 @@ window.newsEntries = [
   {
     "id": "2024-12-13-french-ministry-of-culture-s-8th-cultural-economics-day",
     "date": "2024-12-13",
-    "title": "Presentation at the French Ministry of Culture’s 8th Cultural Economics Day",
+    "title": "Invited speaker at the 8th Journée d’Économie de la Culture",
+    "description": "I was an invited speaker at the 8th Journée d’Économie de la Culture in Paris, France, organized by the French Ministry of Culture, Université Sorbonne-Paris-Nord, and the French National Music Center (CNM).",
     "links": [
       {
         "label": "More info",
@@ -597,7 +599,8 @@ window.newsEntries = [
   {
     "id": "2024-09-12-epip-2024-conference",
     "date": "2024-09-12",
-    "title": "Conference presentation at the European Policy for Intellectual Property (EPIP) 2024 Conference",
+    "title": "Invited panelist at the European Policy for Intellectual Property (EPIP) 2024 Conference",
+    "description": "I joined the roundtable “Blurred lines: data governance, data ownership and intellectual property rights” as an invited panelist at the 19th annual EPIP conference in Pisa, Italy. Chaired by Tanya Aplin, the panel also featured Martin Kretschmer, Niva Elkin-Koren, and Maria Savona. The conference explored intellectual property and the future of the data economy.",
     "links": [
       {
         "label": "More info",
@@ -648,7 +651,8 @@ window.newsEntries = [
   {
     "id": "2024-06-04-uzh-workshop-on-opportunities-of-digital-transformation-for-sports",
     "date": "2024-06-04",
-    "title": "Workshop presentation at the Workshop on Opportunities of Digital Transformation for Sports at the University of Zurich (UZH)",
+    "title": "Invited speaker at the Workshop on Opportunities of Digital Transformation for Sports",
+    "description": "I gave an invited talk on “Platforms as the Basis for Value Creation” at the Workshop on Opportunities of Digital Transformation for Sports at the University of Zurich, Zurich.",
     "links": [
       {
         "label": "More info",
@@ -863,7 +867,8 @@ window.newsEntries = [
   {
     "id": "2023-06-24-chinese-economists-society-annual-conference",
     "date": "2023-06-24",
-    "title": "Conference presentation at the Chinese Economists Society (CES) Annual Conference",
+    "title": "Invited speaker at the Chinese Economists Society (CES) Annual Conference",
+    "description": "I was an invited speaker in the session on “Tech, Platforms and Digital Economy” at the Chinese Economists Society Annual Conference, hosted by Zhongnan University of Economics and Law in Wuhan, China.",
     "links": [
       {
         "label": "More info",
@@ -976,7 +981,8 @@ window.newsEntries = [
   {
     "id": "2022-12-02-conference-on-the-economics-of-the-music-industry-at-the-university-of-hamburg",
     "date": "2022-12-02",
-    "title": "Conference presentation at the Conference on the Economics of the Music Industry at the University of Hamburg",
+    "title": "Invited speaker at the Conference on the Economics of the Music Industry",
+    "description": "I was an invited speaker at the Conference on the Economics of the Music Industry at the University of Hamburg in Hamburg, Germany.",
     "links": [
       {
         "label": "More info",
