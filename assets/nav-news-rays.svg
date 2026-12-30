@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 44" preserveAspectRatio="none" fill="none" stroke="#dfb327" stroke-linecap="round">
+  <!-- Side and upper rays retain their individual blue and yellow colors. -->
+  <g stroke-width="1.6" opacity=".8">
+    <path d="M27.95 7.125 29 12"/>
+    <path d="M81 13l3.75-3.75" stroke="#234fd2"/>
+    <path d="M86 21l4.875-1.125"/>
+    <path d="M82 31l3.75 3.225" stroke="#234fd2"/>
+    <path d="M15.25 32.225 19 29" stroke="#234fd2"/>
+    <path d="M11.125 20.875 16 22"/>
+    <path d="M14.25 10.25l3.75 3.75" stroke="#234fd2"/>
+  </g>
+  <g stroke-width=".65" opacity=".45">
+    <path d="M28.95 6.85 30 10"/>
+    <path d="m13.25 11.25 3.75 3.75M84 31l3.225 3.225" stroke="#234fd2"/>
+  </g>
+</svg>
