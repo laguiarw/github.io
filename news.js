@@ -56,6 +56,15 @@
     const time = make('time', 'news-date', dateLabel(entry));
     time.dateTime = entry.date;
     timing.append(time);
+    if (compact) {
+      const doodle = make('img', 'event-doodle');
+      doodle.src = entry.category === 'Talks' ? 'assets/event-microphone.svg' : 'assets/event-calendar.svg';
+      doodle.alt = '';
+      doodle.setAttribute('aria-hidden', 'true');
+      doodle.width = 22;
+      doodle.height = 25;
+      timing.append(doodle);
+    }
     node.append(timing);
     const logoSources = compact ? [] : [entry.logo, ...(entry.additionalLogos || [])].filter(Boolean);
     const content = make('div', `news-copy${logoSources.length ? ' news-copy-with-logo' : ''}`);

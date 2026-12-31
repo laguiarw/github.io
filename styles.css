@@ -369,6 +369,16 @@ h1 {
   font-weight: var(--weight-body);
 }
 
+.home-page .personal-name {
+  width: clamp(115px, 9vw, 135px);
+  max-width: 100%;
+}
+.home-page .personal-name img {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
 .personal-name + .subtitle {
   line-height: 1.3;
 }
@@ -691,6 +701,32 @@ body .nav a[aria-current="page"] {
   width: min(100%, var(--portrait-width));
   border-radius: var(--portrait-radius);
   transform: none;
+}
+
+.home-page .portrait-sketch-frame {
+  position: relative;
+  display: block;
+  width: min(100%, var(--portrait-width));
+}
+.home-page .portrait-sketch-frame .hero-portrait { width: 100%; }
+.home-page .portrait-sketch-frame::after {
+  content: "";
+  position: absolute;
+  inset: -9px;
+  background: url("assets/portrait-pencil-corners.svg") center / 100% 100% no-repeat;
+  pointer-events: none;
+}
+.home-page .recent-news .news-timing {
+  position: relative;
+  padding-left: 29px;
+}
+.home-page .recent-news .event-doodle {
+  position: absolute;
+  width: 22px;
+  height: 25px;
+  left: 0;
+  top: 0;
+  opacity: .8;
 }
 
 /* Old text-link row. Kept for compatibility, but profile-buttons are preferred. */
@@ -2194,6 +2230,12 @@ body .nav a[aria-current="page"] {
 .recent-news { grid-column: 1 / -1; order: 6; width: 100%; min-width: 0; justify-self: stretch; margin-top: 0; border-top: 1px solid var(--home-line-color); padding-top: var(--home-section-space, 36px); padding-bottom: 0; }
 .recent-news-heading { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 12px 24px; margin-bottom: 28px; }
 .recent-news-heading h2 { margin: 0; font-size: calc(var(--h2-size) - 2px); }
+.recent-news-heading .blue-highlight {
+  background: url("assets/heading-blue-highlighter.svg") center / 100% 100% no-repeat;
+  padding: 2px 4px;
+  -webkit-box-decoration-break: clone;
+  box-decoration-break: clone;
+}
 .recent-news .news-all { font-size: var(--small-font-size); white-space: nowrap; }
 .recent-news-footer { margin: 24px 0 0; text-align: right; }
 .recent-news .news-all span { display: inline-block; margin-left: 6px; }
@@ -2938,6 +2980,34 @@ main a.hand-stroke-link,
 }
 
 /* Research uses the pen underline beneath its sketched hat. */
+main .cv-section.prose .cv-description a[href] {
+  display: inline-block;
+  position: relative;
+  margin-left: 3px;
+  background-image: url("assets/link-blue-underline.svg"), url("assets/link-yellow-highlighter.svg?v=3");
+  background-position: left bottom, center;
+  background-size: 100% 5px, 100% 100%;
+  padding-bottom: 3px;
+}
+
+/* Full-text yellow highlighting retains the original blue pen underline. */
+main.dm2-page .dm2-prose a[href],
+main.funded-projects-page .project-funding a.highlighted-project-link {
+  background-image: url("assets/link-blue-underline.svg"), url("assets/link-yellow-highlighter.svg?v=3");
+  background-position: left bottom, center;
+  background-size: 100% 5px, 100% 100%;
+  background-repeat: no-repeat;
+  padding: 2px 3px 3px;
+  text-decoration: none;
+  -webkit-box-decoration-break: clone;
+  box-decoration-break: clone;
+}
+
+main.dm2-page .dm2-prose > p:first-child a[href] {
+  background-position: left bottom, right center;
+  background-size: 100% 5px, calc(100% - 0.3em) 100%;
+}
+
 .nav a[href="research.html"]:is(.active, [aria-current="page"]) > .nav-label::before {
   display: block;
   inset: auto 0 -4px;

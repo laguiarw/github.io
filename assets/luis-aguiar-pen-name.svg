@@ -1,0 +1,37 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 357 70" fill="none" stroke="#234fd2" stroke-linecap="round" stroke-linejoin="round">
+  <g transform="translate(8.00 57) rotate(-3) skewX(-5) scale(1) translate(-10 -57)">
+    <path d="M14 9 13 22 11 35 12 43 10 57 23 55 31 56 43 53" stroke-width="4.39"/>
+    <path d="M12 17 10 37 11 53 34 52" stroke-width="1.76" opacity=".7"/>
+  </g>
+  <g transform="translate(48.00 58) rotate(4) skewX(-5) scale(0.8) translate(-50 -57)">
+    <path d="M52 14 51 27 49 40q0 11 6 15 8 6 17-3l7-12 2-17 3-11" stroke-width="4.91"/>
+  </g>
+  <g transform="translate(80.80 56) rotate(-5) skewX(-5) scale(0.8) translate(-91 -57)">
+    <path d="M94 15 105 13 114 14M104 14 102 29 103 36 99 55M91 57 103 54 113 53" stroke-width="4.21"/>
+  </g>
+  <g transform="translate(106.40 59) rotate(2) skewX(-5) scale(0.8) translate(-123 -57)">
+    <path d="M154 16q-10-10-20-4l-9 10q-3 8 9 13l16 7q9 7-2 14l-11 3-15-5" stroke-width="4.56"/>
+    <path d="M151 15q-11-6-18 1M137 38l13 7" stroke-width="1.76" opacity=".7"/>
+  </g>
+  <g transform="translate(153.20 57) rotate(-4) skewX(-5) scale(1) translate(-174 -57)">
+    <path d="M173 58 182 38 187 28 195 7 201 27 206 39 214 57M181 41 194 38 207 37" stroke-width="4.39"/>
+    <path d="M178 49 188 28 193 15M202 32l8 21" stroke-width="1.76" opacity=".7"/>
+  </g>
+  <g transform="translate(200.20 56) rotate(3) skewX(-5) scale(0.8) translate(-221 -57)">
+    <path d="M253 18q-6-10-17-3l-10 12q-8 13-4 23 4 13 17 6l12-12 5-11-19 5" stroke-width="4.91"/>
+  </g>
+  <g transform="translate(235.40 59) rotate(-2) skewX(-5) scale(0.8) translate(-265 -57)">
+    <path d="M267 14 266 30 264 40q0 12 7 16 11 5 19-9l4-13 1-13 2-10" stroke-width="4.21"/>
+    <path d="M266 20 265 38q-1 13 8 15" stroke-width="1.76" opacity=".7"/>
+  </g>
+  <g transform="translate(268.20 56) rotate(5) skewX(-5) scale(0.8) translate(-306 -57)">
+    <path d="M308 15 320 12 328 13M318 14 316 29 317 37 313 55M306 57 316 54 326 53" stroke-width="4.56"/>
+  </g>
+  <g transform="translate(292.20 58) rotate(-3) skewX(-5) scale(0.8) translate(-336 -57)">
+    <path d="M335 58 344 37 350 26 356 8 362 27 365 37 374 56M343 41 355 38 368 36" stroke-width="4.39"/>
+  </g>
+  <g transform="translate(328.20 57) rotate(4) skewX(-5) scale(0.8) translate(-381 -57)">
+    <path d="M381 58 382 39 384 12q17-5 18 5 2 11-13 16l-8 3 12 9 11 12" stroke-width="4.91"/>
+    <path d="M385 15q13-3 15 5M386 38l15 15" stroke-width="1.76" opacity=".7"/>
+  </g>
+</svg>
