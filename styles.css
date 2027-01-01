@@ -3014,3 +3014,12 @@ main.dm2-page .dm2-prose > p:first-child a[href] {
   height: 9px;
   background: url("assets/nav-research-underline.svg") center / 100% 100% no-repeat;
 }
+
+/* Pen-drawn profile marks need room for their fine retraced strokes. */
+.profile-button-icon-img {
+  width: 20px;
+  height: 20px;
+  flex: 0 0 20px;
+  opacity: .9;
+}
+.profile-button:hover .profile-button-icon-img { opacity: 1; }
