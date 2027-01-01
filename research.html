@@ -24,11 +24,12 @@
     }
     .research-page .journal-logo {
       display: block;
-      width: auto;
-      height: auto;
+      width: 72px;
+      height: 96px;
       max-width: 72px;
       max-height: 96px;
-      object-fit: contain;
+      /* Show each complete cover at the same dimensions, without cropping. */
+      object-fit: fill;
     }
     @media (min-width: 1600px) {
       .research-page .paper-card:has(.paper-logo-cell) {
@@ -36,6 +37,8 @@
         column-gap: clamp(22px, calc(10px + 0.63vw), 26px);
       }
       .research-page .journal-logo {
+        width: clamp(72px, calc(36px + 1.88vw), 84px);
+        height: clamp(96px, calc(48px + 2.5vw), 112px);
         max-width: clamp(72px, calc(36px + 1.88vw), 84px);
         max-height: clamp(96px, calc(48px + 2.5vw), 112px);
       }
@@ -235,7 +238,7 @@
       </div>
       <!-- Optional journal logo. Remove this block if you do not want a logo on this card. -->
       <div class="paper-logo-cell">
-       <img alt="Marketing Science logo" class="journal-logo" src="assets/marketing_science_cover.png"/>
+       <img alt="Marketing Science logo" class="journal-logo" src="assets/marketing_science_cover-sketch.jpg"/>
       </div>
      </article>
      <article class="paper-card">
@@ -257,7 +260,7 @@
        </div>
       </div>
       <div class="paper-logo-cell">
-       <img alt="JEMS logo" class="journal-logo" src="assets/JEMS_cover.png"/>
+       <img alt="JEMS logo" class="journal-logo" src="assets/JEMS_cover-sketch.jpg"/>
       </div>
      </article>
      <article class="paper-card">
@@ -282,7 +285,7 @@
        </div>
       </div>
       <div class="paper-logo-cell">
-       <img alt="IJIO logo" class="journal-logo" src="assets/IJIO_cover.png"/>
+       <img alt="IJIO logo" class="journal-logo" src="assets/IJIO_cover-sketch.jpg"/>
       </div>
      </article>
      <article class="paper-card" id="playlisting-favorites">
@@ -307,7 +310,7 @@
        </div>
       </div>
       <div class="paper-logo-cell">
-       <img alt="IJIO logo" class="journal-logo" src="assets/IJIO_cover.png"/>
+       <img alt="IJIO logo" class="journal-logo" src="assets/IJIO_cover-sketch.jpg"/>
       </div>
       <details class="coverage-details">
        <summary>Media Coverage</summary>
@@ -366,7 +369,7 @@
        </div>
       </div>
       <div class="paper-logo-cell">
-       <img alt="JINDEC logo" class="journal-logo" src="assets/JINDEC_cover.png"/>
+       <img alt="JINDEC logo" class="journal-logo" src="assets/JINDEC_cover-sketch.jpg"/>
       </div>
       <details class="coverage-details">
        <summary>Media Coverage</summary>
@@ -434,7 +437,7 @@
        </div>
       </div>
       <div class="paper-logo-cell">
-       <img alt="ISR logo" class="journal-logo" src="assets/ISR_cover.png"/>
+       <img alt="ISR logo" class="journal-logo" src="assets/ISR_cover-sketch.jpg"/>
       </div>
       <details class="coverage-details">
        <summary>Media Coverage</summary>
@@ -525,7 +528,7 @@
        </div>
       </div>
       <div class="paper-logo-cell">
-       <img alt="JPE logo" class="journal-logo" src="assets/JPE_cover.png"/>
+       <img alt="JPE logo" class="journal-logo" src="assets/JPE_cover-sketch.jpg"/>
       </div>
       <details class="coverage-details">
        <summary>Media Coverage</summary>
@@ -574,7 +577,7 @@
        </div>
       </div>
       <div class="paper-logo-cell">
-       <img alt="JCE logo" class="journal-logo" src="assets/JCE_cover.png"/>
+       <img alt="JCE logo" class="journal-logo" src="assets/JCE_cover-sketch.jpg"/>
       </div>
       <details class="coverage-details">
        <summary>Media Coverage</summary>
@@ -614,7 +617,7 @@
        </div>
       </div>
       <div class="paper-logo-cell">
-       <img alt="IJIO logo" class="journal-logo" src="assets/IJIO_cover.png"/>
+       <img alt="IJIO logo" class="journal-logo" src="assets/IJIO_cover-sketch.jpg"/>
       </div>
       <details class="coverage-details">
        <summary>Media Coverage</summary>
@@ -715,7 +718,7 @@
        </div>
       </div>
       <div class="paper-logo-cell">
-       <img alt="IEP logo" class="journal-logo" src="assets/IEP_cover.png"/>
+       <img alt="IEP logo" class="journal-logo" src="assets/IEP_cover-sketch.jpg"/>
       </div>
       <details class="coverage-details">
        <summary>Media Coverage</summary>
@@ -755,7 +758,7 @@
        </div>
       </div>
       <div class="paper-logo-cell">
-       <img alt="IJIO logo" class="journal-logo" src="assets/IJIO_cover.png"/>
+       <img alt="IJIO logo" class="journal-logo" src="assets/IJIO_cover-sketch.jpg"/>
       </div>
      </article>
      <article class="paper-card">
@@ -780,7 +783,7 @@
        </div>
       </div>
       <div class="paper-logo-cell">
-       <img alt="IEP logo" class="journal-logo" src="assets/IEP_cover.png"/>
+       <img alt="IEP logo" class="journal-logo" src="assets/IEP_cover-sketch.jpg"/>
       </div>
      </article>
      <article class="paper-card" id="digital-music-consumption">
@@ -805,7 +808,7 @@
        </div>
       </div>
       <div class="paper-logo-cell">
-       <img alt="IEP logo" class="journal-logo" src="assets/IEP_cover.png"/>
+       <img alt="IEP logo" class="journal-logo" src="assets/IEP_cover-sketch.jpg"/>
       </div>
       <details class="coverage-details">
        <summary>Media Coverage</summary>
@@ -884,7 +887,7 @@
        </div>
       </div>
       <div class="paper-logo-cell">
-       <img alt="Funcas logo" class="journal-logo" src="assets/funcas2_cover.png"/>
+       <img alt="Funcas logo" class="journal-logo" src="assets/funcas2_cover-sketch.jpg"/>
       </div>
      </article>
      <article class="paper-card">
@@ -902,7 +905,7 @@
        </div>
       </div>
           <div class="paper-logo-cell">
-       <img alt="Funcas logo" class="journal-logo" src="assets/funcas1_cover.png"/>
+       <img alt="Funcas logo" class="journal-logo" src="assets/funcas1_cover-sketch.jpg"/>
       </div>
      </article>
     </div>
